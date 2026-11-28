@@ -100,6 +100,8 @@ routes/                 # Flask blueprints (thin; delegate to services)
   rules_routes.py        # /rules (Club Rules - rotation, sitting out, pool play sections)
   sunday_pools_routes.py # /sunday-pools + /sunday-pools/generate (admin) - Sunday Pool Play
   vote_routes.py         # /vote + /vote/results + /vote/admin/toggle-* (admin) - Top 20 Player Vote
+  holiday_routes.py      # /holiday/<HOLIDAY_ID>-<slug> - UNLISTED private family-holiday poll
+                        #   (now Feb 2027; never link it anywhere - see Decisions Log 2026-11-28)
   christmas_dinner_routes.py # /party/christmas-dinner-2026 - UNLISTED private Christmas Dinner RSVP
                         #   (not a club feature; never link it anywhere - see Decisions Log 2026-11-09)
                         #   + /preorder meal pre-order & payment tracker (see Decisions Log 2026-11-14)
@@ -137,6 +139,8 @@ services/               # Business logic + data parsing (the heart of the app)
                         #   admin voting_open/results_published flags, compute_rankings()
                         #   (pure Borda-scoring function) - see Decisions Log for why JSON,
                         #   not the Excel workbook the original feature spec asked for
+  holiday_service.py    # Group Holiday poll (data/holiday_feb2027.json): HOLIDAY_ID/slug/title,
+                        #   two date options, families, MIN_FAMILIES/MIN_PEOPLE at the top
   christmas_dinner_service.py # Christmas Dinner 2026 RSVP (data/christmas_dinner_2026.json): headcount
                         #   per family (0 = can't make it) + totals; VENUE + family list at the top
   xmas2026_preorder_service.py # Christmas Lunch 2026 pre-orders (data/xmas2026_preorders.xlsx):
@@ -2198,6 +2202,22 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   `COMPLETED_2026_EVENTS` after 5 Dec to switch it to COMPLETED. The event's
   photo slug is now `annual_dinner_and_award_nights_gala_2026` (it had no
   photos under the old name).
+
+
+- **2026-11-28 — Brought back the holiday poll for the February 2027 trip**
+  (`/holiday/feb-2027-jzxhburk8`). The retired November code was restored
+  from commit `16396ca` and adapted:
+  - **Options:** two 3-night options, both needing Monday off. Option A is
+    Fri 12 – Mon 15 Feb 2027; Option B is Sat 13 – Tue 16 Feb 2027 (home on
+    Tuesday). Families can say Yes to one or both, as before.
+  - **Same rules as before:** 3 families and 10 people on the same option;
+    noindex; not linked anywhere; admin delete/clear.
+  - **Reusable:** the URL prefix (`HOLIDAY_ID`), title, options and
+    `DATA_PATH` are now settings at the top of `holiday_service.py`. The
+    template is renamed to `holiday.html`.
+  - **Fresh responses:** they go in a new file, `data/holiday_feb2027.json`.
+    The November answers stay archived in R2 (`data/holiday_nov2026.json`)
+    and never show here. The old November link still 404s.
 
 ---
 
