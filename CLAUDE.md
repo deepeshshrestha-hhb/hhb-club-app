@@ -2188,6 +2188,17 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   isn't suited to streaming an ~89 MB file. The local copy is in `slideshow/`
   (excluded via `.git/info/exclude`).
 
+- **2026-11-28 — Calendar: 2027 League and Gala dates; Gala renamed.** In
+  `data/HHBClubAnnualCalendar.xlsx` (pushed live with `seed_r2.py <file>`):
+  2027 League is 5 Sundays either side of the 10/17 Oct half-term (5 Sep-3 Oct,
+  24 Oct-21 Nov), the Gala is Sat 4 Dec 2027, and "Annual Awards Nights Gala"
+  is now **"Annual Dinner and Award Nights Gala"**. `calendar.html` matches on
+  that exact name to show a "COMING UP » Programme & Menu" badge
+  (`/annual-dinner/programme`) next to the 2026 date. Add the Gala to
+  `COMPLETED_2026_EVENTS` after 5 Dec to switch it to COMPLETED. The event's
+  photo slug is now `annual_dinner_and_award_nights_gala_2026` (it had no
+  photos under the old name).
+
 ---
 
 ## Next Steps / TODO
