@@ -2207,9 +2207,12 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
 - **2026-11-28 — Brought back the holiday poll for the February 2027 trip**
   (`/holiday/feb-2027-jzxhburk8`). The retired November code was restored
   from commit `16396ca` and adapted:
-  - **Options:** two 3-night options, both needing Monday off. Option A is
-    Fri 12 – Mon 15 Feb 2027; Option B is Sat 13 – Tue 16 Feb 2027 (home on
-    Tuesday). Families can say Yes to one or both, as before.
+  - **Dates:** launched with two options (Fri 12 – Mon 15 and Sat 13 – Tue
+    16 Feb 2027). The same day, before any responses, it was cut to the
+    Sat 13 – Tue 16 option only: 3 nights, take Monday off, home on
+    Tuesday. With a single option, the page drops the "which option"
+    wording and the leading/tied badges, and errors say "the trip". Adding a
+    second entry to `WEEKENDS` brings the two-option layout back.
   - **Same rules as before:** 3 families and 10 people on the same option;
     noindex; not linked anywhere; admin delete/clear.
   - **Reusable:** the URL prefix (`HOLIDAY_ID`), title, options and

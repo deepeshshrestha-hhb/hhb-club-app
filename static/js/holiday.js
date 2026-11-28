@@ -38,10 +38,11 @@
                 : '<span class="badge text-bg-warning text-wrap text-start">Not enough yet (need ' + needs.join(', ') + ')</span>';
             var tick = function (ok) { return ok ? ' <span class="text-success">✓</span>' : ''; };
             var lead = '';
-            if (t.leading) lead = '<span class="badge text-bg-primary">🏆 Currently leading</span>';
-            else if (t.tied) lead = '<span class="badge text-bg-info">Tied for the lead</span>';
-            return '<div class="col-12 col-md-6">' +
-                '<div class="card wk-card h-100 ' + (t.leading ? 'leading' : '') + '">' +
+            var multi = state.totals.length > 1;
+            if (multi && t.leading) lead = '<span class="badge text-bg-primary">🏆 Currently leading</span>';
+            else if (multi && t.tied) lead = '<span class="badge text-bg-info">Tied for the lead</span>';
+            return '<div class="col-12' + (multi ? ' col-md-6' : '') + '">' +
+                '<div class="card wk-card h-100 ' + (multi && t.leading ? 'leading' : '') + '">' +
                 '<div class="card-body">' +
                 '<div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
                 '<div><div class="fw-bold">' + esc(t.name) + '</div>' +

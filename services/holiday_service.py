@@ -38,17 +38,11 @@ HOLIDAY_TITLE = "February Group Holiday 2027"
 SITE_URL = "https://www.hhbclub.co.uk"
 
 WEEKENDS = [
+    # One option or several: with a single entry the page drops the
+    # "which option" wording and the leading/tied badges.
     {
         "key": "wk1",
-        "name": "Option A",
-        "dates": "Fri 12 – Mon 15 February 2027",
-        "nights": "3 nights: Fri 12, Sat 13 & Sun 14 · take Monday off",
-        "short": "Fri 12 – Mon 15",
-        "label": "",
-    },
-    {
-        "key": "wk2",
-        "name": "Option B",
+        "name": "February mid-term break",
         "dates": "Sat 13 – Tue 16 February 2027",
         "nights": "3 nights: Sat 13, Sun 14 & Mon 15 · take Monday off, home on Tuesday",
         "short": "Sat 13 – Tue 16",
@@ -117,6 +111,12 @@ def _parse_available(value):
     return None
 
 
+def _label(wk: dict) -> str:
+    """How validation messages name an option: by name when there are
+    several, or just "the trip" when there's only one."""
+    return wk["name"] if len(WEEKENDS) > 1 else "the trip"
+
+
 def save_response(payload: dict):
     """Validate and upsert one family's response. Returns (record, None) on
     success or (None, error message)."""
@@ -129,14 +129,14 @@ def save_response(payload: dict):
         key = wk["key"]
         available = _parse_available(payload.get(f"{key}_available"))
         if available is None:
-            return None, f"Please say whether you can make {wk['name']}."
+            return None, f"Please say whether you can make {_label(wk)}."
         if available:
             try:
                 people = int(payload.get(f"{key}_people"))
             except (TypeError, ValueError):
-                return None, f"Please enter the number of people for {wk['name']}."
+                return None, f"Please enter the number of people for {_label(wk)}."
             if not 1 <= people <= MAX_PER_FAMILY:
-                return None, f"Number of people for {wk['name']} must be 1–{MAX_PER_FAMILY}."
+                return None, f"Number of people for {_label(wk)} must be 1–{MAX_PER_FAMILY}."
         else:
             people = 0
         record[f"{key}_available"] = "yes" if available else "no"
