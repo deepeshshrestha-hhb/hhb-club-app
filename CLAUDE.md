@@ -2186,7 +2186,7 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
 
 - **2026-11-28 — "Through the Years" slideshow video on the Photo Gallery.**
   A 2:44 slideshow of all 41 gallery photos, with captions and an original
-  synthesised instrumental, is hosted on YouTube as unlisted (`EEpTZNB8ngc`).
+  synthesised instrumental, is hosted on YouTube as unlisted (`EEpTZNB8ngc`; replaced the same day by a 7:00 version with 44 photos at 10s each, `69oCIeRCx_A`).
   It's embedded at the top of `/photos/gallery` (`#video` anchor), using
   `youtube-nocookie`. Video isn't stored in the repo or R2: Render's free tier
   isn't suited to streaming an ~89 MB file. The local copy is in `slideshow/`
