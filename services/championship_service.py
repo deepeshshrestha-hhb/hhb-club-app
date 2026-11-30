@@ -14,6 +14,10 @@ def list_championship_years():
                 years.append(int(f.stem.split("-")[-1].strip()))
             except ValueError:
                 pass
+    # A published live draw (no scoresheet yet) also lists its year.
+    from services.championship_draw_service import DRAW_YEAR, get_draw
+    if DRAW_YEAR not in years and get_draw():
+        years.append(DRAW_YEAR)
     return sorted(years, reverse=True)
 
 
@@ -130,7 +134,8 @@ def _parse_dates_rules(ws):
 def get_championship(year):
     path = TOURNAMENTS_DIR / f"HHB Annual Championships - {year}.xlsm"
     if not path.exists():
-        return None
+        from services.championship_draw_service import get_draw_championship
+        return get_draw_championship(year)
 
     wb = load_workbook_normalized(path, data_only=True)
 

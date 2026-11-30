@@ -138,7 +138,7 @@ def get_all_player_stats():
     # ── Annual Championships ─────────────────────────────────────────────────
     for year in list_championship_years():
         c = get_championship(year)
-        if not c:
+        if not c or c.get("is_draw_only"):  # drawn, not played yet
             continue
         for pool_key, pool_label in [("pool_a", "A"), ("pool_b", "B")]:
             pool = c.get(pool_key, {})

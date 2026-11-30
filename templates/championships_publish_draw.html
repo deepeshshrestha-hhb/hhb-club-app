@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <h1 class="page-title mb-1">Publish Championships {{ year }} Draw</h1>
+    <p class="text-muted mb-0">Check the pairs, then publish to
+        <a href="{{ url_for('tournaments.championships_detail', year=year) }}">/tournaments/championships/{{ year }}</a>.</p>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% elif not pools %}
+<div class="alert alert-info">No draw in this link. Use the Publish button on the offline draw page.</div>
+{% else %}
+{% if existing %}
+<div class="alert alert-warning">A draw was already published on {{ existing.published_at[:16].replace('T', ' ') }}. Publishing replaces it.</div>
+{% endif %}
+<div class="row">
+    {% for label, teams, pairs in pools %}
+    <div class="col-md-6 mb-3">
+        <div class="card hhb-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ label }}</h5>
+                <table class="table table-sm align-middle mb-0">
+                    <thead class="table-dark"><tr><th>#</th><th>Team</th><th>Players</th></tr></thead>
+                    <tbody>
+                    {% for t in teams %}
+                    <tr><td>{{ loop.index }}</td><td class="fw-bold">{{ t }}</td>
+                        <td class="small text-muted">{{ pairs[loop.index0][0] }} &amp; {{ pairs[loop.index0][1] }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<form method="post" class="mb-4">
+    <input type="hidden" name="d" value="{{ encoded }}">
+    <button type="submit" class="btn btn-hhb-primary text-white btn-lg">✅ Publish to website</button>
+</form>
+{% endif %}
+
+{% if existing %}
+<form method="post" onsubmit="return confirm('Remove the published {{ year }} draw from the website?');">
+    <input type="hidden" name="action" value="clear">
+    <button type="submit" class="btn btn-sm btn-outline-danger">Remove published draw</button>
+</form>
+{% endif %}
+{% endblock %}

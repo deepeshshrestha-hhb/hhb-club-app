@@ -96,3 +96,5 @@ data/AnnualDinner2026.tmp.xlsx
 # Christmas Lunch 2026 pre-orders (names, notes, payments)
 data/xmas2026_preorders.xlsx
 data/xmas2026_preorders.tmp.xlsx
+data/championship_draw_2027.json
+data/championship_draw_2027.json.tmp

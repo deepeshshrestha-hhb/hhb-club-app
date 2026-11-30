@@ -115,7 +115,9 @@ services/               # Business logic + data parsing (the heart of the app)
   calendar_service.py   # Weekly sessions (via Spond) + annual events (Excel)
   excel_service.py      # load_excel/save_excel + load_workbook_normalized() (backslash-zip fix)
   tournament_service.py # Generic tournament CRUD + Doubles .xlsm parser
-  championship_service.py
+  championship_service.py # .xlsm parser; falls back to championship_draw_service for 2027
+  championship_draw_service.py # Championships 2027 live pair draw (data/championship_draw_2027.json):
+                        #   A1/A2 + B1/B2 lists, 2026 group schedule, zeroed standings, TBD knockouts
   league_service.py     # Also: get_league_roster/resolve_attendee_names + write_weekly_scores()
                         #   (writes Weekly Score Upload matches into the live season's .xlsm)
   league_analytics_service.py # All-time cross-season League analytics (/tournaments/league/analytics):
@@ -2221,6 +2223,26 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   - **Fresh responses:** they go in a new file, `data/holiday_feb2027.json`.
     The November answers stay archived in R2 (`data/holiday_nov2026.json`)
     and never show here. The old November link still 404s.
+
+- **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
+  28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),
+  split by the live Club Rankings into Pool A (1-14) and Pool B (15-28), then
+  A1 (7) / A2 (7) and B1 / B2. Each team is one A1 + one A2 (or B1 + B2), so
+  the strongest players can't pair up. The lists are in
+  `championship_draw_service.POOLS` and in the offline page
+  `G:\My Drive\Party plans\HHB Club Annual Dinner 2026\hhb-championships-2027-draw.html`
+  (keep both in step). The page draws with `crypto.getRandomValues`, saves
+  progress in localStorage (a refresh doesn't lose it), and its Publish
+  button opens `/tournaments/championships/2027/publish-draw?d=<base64 JSON>`.
+  There an admin checks the pairs and confirms; it's saved to
+  `data/championship_draw_2027.json` (gitignored, R2). The draw travels in
+  the URL rather than a secret in the HTML; the route does its own admin
+  check because `admin_required` drops the query string on the login redirect.
+  Until a 2027 `.xlsm` exists, `get_championship(2027)` builds the page from
+  the draw: the 2026 group order (21 matches per pool), standings all zero,
+  knockouts TBD, dates 24 Jan / 31 Jan. It's flagged `is_draw_only`, and HHB
+  Score skips it. Team names use first names, with Alty / Nawaz / Tousif
+  (`SHORT_NAMES`). Admins can remove the draw from the publish page.
 
 ---
 
