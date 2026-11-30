@@ -1,4 +1,4 @@
-﻿from flask import Blueprint, render_template, request, redirect, url_for
+﻿from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from services.tournament_service import (
     get_all_tournaments,
     get_tournament_by_id,
@@ -123,6 +123,39 @@ def championships_detail(year):
                            prev_year=prev_year, next_year=next_year,
                            podium_photos=get_podium_photos(), photo_urls=get_podium_photo_pipe,
                            event_id=event_id, has_event_photos=has_event_photos(event_id))
+
+
+@tournament_bp.route("/tournaments/championships/<int:year>/publish-draw", methods=["GET", "POST"])
+def championships_publish_draw(year):
+    """Landing page for the offline draw page's Publish button (Annual
+    Dinner, 5 Dec 2026). GET shows the draw for an admin to confirm; POST
+    saves it, after which the championship page is built from it. Not
+    admin_required: that decorator's login redirect drops the query string,
+    which here carries the draw itself."""
+    from services import championship_draw_service as draws
+    if year != draws.DRAW_YEAR:
+        return "No draw for this year", 404
+    if not session.get("is_admin"):
+        return redirect(url_for("admin.login", next=request.full_path))
+    if request.method == "POST":
+        if request.form.get("action") == "clear":
+            draws.clear_draw()
+            flash("2027 draw removed.")
+            return redirect(url_for("tournaments.championships_index"))
+        draw, error = draws.decode_draw(request.form.get("d"))
+        if error:
+            flash(error)
+            return redirect(url_for("tournaments.championships_publish_draw", year=year, d=request.form.get("d")))
+        draws.publish_draw(draw)
+        return redirect(url_for("tournaments.championships_detail", year=year))
+    encoded = request.args.get("d") or ""
+    draw, error = draws.decode_draw(encoded) if encoded else (None, None)
+    pools = None
+    if draw:
+        pools = [(label, [draws.team_name(p) for p in draw[key]], draw[key])
+                 for key, label in (("pool_a", "Pool A"), ("pool_b", "Pool B"))]
+    return render_template("championships_publish_draw.html", year=year, encoded=encoded,
+                           pools=pools, error=error, existing=draws.get_draw())
 
 
 # --- HHB Annual Doubles League ---
