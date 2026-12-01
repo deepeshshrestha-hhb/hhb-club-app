@@ -5,6 +5,7 @@ from services.calendar_service import (
     get_weekly_sessions,
 )
 from services.photos_service import get_all_photos
+from services.championship_service import list_championship_years
 from services.analytics_service import maybe_refresh_async
 
 calendar_bp = Blueprint("calendar", __name__)
@@ -25,6 +26,9 @@ def calendar_page():
         calendar=weekly_sessions,
         annual_events=annual_events,
         photo_event_ids=photo_event_ids,
+        # 2027 Championships page exists once the draw is published
+        # (or a 2027 scoresheet is added).
+        championships_2027=2027 in list_championship_years(),
     )
 
 

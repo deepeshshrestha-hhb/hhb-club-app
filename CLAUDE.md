@@ -2243,6 +2243,9 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   knockouts TBD, dates 24 Jan / 31 Jan. It's flagged `is_draw_only`, and HHB
   Score skips it. Team names use first names, with Alty / Nawaz / Tousif
   (`SHORT_NAMES`). Admins can remove the draw from the publish page.
+  The Calendar's Annual Championships card shows a "DRAW PUBLISHED » View
+  Championship" badge after "2027: 24, 31 Jan" whenever 2027 is in
+  `list_championship_years()` (i.e. while a draw is published).
 
 ---
 
