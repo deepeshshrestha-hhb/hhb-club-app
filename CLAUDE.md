@@ -2046,6 +2046,9 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     "Now". A `@media print` block in `annual_dinner.css` fits it on one A4
     page (schedule left, menu right); this was checked by printing to PDF with
     headless Edge. The RSVP hero has a "View Programme & Menu" button.
+    **2026-12-01:** in print, the menu now sits at the bottom of the right
+    column (`align-self: end`), so the empty space above it shows the faces in
+    the background photo instead of the legs below a top-aligned menu.
 
 - **2026-11-13/14 — Morning "429 hibernate-rate-limited" outages: Render's
   block lifts by itself around 8 am; accepted as is.**

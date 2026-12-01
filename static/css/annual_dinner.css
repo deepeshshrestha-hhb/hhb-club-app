@@ -300,6 +300,9 @@
     .ad-prog-hero .ad-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6mm; max-width: none; }
     .ad-prog-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 6mm; }
     .ad-prog-grid section { margin-bottom: 0 !important; }
+    /* Menu sits at the bottom of the right column, so the space above it shows
+       the faces in the background photo, and the menu covers the legs and floor. */
+    .ad-prog-grid > #menu { align-self: end; }
     .ad-h2 { font-size: 13pt; margin-bottom: 2mm; }
     .ad-slot { padding: .8mm 2.5mm; margin-bottom: .9mm; break-inside: avoid; gap: 2mm; line-height: 1.25;
         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
