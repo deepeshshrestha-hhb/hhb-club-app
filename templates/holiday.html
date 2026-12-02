@@ -52,6 +52,10 @@
 
 {% block content %}
 <div class="holiday-wrap">
+    {% if is_admin %}
+    <div class="text-end small mb-2"><span class="badge text-bg-warning">🔒 Logged in as admin</span>
+        {% if accommodation %}<a href="#costCard" class="ms-1">Enter booking costs ↓</a>{% endif %}</div>
+    {% endif %}
 
     <!-- 1. Header -->
     <div class="holiday-hero mb-3">
@@ -131,27 +135,9 @@
     <div class="card shadow-sm mb-4 holiday-rule" id="costCard">
         <div class="card-body">
             <h2 class="h5 fw-bold mb-2">💷 Costs &amp; confirmation</h2>
-            <div id="costSummary"></div>
-            <ul class="small mb-3">
-                <li>We pay the deposit to secure the booking, and <strong>it is non-refundable</strong> if we cancel.</li>
-                {% for t in accommodation.terms[1:] %}<li>{{ t }}</li>{% endfor %}
-                <li>The cost is split equally per person: total ÷ everyone who's said yes.</li>
-            </ul>
-            <p class="fw-semibold mb-2">Each family: please tick to confirm you're happy to proceed and commit to
-                paying your share, so we can book.</p>
-            <div class="d-flex justify-content-end mb-1"><span class="small text-muted" id="commitCount"></span></div>
-            <div class="table-responsive">
-                <table class="table table-sm mb-0" id="commitTable">
-                    <thead class="table-light">
-                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-center">We commit</th></tr>
-                    </thead>
-                    <tbody id="commitRows"></tbody>
-                </table>
-            </div>
-
             {% if is_admin %}
-            <form class="alert alert-warning mt-3 mb-0" id="bookingForm" novalidate>
-                <div class="fw-semibold small mb-2">Admin: booking costs</div>
+            <form class="alert alert-warning mb-3" id="bookingForm" novalidate>
+                <div class="fw-semibold small mb-2">🔒 Admin: enter the booking costs here (only you can see this)</div>
                 <div class="row g-2 align-items-end">
                     <div class="col-6 col-md-3">
                         <label for="bookingTotal" class="form-label small mb-1">Total cost (£)</label>
@@ -173,6 +159,24 @@
                 </div>
             </form>
             {% endif %}
+            <div id="costSummary"></div>
+            <ul class="small mb-3">
+                <li>We pay the deposit to secure the booking, and <strong>it is non-refundable</strong> if we cancel.</li>
+                {% for t in accommodation.terms[1:] %}<li>{{ t }}</li>{% endfor %}
+                <li>The cost is split equally per person: total ÷ everyone who's said yes.</li>
+            </ul>
+            <p class="fw-semibold mb-2">Each family: please tick to confirm you're happy to proceed and commit to
+                paying your share, so we can book.</p>
+            <div class="d-flex justify-content-end mb-1"><span class="small text-muted" id="commitCount"></span></div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0" id="commitTable">
+                    <thead class="table-light">
+                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-center">We commit</th></tr>
+                    </thead>
+                    <tbody id="commitRows"></tbody>
+                </table>
+            </div>
+
         </div>
     </div>
     {% endif %}
