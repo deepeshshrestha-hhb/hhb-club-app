@@ -83,17 +83,24 @@ ACCOMMODATION = {
     # the page; without the file the page just leaves it out.
     "photo": "img/holiday/realfarms_courtyard.jpg",
     "cottages": [
+        # "families": who's staying there (FAMILIES names); head counts come
+        # live from their responses, so they stay right if a count changes.
         {"name": "Otter Cottage", "sleeps": 6,
          "rooms": "1 double with en-suite, 2 twins, 1 bathroom",
-         "extra": "Large upstairs living & dining room: our gathering spot"},
+         "extra": "Large upstairs living & dining room: our gathering spot",
+         "families": ["Keshav Dahal and family", "Pankaj Shah and family"]},
         {"name": "Hare Cottage", "sleeps": 5,
-         "rooms": "1 double, 1 twin with en-suite, 1 single, 1 bathroom"},
+         "rooms": "1 double, 1 twin with en-suite, 1 single, 1 bathroom",
+         "families": ["Barun Lal and family"]},
         {"name": "Fox Cottage", "sleeps": 4,
-         "rooms": "1 double, 1 twin with en-suite, 1 main bathroom"},
+         "rooms": "1 double, 1 twin with en-suite, 1 main bathroom",
+         "families": ["Deepesh Shrestha and family"]},
         {"name": "Roe Deer Cottage", "sleeps": 4,
-         "rooms": "1 double, 1 twin, 1 main bathroom"},
+         "rooms": "1 double, 1 twin, 1 main bathroom",
+         "families": ["Kalyan Bhandari and family"]},
         {"name": "Red Squirrel Cottage", "sleeps": 3,
-         "rooms": "1 double, 1 single, 2 bathrooms"},
+         "rooms": "1 double, 1 single, 2 bathrooms",
+         "families": ["Deepak Subedi and family"]},
     ],
     "highlights": [
         "All 5 cottages sit together around the Stables Courtyard.",
@@ -296,6 +303,18 @@ def _costs(data: dict) -> dict:
             "families": families}
 
 
+def _allocation(costs: dict) -> dict:
+    """Cottage name -> who's staying there, with each family's live head
+    count (0 if they haven't said Yes) and the cottage's total."""
+    out = {}
+    for c in (ACCOMMODATION or {}).get("cottages", []):
+        fams = [{"name": f.replace(" and family", ""),
+                 "people": costs["families"].get(f, {}).get("people", 0)}
+                for f in c.get("families", [])]
+        out[c["name"]] = {"families": fams, "people": sum(x["people"] for x in fams)}
+    return out
+
+
 def set_commitment(family: str, committed: bool):
     """A family ticks (or unticks) "happy to proceed and commit to paying".
     Only a family that has said Yes, and only once an admin has opened
@@ -391,6 +410,7 @@ def get_state() -> dict:
         "family_count": len(FAMILIES),
         "min_people": MIN_PEOPLE,
         "min_families": MIN_FAMILIES,
+        "allocation": _allocation(costs),
         "booking": {
             "total": _gbp(costs["total"]),
             "deposit": _gbp(costs["deposit"]),
