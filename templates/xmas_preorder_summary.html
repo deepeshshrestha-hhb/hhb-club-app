@@ -18,3 +18,7 @@
     {% include "_xmas_preorder_summary.html" %}
 </div>
 {% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/xp_frozen.js') }}?v={{ asset_version('js/xp_frozen.js') }}"></script>
+{% endblock %}

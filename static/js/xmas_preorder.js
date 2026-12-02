@@ -293,6 +293,7 @@
                 // Keep the "Exclude prices" switch in step with the page after the swap.
                 const hide = document.getElementById('xpHidePrices');
                 if (hide) hide.checked = document.documentElement.classList.contains('xp-no-prices');
+                if (window.xpSyncFrozen) window.xpSyncFrozen();
             }
         } catch (e) { /* keep the last copy */ }
     }

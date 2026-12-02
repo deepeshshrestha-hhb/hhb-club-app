@@ -58,6 +58,16 @@ footer { display: none; } /* club footer isn't relevant on this private page */
 #xpOrders .xp-fam-row td { background: #eaf2fb; font-weight: 700; }
 #xpOrders .xp-pending td { color: var(--xp-soft); font-style: italic; }
 #xpOrders tfoot td { font-weight: 700; }
+/* Family and Name stay frozen on the left while the rest of the table scrolls
+   sideways. Name sticks just right of Family: --xp-fam-w is the measured width
+   of the Family column, set by xp-frozen.js (7.5rem until then). */
+#xpOrders .xp-col-fam, #xpOrders .xp-col-name, #xpOrders .xp-col-famrow {
+    position: sticky; z-index: 1; }
+#xpOrders .xp-col-fam, #xpOrders .xp-col-famrow { left: 0; }
+/* Keeps Family narrow; long family names wrap onto two lines. */
+#xpOrders .xp-col-fam > div { width: 7rem; white-space: normal; }
+#xpOrders .xp-col-name { left: var(--xp-fam-w, 7.5rem); white-space: nowrap; box-shadow: inset -1px 0 0 var(--xp-line); }
+#xpOrders .xp-col-famrow { box-shadow: inset -1px 0 0 #c6dcf7; }
 
 .xp-toast { z-index: 1090; }
 .xp-allergens { color: var(--xp-soft); font-size: .85rem; text-align: center; }
@@ -81,6 +91,7 @@ footer { display: none; } /* club footer isn't relevant on this private page */
     #xpOrders th, #xpOrders td { padding: 2px 4px !important; color: #000 !important; }
     #xpOrders .xp-fam-row td { background: #e6e6e6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #xpOrders tr { break-inside: avoid; }
+    #xpOrders .xp-col-fam, #xpOrders .xp-col-name, #xpOrders .xp-col-famrow { position: static; }
     .badge { border: 1px solid #000; color: #000 !important; background: none !important; }
     /* Kitchen summary: plain block flow, not the flex grid. Chrome can't split a
        flex row across pages, so a long list (Drinks) spilled onto the next page
