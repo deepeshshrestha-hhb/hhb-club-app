@@ -2144,6 +2144,12 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     the user agreed it with the restaurant for Grishma, who had ordered Butter
     Chicken. Her order is changed by re-saving it on the live page (this
     sandbox can't reach the live site).
+  - **2026-12-02 — Family and Name are frozen in the All orders table**
+    (`position: sticky`), so on a phone the rest of the table scrolls under
+    them. Name's offset is the measured Family width (`--xp-fam-w`, set by
+    `static/js/xp_frozen.js`; the table sizes columns from content, so a fixed
+    offset overlapped). The family header row's first cell now spans just
+    those two columns. Print turns sticky off.
 
 - **2026-11-16 — League Final Standings now shows an NPD column** (before
   Win %). Ranking has always been Won -> NPD -> Win % (League Rule 9), but

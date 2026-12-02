@@ -262,5 +262,6 @@
         state: {{ state|tojson }}
     };
 </script>
+<script src="{{ url_for('static', filename='js/xp_frozen.js') }}?v={{ asset_version('js/xp_frozen.js') }}"></script>
 <script src="{{ url_for('static', filename='js/xmas_preorder.js') }}?v={{ asset_version('js/xmas_preorder.js') }}"></script>
 {% endblock %}
