@@ -16,6 +16,7 @@ synced prefix, so the file is pulled back down on every startup.
 import json
 import threading
 from datetime import datetime
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
 from config import Config
@@ -68,6 +69,44 @@ MIN_PEOPLE = 10
 MAX_PER_FAMILY = 15    # upper bound on "number of people" per family/option
 NOTE_MAX = 200
 
+# Proposed accommodation (None hides the section). Real Farms quoted 6 of
+# its 7 cottages incl. South Lodge (a 15-min walk away); we're proposing
+# only the 5 around the Stables Courtyard. Costs aren't set here: an admin
+# enters the quote on the page (set_booking), which also opens the
+# per-family "commit to pay" ticks.
+ACCOMMODATION = {
+    "name": "Kirkwood – Real Farms",
+    "area": "Dalton, near Lockerbie, Dumfriesshire DG11 1DH",
+    "url": "https://realfarms.co.uk/stay/cottage-options",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Kirkwood%2C+Dalton%2C+Lockerbie+DG11+1DH",
+    # Optional courtyard photo: save it at static/<photo> and it appears on
+    # the page; without the file the page just leaves it out.
+    "photo": "img/holiday/realfarms_courtyard.jpg",
+    "cottages": [
+        {"name": "Otter Cottage", "sleeps": 6,
+         "rooms": "1 double with en-suite, 2 twins, 1 bathroom",
+         "extra": "Large upstairs living & dining room: our gathering spot"},
+        {"name": "Hare Cottage", "sleeps": 5,
+         "rooms": "1 double, 1 twin with en-suite, 1 single, 1 bathroom"},
+        {"name": "Fox Cottage", "sleeps": 4,
+         "rooms": "1 double, 1 twin with en-suite, 1 main bathroom"},
+        {"name": "Roe Deer Cottage", "sleeps": 4,
+         "rooms": "1 double, 1 twin, 1 main bathroom"},
+        {"name": "Red Squirrel Cottage", "sleeps": 3,
+         "rooms": "1 double, 1 single, 2 bathrooms"},
+    ],
+    "highlights": [
+        "All 5 cottages sit together around the Stables Courtyard.",
+        "Shared games room in the courtyard, plus WiFi, laundry and a small children's play area.",
+        "Heating, gas and electricity are included (biomass boiler).",
+        "A farm estate of about 600 acres, with woodland and cycle trails.",
+    ],
+    "terms": [
+        "The deposit is non-refundable if we cancel.",
+        "The balance is due 6 weeks before arrival (around Sat 2 January 2027).",
+    ],
+}
+
 # ---------------------------------------------------------------------------
 
 # A new file per trip, so earlier trips' responses stay archived in R2
@@ -80,14 +119,16 @@ _lock = threading.Lock()
 
 
 def _load() -> dict:
-    if not DATA_PATH.exists():
-        return {"responses": {}}
-    try:
-        with open(DATA_PATH, encoding="utf-8") as f:
-            data = json.load(f)
-    except (json.JSONDecodeError, OSError):
-        return {"responses": {}}
+    data = {}
+    if DATA_PATH.exists():
+        try:
+            with open(DATA_PATH, encoding="utf-8") as f:
+                data = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            data = {}
     data.setdefault("responses", {})
+    data.setdefault("booking", {})
+    data.setdefault("commitments", {})
     return data
 
 
@@ -160,6 +201,7 @@ def delete_response(family: str) -> bool:
         if family not in data["responses"]:
             return False
         del data["responses"][family]
+        data["commitments"].pop(family, None)
         _save(data)
     return True
 
@@ -171,8 +213,111 @@ def clear_all() -> int:
         data = _load()
         n = len(data["responses"])
         data["responses"] = {}
+        data["commitments"] = {}
         _save(data)
     return n
+
+
+# ---- Booking costs + per-family commitment --------------------------------
+
+PENNY = Decimal("0.01")
+
+
+def _money(value):
+    """'2,450.00' / '£2450' / 2450 -> Decimal('2450.00'); blank -> None.
+    Raises ValueError on anything else."""
+    v = str(value if value is not None else "").replace("£", "").replace(",", "").strip()
+    if not v:
+        return None
+    try:
+        d = Decimal(v)
+    except InvalidOperation:
+        raise ValueError
+    if not d.is_finite() or d < 0 or d > 100000:
+        raise ValueError
+    return d.quantize(PENNY, ROUND_HALF_UP)
+
+
+def set_booking(payload: dict):
+    """Admin-only (gated in the route): save the quoted total and deposit,
+    and whether families can now tick to commit. Returns an error or None."""
+    try:
+        total = _money(payload.get("total"))
+        deposit = _money(payload.get("deposit"))
+    except ValueError:
+        return "Enter amounts as plain numbers, e.g. 2450 or 2450.00."
+    if total is not None and deposit is not None and deposit > total:
+        return "The deposit can't be more than the total."
+    confirm_open = bool(payload.get("confirm_open"))
+    if confirm_open and total is None:
+        return "Enter the total cost before opening confirmations."
+    with _lock:
+        data = _load()
+        data["booking"] = {
+            "total": str(total) if total is not None else None,
+            "deposit": str(deposit) if deposit is not None else None,
+            "confirm_open": confirm_open,
+            "updated_at": datetime.now(LOCAL_TZ).strftime("%Y-%m-%d %H:%M"),
+        }
+        _save(data)
+    return None
+
+
+def _share(amount, people, heads):
+    """A share of `amount` for `people` out of `heads`, split equally per head."""
+    if amount is None or not heads:
+        return None
+    return (amount * people / heads).quantize(PENNY, ROUND_HALF_UP)
+
+
+def _gbp(d):
+    return None if d is None else f"£{d:,.2f}"
+
+
+def _costs(data: dict) -> dict:
+    """Split the booking per head over everyone who has said Yes (the first
+    option; this is a single-option trip)."""
+    key = WEEKENDS[0]["key"]
+    booking = data["booking"]
+    total = Decimal(booking["total"]) if booking.get("total") else None
+    deposit = Decimal(booking["deposit"]) if booking.get("deposit") else None
+    going = {f: r[f"{key}_people"] for f, r in data["responses"].items()
+             if r.get(f"{key}_available") == "yes"}
+    heads = sum(going.values())
+    families = {}
+    for f, people in going.items():
+        t = _share(total, people, heads)
+        d = _share(deposit, people, heads)
+        families[f] = {"people": people, "total": t, "deposit": d,
+                       "balance": (t - d) if t is not None and d is not None else None}
+    return {"total": total, "deposit": deposit, "heads": heads,
+            "per_person": _share(total, 1, heads),
+            "per_person_deposit": _share(deposit, 1, heads),
+            "families": families}
+
+
+def set_commitment(family: str, committed: bool):
+    """A family ticks (or unticks) "happy to proceed and commit to paying".
+    Only a family that has said Yes, and only once an admin has opened
+    confirmations. Returns an error message or None."""
+    family = (family or "").strip()
+    with _lock:
+        data = _load()
+        if not data["booking"].get("confirm_open"):
+            return "Confirmations aren't open yet: we'll share the costs first."
+        fam = _costs(data)["families"].get(family)
+        if family not in FAMILIES or fam is None:
+            return "Only families who've said they're coming can confirm."
+        if committed:
+            data["commitments"][family] = {
+                "at": datetime.now(LOCAL_TZ).strftime("%Y-%m-%d %H:%M"),
+                # Snapshot, so the page can flag it if their amount changes later.
+                "amount": str(fam["total"]) if fam["total"] is not None else None,
+            }
+        else:
+            data["commitments"].pop(family, None)
+        _save(data)
+    return None
 
 
 def _display_time(iso_local: str) -> str:
@@ -188,14 +333,35 @@ def get_state() -> dict:
     """Everything the page needs: per-family rows (all 9, alphabetical) and
     per-option totals with the leading option."""
     with _lock:
-        responses = _load()["responses"]
+        data = _load()
+    responses = data["responses"]
+    costs = _costs(data)
+    booking = data["booking"]
 
     rows = []
     for family in FAMILIES:
         r = responses.get(family)
         if r:
             r = {**r, "updated_display": _display_time(r.get("updated_at"))}
-        rows.append({"family": family, "response": r})
+        fam = costs["families"].get(family)
+        c = data["commitments"].get(family) if fam else None
+        commit = None
+        if c:
+            snap = Decimal(c["amount"]) if c.get("amount") else None
+            commit = {
+                "at_display": _display_time(c.get("at")),
+                "amount": _gbp(snap),
+                # Their share has moved since they ticked (cost or headcount changed).
+                "changed": fam["total"] is not None and snap != fam["total"],
+            }
+        rows.append({
+            "family": family,
+            "response": r,
+            "going": fam is not None,
+            "people": fam["people"] if fam else 0,
+            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "balance")} if fam else None,
+            "commitment": commit,
+        })
 
     totals = []
     for wk in WEEKENDS:
@@ -225,4 +391,18 @@ def get_state() -> dict:
         "family_count": len(FAMILIES),
         "min_people": MIN_PEOPLE,
         "min_families": MIN_FAMILIES,
+        "booking": {
+            "total": _gbp(costs["total"]),
+            "deposit": _gbp(costs["deposit"]),
+            "balance": _gbp(costs["total"] - costs["deposit"])
+                if costs["total"] is not None and costs["deposit"] is not None else None,
+            "total_raw": booking.get("total") or "",
+            "deposit_raw": booking.get("deposit") or "",
+            "heads": costs["heads"],
+            "per_person": _gbp(costs["per_person"]),
+            "per_person_deposit": _gbp(costs["per_person_deposit"]),
+            "confirm_open": bool(booking.get("confirm_open")),
+            "going_families": len(costs["families"]),
+            "committed": sum(1 for f in costs["families"] if f in data["commitments"]),
+        },
     }

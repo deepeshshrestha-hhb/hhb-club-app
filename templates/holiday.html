@@ -40,6 +40,13 @@
     .awaiting { color: #9aa0a6; font-style: italic; }
     .strategy-img { max-width: 100%; border-radius: .5rem; cursor: zoom-in; }
     .holiday-toast { z-index: 1090; }
+    .stay-photo { width: 100%; max-height: 360px; object-fit: cover; border-radius: .5rem; }
+    .cost-figure { font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+    .cost-tile { background: var(--hhb-light); border-radius: .75rem; padding: .7rem .8rem; height: 100%; }
+    #commitTable td, #commitTable th { vertical-align: middle; font-size: .9rem; }
+    #commitTable .form-check-input { width: 1.4em; height: 1.4em; cursor: pointer; }
+    #commitTable .form-check-input:disabled { cursor: not-allowed; }
+    #commitTable tr.committed td { background: #eaf7f1; }
 </style>
 {% endblock %}
 
@@ -49,12 +56,112 @@
     <!-- 1. Header -->
     <div class="holiday-hero mb-3">
         <h1>{{ title }}</h1>
-        {% if weekends|length == 1 %}
+        {% if accommodation %}
+        <p><strong>{{ weekends[0].dates }}</strong> · {{ state.booking.heads }} people from
+            {{ state.booking.going_families }} families are in! Here's where we're proposing to stay. Once the final
+            costs are in, each family please tick to confirm so we can book.</p>
+        {% elif weekends|length == 1 %}
         <p>Our 3-night February mid-term break: <strong>{{ weekends[0].dates }}</strong> — tell us if your family can make it and how many of you are coming.</p>
         {% else %}
         <p>Two sets of dates for our 3-night February mid-term break — tell us which you can make (one or both) and how many of you are coming.</p>
         {% endif %}
     </div>
+
+    {% if accommodation %}
+    <!-- 1a. Proposed accommodation -->
+    <div class="card shadow-sm mb-3" id="accommodation">
+        <div class="card-body">
+            <h2 class="h5 fw-bold mb-1">🏡 Where we'd stay: {{ accommodation.name }}</h2>
+            <p class="text-muted small mb-2">{{ accommodation.area }} ·
+                <a href="{{ accommodation.map_url }}" target="_blank" rel="noopener">Map</a> ·
+                <a href="{{ accommodation.url }}" target="_blank" rel="noopener">Cottages website</a></p>
+
+            {% if accommodation_photo %}
+            <a href="{{ url_for('static', filename=accommodation_photo) }}" target="_blank" rel="noopener">
+                <img src="{{ url_for('static', filename=accommodation_photo) }}?v={{ asset_version(accommodation_photo) }}"
+                     class="stay-photo mb-3" alt="The cottages around the Stables Courtyard" loading="lazy">
+            </a>
+            {% endif %}
+
+            {% set beds = accommodation.cottages|sum(attribute='sleeps') %}
+            <h3 class="h6 fw-bold">The plan</h3>
+            <p>We're proposing to book the <strong>{{ accommodation.cottages|length }} cottages around the
+                Stables Courtyard</strong>. Together they sleep <strong>{{ beds }}</strong>, enough for
+                <span class="js-heads">everyone who's said yes</span>, and we'd all be together in one place.
+                Real Farms also has South Lodge (sleeps 6) on the same estate, but it's a 15-minute walk from
+                the courtyard, so we're leaving it out.</p>
+
+            <div class="table-responsive mb-3">
+                <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light"><tr><th>Cottage</th><th class="text-center">Sleeps</th><th>Rooms</th></tr></thead>
+                    <tbody>
+                        {% for c in accommodation.cottages %}
+                        <tr>
+                            <td class="fw-semibold text-nowrap">{{ c.name }}</td>
+                            <td class="text-center">{{ c.sleeps }}</td>
+                            <td class="small">{{ c.rooms }}{% if c.extra %}<div class="text-success">★ {{ c.extra }}</div>{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot><tr class="fw-bold"><td>Total</td><td class="text-center">{{ beds }}</td><td></td></tr></tfoot>
+                </table>
+            </div>
+
+            <ul class="mb-0 small">
+                {% for h in accommodation.highlights %}<li>{{ h }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- 1b. Costs + per-family commitment (rendered by holiday.js) -->
+    <div class="card shadow-sm mb-4 holiday-rule" id="costCard">
+        <div class="card-body">
+            <h2 class="h5 fw-bold mb-2">💷 Costs &amp; confirmation</h2>
+            <div id="costSummary"></div>
+            <ul class="small mb-3">
+                <li>We pay the deposit to secure the booking, and <strong>it is non-refundable</strong> if we cancel.</li>
+                {% for t in accommodation.terms[1:] %}<li>{{ t }}</li>{% endfor %}
+                <li>The cost is split equally per person: total ÷ everyone who's said yes.</li>
+            </ul>
+            <p class="fw-semibold mb-2">Each family: please tick to confirm you're happy to proceed and commit to
+                paying your share, so we can book.</p>
+            <div class="d-flex justify-content-end mb-1"><span class="small text-muted" id="commitCount"></span></div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0" id="commitTable">
+                    <thead class="table-light">
+                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-center">We commit</th></tr>
+                    </thead>
+                    <tbody id="commitRows"></tbody>
+                </table>
+            </div>
+
+            {% if is_admin %}
+            <form class="alert alert-warning mt-3 mb-0" id="bookingForm" novalidate>
+                <div class="fw-semibold small mb-2">Admin: booking costs</div>
+                <div class="row g-2 align-items-end">
+                    <div class="col-6 col-md-3">
+                        <label for="bookingTotal" class="form-label small mb-1">Total cost (£)</label>
+                        <input type="text" inputmode="decimal" class="form-control form-control-sm" id="bookingTotal" placeholder="e.g. 2450">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label for="bookingDeposit" class="form-label small mb-1">Deposit (£)</label>
+                        <input type="text" inputmode="decimal" class="form-control form-control-sm" id="bookingDeposit" placeholder="e.g. 450">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="bookingOpen">
+                            <label class="form-check-label small" for="bookingOpen">Open confirmations (families can tick)</label>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <button type="submit" class="btn btn-sm btn-dark w-100" id="bookingSave">Save</button>
+                    </div>
+                </div>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
 
     <!-- 2. Minimum-numbers rule -->
     <div class="card holiday-rule shadow-sm mb-3">
@@ -188,6 +295,7 @@
         weekends: {{ weekends|tojson }},
         maxPeople: {{ max_people }},
         isAdmin: {{ is_admin|tojson }},
+        hasAccommodation: {{ (accommodation is not none)|tojson }},
         state: {{ state|tojson }}
     };
 </script>

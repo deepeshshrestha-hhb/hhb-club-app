@@ -89,7 +89,135 @@
             }).join('') + '<td></td><td></td>' + (cfg.isAdmin ? '<td></td>' : '');
     }
 
-    function renderAll() { renderCards(); renderTable(); }
+    // ---- Costs + per-family commitment ----------------------------------
+    var committing = false;
+
+    function shortName(f) { return f.replace(/ and family$/, ''); }
+
+    function renderCosts() {
+        if (!cfg.hasAccommodation) return;
+        var b = state.booking;
+        var heads = plural(b.heads, 'person', 'people');
+        document.querySelectorAll('.js-heads').forEach(function (el) {
+            el.textContent = 'the ' + heads + ' who\'ve said yes';
+        });
+
+        var summary;
+        if (!b.total) {
+            summary = '<div class="alert alert-info small mb-3">⏳ <strong>Final costs to follow.</strong> ' +
+                'We\'ve asked Real Farms for the price of just these 5 cottages and the deposit. Once we have it, ' +
+                'it\'s split across the ' + heads + ' who\'ve said yes, and each family\'s share shows below.</div>';
+        } else {
+            var tile = function (label, value, sub) {
+                return '<div class="col-6 col-md-3"><div class="cost-tile"><div class="small text-muted">' + label +
+                    '</div><div class="cost-figure">' + esc(value || 'TBC') + '</div>' +
+                    (sub ? '<div class="small text-muted">' + sub + '</div>' : '') + '</div></div>';
+            };
+            summary = '<div class="row g-2 mb-3">' +
+                tile('Total (5 cottages, 3 nights)', b.total) +
+                tile('Deposit (non-refundable)', b.deposit, 'paid to secure the booking') +
+                tile('Balance', b.balance, 'due ~2 Jan 2027') +
+                tile('Per person', b.per_person, heads + (b.per_person_deposit ? ' · ' + esc(b.per_person_deposit) + ' deposit' : '')) +
+                '</div>';
+        }
+        document.getElementById('costSummary').innerHTML = summary;
+
+        var going = state.rows.filter(function (row) { return row.going; });
+        var rows = going.map(function (row) {
+            var c = row.commitment;
+            var share = row.cost && row.cost.total
+                ? '<div class="fw-semibold">' + esc(row.cost.total) + '</div>' +
+                  (row.cost.deposit ? '<div class="small text-muted">' + esc(row.cost.deposit) + ' deposit</div>' : '')
+                : '<span class="text-muted">TBC</span>';
+            var note = '';
+            if (c) {
+                note = '<div class="small text-success">Confirmed ' + esc(c.at_display) + '</div>';
+                if (c.changed) note += '<div class="small text-warning-emphasis">⚠ Share changed since then' +
+                    (c.amount ? ' (was ' + esc(c.amount) + ')' : '') + '</div>';
+            } else if (!b.confirm_open) {
+                note = '<div class="small text-muted">Opens once costs are in</div>';
+            }
+            return '<tr class="' + (c ? 'committed' : '') + '">' +
+                '<td class="fw-semibold">' + esc(shortName(row.family)) + '</td>' +
+                '<td class="text-center">' + row.people + '</td>' +
+                '<td class="text-end text-nowrap">' + share + '</td>' +
+                '<td class="text-center"><input type="checkbox" class="form-check-input commit-box" data-family="' +
+                    esc(row.family) + '"' + (c ? ' checked' : '') + (b.confirm_open && !committing ? '' : ' disabled') +
+                    ' aria-label="' + esc(shortName(row.family)) + ' commits to paying">' + note + '</td></tr>';
+        }).join('');
+        if (!going.length) rows = '<tr><td colspan="4" class="text-muted">No families have said yes yet.</td></tr>';
+        document.getElementById('commitRows').innerHTML = rows;
+        document.getElementById('commitCount').textContent =
+            b.committed + ' of ' + b.going_families + ' families confirmed';
+
+        var bf = document.getElementById('bookingForm');
+        if (bf && !bf.contains(document.activeElement)) {
+            document.getElementById('bookingTotal').value = b.total_raw;
+            document.getElementById('bookingDeposit').value = b.deposit_raw;
+            document.getElementById('bookingOpen').checked = b.confirm_open;
+        }
+    }
+
+    function postJson(path, payload) {
+        return fetch(cfg.apiBase + path, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload || {})
+        })
+            .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
+            .then(function (r) {
+                if (!r.ok || !r.body.ok) throw new Error((r.body && r.body.error) || 'Could not save - please try again.');
+                return r.body;
+            });
+    }
+
+    if (cfg.hasAccommodation) {
+        document.getElementById('commitRows').addEventListener('change', function (e) {
+            var box = e.target.closest('.commit-box');
+            if (!box) return;
+            var family = box.getAttribute('data-family');
+            var row = state.rows.filter(function (r) { return r.family === family; })[0];
+            var amount = row && row.cost && row.cost.total ? ' (' + row.cost.total + ')' : '';
+            var msg = box.checked
+                ? 'Confirm that ' + shortName(family) + '\'s family is happy to proceed and commits to paying its share' + amount +
+                  '?\n\nThe deposit is non-refundable once we book.'
+                : 'Remove the confirmation for ' + shortName(family) + '\'s family?';
+            if (!confirm(msg)) { box.checked = !box.checked; return; }
+            committing = true;
+            renderCosts();
+            postJson('/api/commit', { family: family, committed: box.checked })
+                .then(function (body) {
+                    state = body.state;
+                    toast(box.checked ? 'Thank you – ' + shortName(family) + '\'s family is confirmed.' : 'Confirmation removed.');
+                })
+                .catch(function (err) { alert(err.message); })
+                .finally(function () { committing = false; renderAll(); });
+        });
+
+        var bookingForm = document.getElementById('bookingForm');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var btn = document.getElementById('bookingSave');
+                btn.disabled = true;
+                postJson('/api/booking', {
+                    total: document.getElementById('bookingTotal').value,
+                    deposit: document.getElementById('bookingDeposit').value,
+                    confirm_open: document.getElementById('bookingOpen').checked
+                })
+                    .then(function (body) {
+                        state = body.state;
+                        document.activeElement && document.activeElement.blur();
+                        renderAll();
+                        toast('Booking costs saved.');
+                    })
+                    .catch(function (err) { alert(err.message); })
+                    .finally(function () { btn.disabled = false; });
+            });
+        }
+    }
+
+    function renderAll() { renderCards(); renderTable(); renderCosts(); }
 
     // ---- Form -----------------------------------------------------------
     function radio(key, val) { return document.getElementById(key + (val === 'yes' ? 'Yes' : 'No')); }
@@ -236,7 +364,7 @@
 
     // Pick up other families' answers while the page stays open.
     setInterval(function () {
-        if (saving || document.hidden) return;
+        if (saving || committing || document.hidden) return;
         fetch(cfg.apiBase + '/api/state')
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (s) { if (s) { state = s; renderAll(); } })
