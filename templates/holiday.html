@@ -98,17 +98,26 @@
 
             <div class="table-responsive mb-3">
                 <table class="table table-sm align-middle mb-0">
-                    <thead class="table-light"><tr><th>Cottage</th><th class="text-center">Sleeps</th><th>Rooms</th></tr></thead>
+                    <thead class="table-light"><tr><th>Cottage</th><th class="text-center">Sleeps</th><th>Staying</th><th>Rooms</th></tr></thead>
                     <tbody>
+                        {% set ns = namespace(staying=0) %}
                         {% for c in accommodation.cottages %}
+                        {% set alloc = state.allocation.get(c.name) %}
                         <tr>
                             <td class="fw-semibold text-nowrap">{{ c.name }}</td>
                             <td class="text-center">{{ c.sleeps }}</td>
+                            <td class="small text-nowrap">
+                                {% if alloc and alloc.families %}
+                                {% set ns.staying = ns.staying + alloc.people %}
+                                {% for f in alloc.families %}<div>{{ f.name }} ({{ f.people }})</div>{% endfor %}
+                                {% if alloc.families|length > 1 %}<div class="fw-semibold">= {{ alloc.people }} people</div>{% endif %}
+                                {% else %}<span class="text-muted">–</span>{% endif %}
+                            </td>
                             <td class="small">{{ c.rooms }}{% if c.extra %}<div class="text-success">★ {{ c.extra }}</div>{% endif %}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
-                    <tfoot><tr class="fw-bold"><td>Total</td><td class="text-center">{{ beds }}</td><td></td></tr></tfoot>
+                    <tfoot><tr class="fw-bold"><td>Total</td><td class="text-center">{{ beds }}</td><td>{{ ns.staying }} people</td><td></td></tr></tfoot>
                 </table>
             </div>
 
