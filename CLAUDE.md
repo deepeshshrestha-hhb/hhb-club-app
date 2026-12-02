@@ -2227,6 +2227,27 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     The November answers stay archived in R2 (`data/holiday_nov2026.json`)
     and never show here. The old November link still 404s.
 
+- **2026-12-02 — Holiday page: proposed accommodation + per-family "commit
+  to pay" ticks.** 21 people from 6 families said yes for 13-16 Feb 2027. The
+  page now leads with the plan: the 5 Real Farms (Kirkwood, near Lockerbie)
+  cottages around the Stables Courtyard (Otter, Hare, Fox, Roe Deer, Red
+  Squirrel, sleeping 22). South Lodge is left out because it's a 15-minute
+  walk away. Details live in `holiday_service.ACCOMMODATION`, which replaces
+  the November poll's "no venue" rule for this trip. Then comes a Costs &
+  confirmation card:
+  - **Costs:** an admin enters the total and deposit on the page
+    (`POST …/api/booking`). The split is equal per head over everyone who
+    said Yes (`Decimal`, rounded half-up per family).
+  - **Commit tick:** the admin's "Open confirmations" switch enables one tick
+    per Yes family (`POST …/api/commit`, open to anyone with the link). Each
+    tick snapshots that family's share, and the page shows a warning if the
+    share changes later.
+  - **Storage:** `booking` and `commitments` keys sit in the same
+    `data/holiday_feb2027.json`.
+  - **Photo:** an optional courtyard photo shows only when
+    `static/img/holiday/realfarms_courtyard.jpg` exists. The Real Farms site
+    had no courtyard image to use.
+
 - **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
   28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),
   split by the live Club Rankings into Pool A (1-14) and Pool B (15-28), then

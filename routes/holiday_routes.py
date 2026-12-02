@@ -5,7 +5,10 @@ pages) and not listed in robots.txt - listing it there would reveal the path.
 Only the exact slug in holiday_service.HOLIDAY_SLUG resolves; anything else
 404s. Every response carries X-Robots-Tag: noindex.
 """
-from flask import Blueprint, abort, jsonify, make_response, render_template, request, session
+from pathlib import Path
+
+from flask import (Blueprint, abort, current_app, jsonify, make_response, render_template,
+                   request, session)
 
 from services import holiday_service as hs
 
@@ -15,6 +18,14 @@ holiday_bp = Blueprint("holiday", __name__)
 def _check_slug(slug):
     if slug != hs.HOLIDAY_SLUG:
         abort(404)
+
+
+def _accommodation_photo():
+    """The courtyard photo's static path, or None until the file is added."""
+    photo = (hs.ACCOMMODATION or {}).get("photo")
+    if photo and (Path(current_app.static_folder) / photo).is_file():
+        return photo
+    return None
 
 
 @holiday_bp.after_request
@@ -39,6 +50,8 @@ def page(slug):
         max_people=hs.MAX_PER_FAMILY,
         note_max=hs.NOTE_MAX,
         site_url=hs.SITE_URL,
+        accommodation=hs.ACCOMMODATION,
+        accommodation_photo=_accommodation_photo(),
         state=hs.get_state(),
         is_admin=bool(session.get("is_admin")),
     )
@@ -57,6 +70,18 @@ def api_respond(slug):
     if error:
         return jsonify({"ok": False, "error": error}), 400
     return jsonify({"ok": True, "record": record, "state": hs.get_state()})
+
+
+@holiday_bp.route(f"/holiday/{hs.HOLIDAY_ID}-<slug>/api/commit", methods=["POST"])
+def api_commit(slug):
+    """A family ticks/unticks "happy to proceed and commit to paying".
+    Open to anyone with the link (same trust model as the responses)."""
+    _check_slug(slug)
+    body = request.get_json(silent=True) or {}
+    error = hs.set_commitment(body.get("family"), bool(body.get("committed")))
+    if error:
+        return jsonify({"ok": False, "error": error}), 400
+    return jsonify({"ok": True, "state": hs.get_state()})
 
 
 # ---- Admin: delete responses (e.g. to start clean after testing) ----------
@@ -85,3 +110,14 @@ def api_clear(slug):
     _require_admin()
     removed = hs.clear_all()
     return jsonify({"ok": True, "removed": removed, "state": hs.get_state()})
+
+
+@holiday_bp.route(f"/holiday/{hs.HOLIDAY_ID}-<slug>/api/booking", methods=["POST"])
+def api_booking(slug):
+    """Admin: set the quoted total + deposit, and open/close confirmations."""
+    _check_slug(slug)
+    _require_admin()
+    error = hs.set_booking(request.get_json(silent=True) or {})
+    if error:
+        return jsonify({"ok": False, "error": error}), 400
+    return jsonify({"ok": True, "state": hs.get_state()})
