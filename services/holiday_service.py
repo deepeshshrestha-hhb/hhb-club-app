@@ -59,7 +59,7 @@ FAMILIES = [
     "Kalyan Bhandari and family",
     "Keshav Bhattarai and family",
     "Keshav Dahal and family",
-    "Pankaj Shah and family",
+    "Pujan Rai and family",
     "Ram Aryal and family",
 ]
 
@@ -88,7 +88,7 @@ ACCOMMODATION = {
         {"name": "Otter Cottage", "sleeps": 6,
          "rooms": "1 double with en-suite, 2 twins, 1 bathroom",
          "extra": "Large upstairs living & dining room: our gathering spot",
-         "families": ["Keshav Dahal and family", "Pankaj Shah and family"]},
+         "families": ["Keshav Dahal and family", "Pujan Rai and family"]},
         {"name": "Hare Cottage", "sleeps": 5,
          "rooms": "1 double, 1 twin with en-suite, 1 single, 1 bathroom",
          "families": ["Barun Lal and family"]},
@@ -125,6 +125,10 @@ DATA_PATH = Path(Config.DATA_DIR) / "holiday_feb2027.json"
 _lock = threading.Lock()
 
 
+# Old family name -> new one. Pujan (not Pankaj) is the one actually going.
+RENAMED_FAMILIES = {"Pankaj Shah and family": "Pujan Rai and family"}
+
+
 def _load() -> dict:
     data = {}
     if DATA_PATH.exists():
@@ -136,6 +140,14 @@ def _load() -> dict:
     data.setdefault("responses", {})
     data.setdefault("booking", {})
     data.setdefault("commitments", {})
+    # Family renames: move any saved reply/tick across to the new name.
+    for old, new in RENAMED_FAMILIES.items():
+        for section in ("responses", "commitments"):
+            if old in data[section] and new not in data[section]:
+                rec = data[section].pop(old)
+                if isinstance(rec, dict) and rec.get("family") == old:
+                    rec["family"] = new
+                data[section][new] = rec
     return data
 
 
