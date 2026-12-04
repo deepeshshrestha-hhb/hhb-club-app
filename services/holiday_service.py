@@ -134,6 +134,15 @@ _lock = threading.Lock()
 # Old family name -> new one. Pujan (not Pankaj) is the one actually going.
 RENAMED_FAMILIES = {"Pankaj Shah and family": "Pujan Rai and family"}
 
+# Deposit money each family has already sent (entered by hand from the
+# admin's records). "Balance" on the page = accommodation + deposit - this.
+DEPOSITS_PAID = {
+    "Deepak Subedi and family": "64.29",
+    "Pujan Rai and family": "21.43",
+    "Kalyan Bhandari and family": "85.71",
+    "Keshav Dahal and family": "85.71",
+}
+
 
 def _load() -> dict:
     data = {}
@@ -315,6 +324,9 @@ def _costs(data: dict) -> dict:
         # accommodation, so "to_pay" is the two added together.
         families[f] = {"people": people, "total": t, "deposit": d,
                        "to_pay": (t + d) if t is not None and d is not None else None}
+        paid = Decimal(DEPOSITS_PAID.get(f, "0"))
+        families[f]["paid"] = paid
+        families[f]["balance"] = (families[f]["to_pay"] - paid) if families[f]["to_pay"] is not None else None
     return {"total": total, "deposit": deposit, "heads": heads,
             "per_person": _share(total, 1, heads),
             "per_person_deposit": _share(deposit, 1, heads),
@@ -396,7 +408,7 @@ def get_state() -> dict:
             "response": r,
             "going": fam is not None,
             "people": fam["people"] if fam else 0,
-            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "to_pay")} if fam else None,
+            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "to_pay", "paid", "balance")} if fam else None,
             "commitment": commit,
         })
 

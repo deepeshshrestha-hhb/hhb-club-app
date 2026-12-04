@@ -132,8 +132,6 @@
             var note = '';
             if (c) {
                 note = '<div class="small text-success">Confirmed ' + esc(c.at_display) + '</div>';
-                if (c.changed) note += '<div class="small text-warning-emphasis">⚠ Share changed since then' +
-                    (c.amount ? ' (was ' + esc(c.amount) + ')' : '') + '</div>';
             } else if (!b.confirm_open) {
                 note = '<div class="small text-muted">Opens once costs are in</div>';
             }
@@ -141,11 +139,14 @@
                 '<td class="fw-semibold">' + esc(shortName(row.family)) + '</td>' +
                 '<td class="text-center">' + row.people + '</td>' +
                 '<td class="text-end text-nowrap">' + share + '</td>' +
+                '<td class="text-end text-nowrap">' + (row.cost && row.cost.paid !== '£0.00' && row.cost.paid
+                    ? esc(row.cost.paid) : '<span class="text-muted">–</span>') + '</td>' +
+                '<td class="text-end text-nowrap fw-semibold">' + (row.cost && row.cost.balance ? esc(row.cost.balance) : '<span class="text-muted">TBC</span>') + '</td>' +
                 '<td class="text-center"><input type="checkbox" class="form-check-input commit-box" data-family="' +
                     esc(row.family) + '"' + (c ? ' checked' : '') + (b.confirm_open && !committing ? '' : ' disabled') +
                     ' aria-label="' + esc(shortName(row.family)) + ' commits to paying">' + note + '</td></tr>';
         }).join('');
-        if (!going.length) rows = '<tr><td colspan="4" class="text-muted">No families have said yes yet.</td></tr>';
+        if (!going.length) rows = '<tr><td colspan="6" class="text-muted">No families have said yes yet.</td></tr>';
         document.getElementById('commitRows').innerHTML = rows;
         document.getElementById('commitCount').textContent =
             b.committed + ' of ' + b.going_families + ' families confirmed';
