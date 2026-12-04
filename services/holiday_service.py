@@ -69,9 +69,9 @@ MIN_PEOPLE = 10
 MAX_PER_FAMILY = 15    # upper bound on "number of people" per family/option
 NOTE_MAX = 200
 
-# Accommodation (None hides the section): 6 of Real Farms' 7 cottages - the
-# 5 around the Stables Courtyard plus South Lodge (a 15-min walk away), taken
-# once Ram Aryal's family joined. Costs aren't set here: an admin
+# Accommodation (None hides the section): Real Farms' 5 cottages around the
+# Stables Courtyard. (South Lodge was briefly added for Ram Aryal's family,
+# who then dropped out.) Costs aren't set here: an admin
 # enters the quote on the page (set_booking), which also opens the
 # per-family "commit to pay" ticks.
 ACCOMMODATION = {
@@ -101,21 +101,16 @@ ACCOMMODATION = {
         {"name": "Red Squirrel Cottage", "sleeps": 3,
          "rooms": "1 double, 1 single, 2 bathrooms",
          "families": ["Deepak Subedi and family"]},
-        {"name": "South Lodge", "sleeps": 6,
-         "rooms": "3 bedrooms",
-         "extra": "On the same estate, a 15-minute walk from the courtyard",
-         "families": ["Ram Aryal and family"]},
     ],
     "highlights": [
-        "5 of the 6 cottages sit together around the Stables Courtyard; South Lodge is a 15-minute walk away on the same estate.",
+        "All 5 cottages sit together around the Stables Courtyard.",
         "Shared games room in the courtyard, plus WiFi, laundry and a small children's play area.",
         "Heating, gas and electricity are included (biomass boiler).",
         "A farm estate of about 600 acres, with woodland and cycle trails.",
     ],
     "terms": [
         "The £450 security deposit is paid now to secure the booking. It's on top of the "
-        "accommodation cost (not taken off it) and is refunded after the stay, less any "
-        "charges such as South Lodge's gas.",
+        "accommodation cost (not taken off it) and is refunded after the stay.",
         "The accommodation cost is due 6 weeks before arrival (around Sat 2 January 2027).",
     ],
 }
@@ -142,7 +137,7 @@ DEPOSITS_PAID = {
     "Kalyan Bhandari and family": "85.71",
     "Keshav Dahal and family": "85.71",
     "Barun Lal and family": "83.33",
-    "Deepesh Shrestha and family": "66.67",
+    "Deepesh Shrestha and family": "85.71",
 }
 
 

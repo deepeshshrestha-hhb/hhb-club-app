@@ -2259,6 +2259,11 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     data on load). The £450 is now a **refundable security deposit paid on top
     of** the accommodation (£2,699), not taken off it: each family's share is
     accommodation + deposit (`to_pay`), and there's no "balance" any more.
+  - **2026-12-04 (later) — back to 5 cottages.** Ram Aryal's family dropped
+    out, so South Lodge is gone again (21 people, £2,269 + £450). Deposits paid
+    so far are hand-entered in `DEPOSITS_PAID`; the page shows Paid so far and
+    Balance (accommodation + deposit - paid). The admin pays the £450 deposit
+    and collects the shares, so his family counts as paid in full.
 
 - **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
   28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),
