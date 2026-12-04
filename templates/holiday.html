@@ -89,9 +89,8 @@
 
             {% set beds = accommodation.cottages|sum(attribute='sleeps') %}
             <h3 class="h6 fw-bold">The plan</h3>
-            <p>We're booking <strong>{{ accommodation.cottages|length }} cottages</strong>: the 5 around the
-                Stables Courtyard, plus <strong>South Lodge</strong> on the same estate (a 15-minute walk away) for
-                Ram Aryal's family. Together they sleep <strong>{{ beds }}</strong>, enough for
+            <p>We're booking <strong>{{ accommodation.cottages|length }} cottages</strong>, all together around the
+                Stables Courtyard. Together they sleep <strong>{{ beds }}</strong>, enough for
                 <span class="js-heads">everyone who's said yes</span>.</p>
 
             <div class="table-responsive mb-3">
