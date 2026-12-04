@@ -69,9 +69,9 @@ MIN_PEOPLE = 10
 MAX_PER_FAMILY = 15    # upper bound on "number of people" per family/option
 NOTE_MAX = 200
 
-# Proposed accommodation (None hides the section). Real Farms quoted 6 of
-# its 7 cottages incl. South Lodge (a 15-min walk away); we're proposing
-# only the 5 around the Stables Courtyard. Costs aren't set here: an admin
+# Accommodation (None hides the section): 6 of Real Farms' 7 cottages - the
+# 5 around the Stables Courtyard plus South Lodge (a 15-min walk away), taken
+# once Ram Aryal's family joined. Costs aren't set here: an admin
 # enters the quote on the page (set_booking), which also opens the
 # per-family "commit to pay" ticks.
 ACCOMMODATION = {
@@ -101,16 +101,22 @@ ACCOMMODATION = {
         {"name": "Red Squirrel Cottage", "sleeps": 3,
          "rooms": "1 double, 1 single, 2 bathrooms",
          "families": ["Deepak Subedi and family"]},
+        {"name": "South Lodge", "sleeps": 6,
+         "rooms": "3 bedrooms",
+         "extra": "On the same estate, a 15-minute walk from the courtyard",
+         "families": ["Ram Aryal and family"]},
     ],
     "highlights": [
-        "All 5 cottages sit together around the Stables Courtyard.",
+        "5 of the 6 cottages sit together around the Stables Courtyard; South Lodge is a 15-minute walk away on the same estate.",
         "Shared games room in the courtyard, plus WiFi, laundry and a small children's play area.",
         "Heating, gas and electricity are included (biomass boiler).",
         "A farm estate of about 600 acres, with woodland and cycle trails.",
     ],
     "terms": [
-        "The deposit is non-refundable if we cancel.",
-        "The balance is due 6 weeks before arrival (around Sat 2 January 2027).",
+        "The £450 security deposit is paid now to secure the booking. It's on top of the "
+        "accommodation cost (not taken off it) and is refunded after the stay, less any "
+        "charges such as South Lodge's gas.",
+        "The accommodation cost is due 6 weeks before arrival (around Sat 2 January 2027).",
     ],
 }
 
@@ -265,8 +271,6 @@ def set_booking(payload: dict):
         deposit = _money(payload.get("deposit"))
     except ValueError:
         return "Enter amounts as plain numbers, e.g. 2450 or 2450.00."
-    if total is not None and deposit is not None and deposit > total:
-        return "The deposit can't be more than the total."
     confirm_open = bool(payload.get("confirm_open"))
     if confirm_open and total is None:
         return "Enter the total cost before opening confirmations."
@@ -307,8 +311,10 @@ def _costs(data: dict) -> dict:
     for f, people in going.items():
         t = _share(total, people, heads)
         d = _share(deposit, people, heads)
+        # The deposit is a refundable security deposit paid on top of the
+        # accommodation, so "to_pay" is the two added together.
         families[f] = {"people": people, "total": t, "deposit": d,
-                       "balance": (t - d) if t is not None and d is not None else None}
+                       "to_pay": (t + d) if t is not None and d is not None else None}
     return {"total": total, "deposit": deposit, "heads": heads,
             "per_person": _share(total, 1, heads),
             "per_person_deposit": _share(deposit, 1, heads),
@@ -390,7 +396,7 @@ def get_state() -> dict:
             "response": r,
             "going": fam is not None,
             "people": fam["people"] if fam else 0,
-            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "balance")} if fam else None,
+            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "to_pay")} if fam else None,
             "commitment": commit,
         })
 
@@ -426,7 +432,7 @@ def get_state() -> dict:
         "booking": {
             "total": _gbp(costs["total"]),
             "deposit": _gbp(costs["deposit"]),
-            "balance": _gbp(costs["total"] - costs["deposit"])
+            "to_pay": _gbp(costs["total"] + costs["deposit"])
                 if costs["total"] is not None and costs["deposit"] is not None else None,
             "total_raw": booking.get("total") or "",
             "deposit_raw": booking.get("deposit") or "",

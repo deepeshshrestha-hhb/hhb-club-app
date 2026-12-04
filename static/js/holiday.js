@@ -105,7 +105,7 @@
         var summary;
         if (!b.total) {
             summary = '<div class="alert alert-info small mb-3">⏳ <strong>Final costs to follow.</strong> ' +
-                'We\'ve asked Real Farms for the price of just these 5 cottages and the deposit. Once we have it, ' +
+                'Once we have the price and the deposit from Real Farms, ' +
                 'it\'s split across the ' + heads + ' who\'ve said yes, and each family\'s share shows below.</div>';
         } else {
             var tile = function (label, value, sub) {
@@ -114,10 +114,10 @@
                     (sub ? '<div class="small text-muted">' + sub + '</div>' : '') + '</div></div>';
             };
             summary = '<div class="row g-2 mb-3">' +
-                tile('Total (5 cottages, 3 nights)', b.total) +
-                tile('Deposit (non-refundable)', b.deposit, 'paid to secure the booking') +
-                tile('Balance', b.balance, 'due ~2 Jan 2027') +
-                tile('Per person', b.per_person, heads + (b.per_person_deposit ? ' · ' + esc(b.per_person_deposit) + ' deposit' : '')) +
+                tile('Accommodation (3 nights)', b.total, 'due ~2 Jan 2027') +
+                tile('Security deposit', b.deposit, 'refundable · paid now, on top') +
+                tile('Per person', b.per_person, 'accommodation · ' + heads) +
+                tile('Deposit per person', b.per_person_deposit, 'refunded after the stay') +
                 '</div>';
         }
         document.getElementById('costSummary').innerHTML = summary;
@@ -127,7 +127,7 @@
             var c = row.commitment;
             var share = row.cost && row.cost.total
                 ? '<div class="fw-semibold">' + esc(row.cost.total) + '</div>' +
-                  (row.cost.deposit ? '<div class="small text-muted">' + esc(row.cost.deposit) + ' deposit</div>' : '')
+                  (row.cost.deposit ? '<div class="small text-muted">' + '+ ' + esc(row.cost.deposit) + ' refundable deposit</div>' : '')
                 : '<span class="text-muted">TBC</span>';
             var note = '';
             if (c) {
@@ -180,7 +180,8 @@
             var amount = row && row.cost && row.cost.total ? ' (' + row.cost.total + ')' : '';
             var msg = box.checked
                 ? 'Confirm that ' + shortName(family) + '\'s family is happy to proceed and commits to paying its share' + amount +
-                  '?\n\nThe deposit is non-refundable once we book.'
+                  '?\n\nThe refundable security deposit is paid on top' +
+                  (row && row.cost && row.cost.deposit ? ' (' + row.cost.deposit + ')' : '') + '.'
                 : 'Remove the confirmation for ' + shortName(family) + '\'s family?';
             if (!confirm(msg)) { box.checked = !box.checked; return; }
             committing = true;

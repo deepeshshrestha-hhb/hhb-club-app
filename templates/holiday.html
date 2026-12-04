@@ -89,16 +89,10 @@
 
             {% set beds = accommodation.cottages|sum(attribute='sleeps') %}
             <h3 class="h6 fw-bold">The plan</h3>
-            <p>We're proposing to book the <strong>{{ accommodation.cottages|length }} cottages around the
-                Stables Courtyard</strong>. Together they sleep <strong>{{ beds }}</strong>, enough for
-                <span class="js-heads">everyone who's said yes</span>, and we'd all be together in one place.
-                Real Farms also has South Lodge (sleeps 6) on the same estate, but it's a 15-minute walk from
-                the courtyard, so we're leaving it out.</p>
-            <div class="alert alert-light border small mb-3">
-                <strong>Not confirmed yet?</strong> If your family decides to join later, you can try booking
-                <strong>South Lodge</strong> (sleeps 6) on the same estate. We can't hold it, though, so it may or
-                may not still be available in January. That's down to luck!
-            </div>
+            <p>We're booking <strong>{{ accommodation.cottages|length }} cottages</strong>: the 5 around the
+                Stables Courtyard, plus <strong>South Lodge</strong> on the same estate (a 15-minute walk away) for
+                Ram Aryal's family. Together they sleep <strong>{{ beds }}</strong>, enough for
+                <span class="js-heads">everyone who's said yes</span>.</p>
 
             <div class="table-responsive mb-3">
                 <table class="table table-sm align-middle mb-0">
@@ -161,9 +155,8 @@
             {% endif %}
             <div id="costSummary"></div>
             <ul class="small mb-3">
-                <li>We pay the deposit to secure the booking, and <strong>it is non-refundable</strong> if we cancel.</li>
-                {% for t in accommodation.terms[1:] %}<li>{{ t }}</li>{% endfor %}
-                <li>The cost is split equally per person: total ÷ everyone who's said yes.</li>
+                {% for t in accommodation.terms %}<li>{{ t }}</li>{% endfor %}
+                <li>Both the accommodation and the deposit are split equally per person, across everyone who's said yes.</li>
             </ul>
             <p class="fw-semibold mb-2">Each family: please tick to confirm you're happy to proceed and commit to
                 paying your share, so we can book.</p>
