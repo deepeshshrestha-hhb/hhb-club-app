@@ -142,6 +142,7 @@ DEPOSITS_PAID = {
     "Kalyan Bhandari and family": "85.71",
     "Keshav Dahal and family": "85.71",
     "Barun Lal and family": "83.33",
+    "Deepesh Shrestha and family": "66.67",
 }
 
 
