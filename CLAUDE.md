@@ -2247,6 +2247,12 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   - **Photo:** an optional courtyard photo shows only when
     `static/img/holiday/realfarms_courtyard.jpg` exists. The Real Farms site
     had no courtyard image to use.
+  - **2026-12-04 — 6 cottages, refundable deposit.** Ram Aryal's family (6)
+    joined, so South Lodge (sleeps 6, 15-min walk) was added for them: 28 beds,
+    27 people. Pankaj Shah was renamed Pujan Rai (`RENAMED_FAMILIES` moves saved
+    data on load). The £450 is now a **refundable security deposit paid on top
+    of** the accommodation (£2,699), not taken off it: each family's share is
+    accommodation + deposit (`to_pay`), and there's no "balance" any more.
 
 - **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
   28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),
