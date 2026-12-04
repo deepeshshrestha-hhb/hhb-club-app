@@ -174,6 +174,19 @@
     </div>
     {% endif %}
 
+    {% if accommodation %}
+    <!-- Original availability poll: kept for reference, collapsed now numbers are in -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <button class="btn btn-link text-decoration-none fw-semibold p-0 w-100 text-start collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#pollCollapse" aria-expanded="false" aria-controls="pollCollapse">
+                ▸ Earlier sign-up poll: minimum numbers, responses &amp; holiday strategy
+            </button>
+        </div>
+        <div class="collapse" id="pollCollapse">
+            <div class="card-body">
+    {% endif %}
+
     <!-- 2. Minimum-numbers rule -->
     <div class="card holiday-rule shadow-sm mb-3">
         <div class="card-body">
@@ -287,6 +300,12 @@
             </div>
         </div>
     </div>
+
+    {% if accommodation %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
 </div>
 
 <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 holiday-toast">
