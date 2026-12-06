@@ -124,6 +124,45 @@
   #notes ol { margin: 4px 0 10px 18px; padding: 0; }
   #notes .flag { color: #ffcf6e; }
   #notes .muted { color: rgba(255,255,255,.55); }
+
+  /* ---- website archive: no full-screen button, phone layout ---- */
+  #fs { display: none; }
+  @media (max-width: 760px), (orientation: portrait) {
+    #stage { overflow-y: auto; align-items: stretch; padding: 5vw 5vw 96px; }
+    .slide { margin: auto 0; }
+    .kicker { font-size: 13px; letter-spacing: 2px; margin-bottom: 10px; }
+    h1 { font-size: clamp(34px, 11vw, 64px); letter-spacing: 0; margin-bottom: 14px; }
+    h2, .award h2 { font-size: clamp(24px, 7.5vw, 44px); margin-bottom: 12px; }
+    .sub { font-size: 17px; max-width: none; }
+    .icon { font-size: 56px; margin-bottom: 10px; }
+    .icon.sm, .award .icon.sm { font-size: 40px; }
+    .rule { width: 90px; height: 5px; margin: 18px auto; }
+    .film { font-size: 17px; margin: 0 auto 10px; }
+    .film img { height: 40px; }
+    .poster { position: static; display: block; width: 110px; margin: 0 auto 14px; transform: rotate(-3deg); }
+    .award-desc { font-size: 19px; max-width: none; }
+    .how { font-size: 14px; max-width: none; margin-top: 14px; padding-top: 12px; }
+    .winner { margin-top: 16px; }
+    .winner .name { font-size: clamp(34px, 12vw, 60px); }
+    .winner .stat { font-size: 18px; margin-top: 8px; }
+    .winner .detail { font-size: 14px; }
+    .spread { max-width: none; margin-top: 18px; padding: 14px; }
+    .spread-head { font-size: 16px; }
+    .spread p { font-size: 15px; }
+    .podium { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 18px; }
+    .step { min-height: 0 !important; padding: 12px; border-radius: 12px; }
+    .step.p1 { order: 1; } .step.p2 { order: 2; } .step.p3 { order: 3; }
+    .step .place { font-size: 13px; margin-bottom: 4px; }
+    .step .names, .step.p1 .names { font-size: 22px; }
+    .medal { font-size: 30px; margin-bottom: 4px; }
+    .foot { position: static; font-size: 13px; margin-top: 18px; }
+    .hint { display: none; }
+    #notes { display: none !important; }
+    #controls { bottom: 0; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); gap: 10px;
+                background: linear-gradient(0deg, rgba(3,26,54,.97) 70%, rgba(3,26,54,0)); }
+    #controls button { font-size: 15px; padding: 10px 18px; }
+    #counter { font-size: 14px; min-width: 44px; }
+  }
 </style>
 </head>
 <body>
