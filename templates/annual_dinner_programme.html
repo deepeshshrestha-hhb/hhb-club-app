@@ -18,7 +18,7 @@
 <img class="ad-prog-bg" src="{{ url_for('static', filename='images/annual_dinner_programme_bg.jpg') }}" alt="" aria-hidden="true">
 <div class="ad-wrap ad-prog">
 
-    <a href="{{ url_for('annual_dinner.page') }}" class="ad-back d-print-none">&laquo; Back to RSVP</a>
+    <a href="{{ url_for('annual_dinner.page') }}" class="ad-back d-print-none">&laquo; Who attended</a>
 
     {# ------------------------------------------------------------ HEADER #}
     <header class="ad-hero ad-prog-hero mb-4">
@@ -43,6 +43,16 @@
         </div>
     </header>
 
+    {# ---------------------------------------------------- AFTER THE NIGHT #}
+    <div class="ad-after d-print-none mb-4">
+        <a href="{{ url_for('annual_dinner.page') }}#attendees" class="btn ad-btn-primary">🥳 See who attended</a>
+        {% if photos_ready %}
+        <a href="{{ url_for('photos.event_gallery', event_id=photos_event_id) }}" class="btn ad-btn-primary">📸 Photos from the night</a>
+        {% else %}
+        <span class="btn btn-outline-secondary disabled" aria-disabled="true">📸 Photos coming soon</span>
+        {% endif %}
+    </div>
+
     <div class="ad-prog-grid">
         {# -------------------------------------------------------- SCHEDULE #}
         <section class="mb-4" id="schedule">
@@ -59,6 +69,7 @@
                         </div>
                         {% if s.sub %}<div class="ad-slot-sub">{{ s.sub }}</div>{% endif %}
                         {% if s.lead %}<div class="ad-slot-lead">{{ s.lead }}</div>{% endif %}
+                        {% if s.link %}<a class="ad-slot-link d-print-none" href="{{ url_for('static', filename='annual_dinner_2026/' ~ s.link) }}" target="_blank" rel="noopener">{{ s.link_label or 'View the slides' }} &raquo;</a>{% endif %}
                     </div>
                     {% if s.mins %}<span class="ad-slot-mins">{{ s.mins }} min</span>{% endif %}
                 </li>
@@ -88,7 +99,7 @@
     </div>
 
     <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-4 d-print-none">
-        <a href="{{ url_for('annual_dinner.page') }}" class="btn btn-outline-primary">&laquo; Back to RSVP</a>
+        <a href="{{ url_for('annual_dinner.page') }}" class="btn btn-outline-primary">&laquo; Who attended</a>
         <button type="button" class="btn btn-outline-secondary" onclick="window.print()">🖨️ Print</button>
     </div>
 </div>

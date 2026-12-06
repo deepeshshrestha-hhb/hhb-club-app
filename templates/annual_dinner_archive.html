@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Who Attended – Annual Dinner & Gala 2026 – HHB Club{% endblock %}
+
+{% block head_extra %}
+{% set og_desc = ev.date ~ '. ' ~ a.summary.total ~ ' people came to our first ever Annual Dinner & Gala. See who attended.' %}
+<meta name="description" content="{{ og_desc }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ ev.title }}: who attended">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:url" content="{{ site_url ~ request.path }}">
+<meta property="og:image" content="{{ site_url ~ url_for('static', filename='images/Annual Doubles Classic 2026 - 20260607_090756.jpg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/annual_dinner.css') }}?v={{ asset_version('css/annual_dinner.css') }}">
+{% endblock %}
+
+{% block content %}
+{# A frozen snapshot of the RSVP page, taken after the event
+   (services/archive/annual_dinner_2026.json). Nothing here can be changed. #}
+{% set s = a.summary %}
+<div class="ad-wrap">
+
+    <section class="ad-hero mb-4">
+        <div class="ad-confetti" aria-hidden="true">
+            {% for i in range(18) %}<span></span>{% endfor %}
+        </div>
+        <div class="ad-hero-inner">
+            <span class="ad-pill">✨ Our first ever · Thank you for coming!</span>
+            <h1 class="ad-title">Annual Dinner<br><span>&amp; Gala 2026</span></h1>
+            <ul class="ad-facts">
+                <li><span aria-hidden="true">📅</span> {{ ev.date }}</li>
+                <li><span aria-hidden="true">🕔</span> {{ ev.time }}</li>
+                <li><span aria-hidden="true">📍</span>
+                    <span><strong>{{ a.settings.venue_name }}</strong><br><small>{{ a.settings.venue_address }}</small></span>
+                </li>
+            </ul>
+            <p class="ad-hero-count mt-3 mb-2"><strong>{{ s.total }}</strong> people came</p>
+            <a href="{{ url_for('annual_dinner.programme_page') }}" class="btn ad-btn-gold btn-lg px-4">🗓️ Programme, games &amp; awards</a>
+        </div>
+    </section>
+
+    <div class="alert alert-secondary small" role="note">
+        📦 This page is an archive. RSVPs closed after the event, and these are the final numbers.
+    </div>
+
+    <section class="mb-4" id="champions">
+        <h2 class="ad-h2">🏆 Our 2026 Champions</h2>
+        <div class="row g-2 g-md-3">
+            {% for c in a.champions %}
+            <div class="col-12 col-sm-6">
+                <div class="ad-champ h-100">
+                    <div class="ad-champ-icon" aria-hidden="true">🥇</div>
+                    <div>
+                        <div class="ad-champ-event">{{ c.event }}</div>
+                        <div class="ad-champ-name">{{ c.winners }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="mb-4" id="headcount">
+        <h2 class="ad-h2">📊 Final head count</h2>
+        <div class="row g-2 text-center">
+            <div class="col-6 col-md-3"><div class="ad-stat"><b>{{ s.total }}</b><small>people in total</small></div></div>
+            <div class="col-6 col-md-3"><div class="ad-stat"><b>{{ s.members_yes }}</b><small>members</small></div></div>
+            <div class="col-6 col-md-3"><div class="ad-stat"><b>{{ s.guests }}</b><small>guests</small></div></div>
+            <div class="col-6 col-md-3"><div class="ad-stat"><b>{{ s.adults }} · {{ s.teens }} · {{ s.children }}</b><small>adults · teens · children</small></div></div>
+        </div>
+        <p class="small text-muted mt-2 mb-0">Members count as adults. Total = members attending + all their guests.</p>
+    </section>
+
+    <section class="mb-4" id="attendees">
+        <h2 class="ad-h2">🥳 Who attended</h2>
+        <div class="ad-panel">
+            <div class="table-responsive">
+                <table class="table table-sm align-middle small mb-0 ad-rsvp-table">
+                    <thead><tr>
+                        <th>Member</th>
+                        <th class="text-center">Adult guests</th>
+                        <th class="text-center">Teen guests</th>
+                        <th class="text-center">Child guests</th>
+                        <th class="text-center">Party</th>
+                    </tr></thead>
+                    <tbody>
+                        {% for r in a.rsvps if r.attending %}
+                        <tr>
+                            <td>{{ r.member }}</td>
+                            <td class="text-center">{{ r.adults or '' }}</td>
+                            <td class="text-center">{{ r.teens or '' }}</td>
+                            <td class="text-center">{{ r.children or '' }}</td>
+                            <td class="text-center fw-semibold">{{ 1 + r.adults + r.teens + r.children }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot><tr class="fw-bold">
+                        <td>Total</td>
+                        <td class="text-center">{{ a.rsvps | selectattr('attending') | sum(attribute='adults') }}</td>
+                        <td class="text-center">{{ a.rsvps | selectattr('attending') | sum(attribute='teens') }}</td>
+                        <td class="text-center">{{ a.rsvps | selectattr('attending') | sum(attribute='children') }}</td>
+                        <td class="text-center">{{ s.total }}</td>
+                    </tr></tfoot>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-4" id="roles">
+        <h2 class="ad-h2">🙌 The team behind the night</h2>
+        <div class="ad-panel p-0 overflow-hidden">
+            <ul class="list-group list-group-flush">
+                {% for r in a.roles %}
+                <li class="list-group-item d-flex justify-content-between gap-2"><span>{{ r.role }}</span><strong>{{ r.holder }}</strong></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    {% if is_admin %}
+    <section class="mb-4" id="admin">
+        <h2 class="ad-h2">🔧 Admin</h2>
+        <div class="ad-panel small">
+            Full RSVP data (with notes):
+            <a href="{{ url_for('annual_dinner.admin_export_xlsx') }}">Excel</a> ·
+            <a href="{{ url_for('annual_dinner.admin_export_csv') }}">CSV</a>
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

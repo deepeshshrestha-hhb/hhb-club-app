@@ -1,12 +1,17 @@
 """HHB Annual Dinner & Gala 2026 - /annual-dinner.
 
-Public: page, live state, RSVP upsert, claim an open volunteer role (JSON).
+The event is over: the page is now a frozen archive (services/archive/
+annual_dinner_2026.json) and RSVP / role claims are closed (410). The
+original live RSVP page is in git history (templates/annual_dinner.html).
+Public: archive page, programme page, read-only state.
 Admin (admin_required, plain form posts that redirect back to the page):
 venue/target settings, role assign/rename/add/remove, champion overrides,
 RSVP delete, CSV/Excel export.
 """
 import csv
 import io
+import json
+from pathlib import Path
 
 from flask import (Blueprint, Response, flash, jsonify, redirect, render_template,
                    request, send_file, session, url_for)
@@ -14,7 +19,8 @@ from flask import (Blueprint, Response, flash, jsonify, redirect, render_templat
 from routes.admin_routes import admin_required
 from services import annual_dinner_programme as programme
 from services import annual_dinner_service as ads
-from services.player_service import get_player_names
+from services.event_summary_service import get_summary
+from services.photos_service import get_event_photos
 
 annual_dinner_bp = Blueprint("annual_dinner", __name__, url_prefix="/annual-dinner")
 
@@ -27,24 +33,37 @@ def _flash(error, ok_msg):
     flash(error or ok_msg, "danger" if error else "success")
 
 
+ARCHIVE_PATH = Path(__file__).resolve().parent.parent / "services" / "archive" / "annual_dinner_2026.json"
+
+
+# Same id the Calendar's Gala card uses for its photos link.
+PHOTOS_EVENT_ID = "annual_dinner_and_award_nights_gala_2026"
+
+
+def _photos_ready() -> bool:
+    """The event gallery 404s for members until it has a photo or a summary;
+    admins can always open it (to upload)."""
+    if session.get("is_admin"):
+        return True
+    try:
+        return bool(get_event_photos(PHOTOS_EVENT_ID) or get_summary(PHOTOS_EVENT_ID))
+    except Exception:
+        return False
+
+
+def _archive() -> dict:
+    with open(ARCHIVE_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
 @annual_dinner_bp.route("")
 def page():
-    is_admin = bool(session.get("is_admin"))
     return render_template(
-        "annual_dinner.html",
-        ev={
-            "title": ads.EVENT_TITLE,
-            "start_iso": ads.EVENT_START_ISO,
-            "date": ads.EVENT_DATE_DISPLAY,
-            "time": ads.EVENT_TIME_DISPLAY,
-        },
+        "annual_dinner_archive.html",
+        ev={"title": ads.EVENT_TITLE, "date": ads.EVENT_DATE_DISPLAY, "time": ads.EVENT_TIME_DISPLAY},
         site_url=ads.SITE_URL,
-        members=get_player_names(),
-        max_per_band=ads.MAX_PER_BAND,
-        state=ads.get_state(),
-        champions=ads.get_champions(),
-        admin=ads.get_admin_data() if is_admin else None,
-        is_admin=is_admin,
+        a=_archive(),
+        is_admin=bool(session.get("is_admin")),
     )
 
 
@@ -61,6 +80,8 @@ def programme_page():
         settings=ads.get_state()["settings"],  # venue comes from the same place as the RSVP page
         schedule=programme.get_schedule(),
         menu=programme.get_menu(),
+        photos_event_id=PHOTOS_EVENT_ID,
+        photos_ready=_photos_ready(),
     )
 
 
@@ -76,18 +97,12 @@ def api_get_rsvp():
 
 @annual_dinner_bp.route("/api/rsvp", methods=["POST"])
 def api_save_rsvp():
-    record, error = ads.save_rsvp(request.get_json(silent=True) or {})
-    if error:
-        return jsonify({"ok": False, "error": error}), 400
-    return jsonify({"ok": True, "rsvp": record, "state": ads.get_state()})
+    return jsonify({"ok": False, "error": "RSVPs are closed: the event has finished."}), 410
 
 
 @annual_dinner_bp.route("/api/roles/<int:role_id>/claim", methods=["POST"])
 def api_claim_role(role_id):
-    error = ads.claim_role(role_id, (request.get_json(silent=True) or {}).get("member"))
-    if error:
-        return jsonify({"ok": False, "error": error, "state": ads.get_state()}), 400
-    return jsonify({"ok": True, "state": ads.get_state()})
+    return jsonify({"ok": False, "error": "The event has finished."}), 410
 
 
 # ---------------------------------------------------------------- admin ----
