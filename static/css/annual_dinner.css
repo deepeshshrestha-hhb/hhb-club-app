@@ -330,3 +330,9 @@
 @media print {
     .ad-prog-bg { opacity: .20; }
 }
+
+/* Programme page after the event: links to the slides / game results, and
+   the "who attended" + photos buttons. */
+.ad-slot-link { display: inline-block; margin-top: .2rem; font-size: .82rem; font-weight: 600; color: var(--ad-blue); text-decoration: none; }
+.ad-slot-link:hover { text-decoration: underline; }
+.ad-after { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }

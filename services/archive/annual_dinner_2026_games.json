@@ -1,0 +1,1573 @@
+{
+  "hhbAcronymFaceoff2026": {
+    "A": {
+      "score": 5,
+      "timeLeft": 0,
+      "answers": [
+        "wrong",
+        "correct",
+        "wrong",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        null,
+        null,
+        null
+      ],
+      "picks": [
+        2,
+        2,
+        0,
+        3,
+        0,
+        2,
+        3,
+        null,
+        null,
+        null
+      ]
+    },
+    "C": {
+      "score": 2,
+      "timeLeft": 0,
+      "answers": [
+        "correct",
+        "wrong",
+        "correct",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "picks": [
+        2,
+        1,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "B": {
+      "score": 6,
+      "timeLeft": 0,
+      "answers": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        null,
+        null,
+        null
+      ],
+      "picks": [
+        1,
+        3,
+        0,
+        2,
+        1,
+        3,
+        1,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "hhb-fast-bowler-debate-v1": {
+    "screen": "winner",
+    "round": 4,
+    "resA": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "resT": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "selA": 2,
+    "selT": 2,
+    "locked": true,
+    "revealed": true,
+    "decidedAt": 3,
+    "bannerSeen": true,
+    "winner": "A"
+  },
+  "hhb-top10-v1": {
+    "S": {
+      "teams": [
+        {
+          "name": "Unnabh Challengers",
+          "score": 58,
+          "color": "#ff8a3d"
+        },
+        {
+          "name": "Aahil Titans",
+          "score": 49,
+          "color": "#4fc3ff"
+        },
+        {
+          "name": "Deepak Dabbangs",
+          "score": 72,
+          "color": "#c58bff"
+        },
+        {
+          "name": "Dhruti Devils",
+          "score": 41,
+          "color": "#ffd23f"
+        },
+        {
+          "name": "Himani Super Kings",
+          "score": 36,
+          "color": "#ff5d8f"
+        }
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "pos": 4,
+      "phase": "final",
+      "q": {
+        "start": 4,
+        "turn": 15,
+        "revealed": {
+          "1": 0,
+          "2": 2,
+          "3": 0,
+          "4": 4,
+          "5": 3,
+          "6": 2,
+          "7": 1,
+          "8": 4,
+          "9": -1,
+          "10": 1
+        },
+        "missed": true,
+        "log": [
+          "Himani Super Kings: China ✓ +7",
+          "Unnabh Challengers: United States ✓ +10",
+          "Aahil Titans: Australia ✓ +1",
+          "Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))",
+          "Dhruti Devils: France ✓ +6",
+          "Himani Super Kings: Japan ✓ +3",
+          "Unnabh Challengers: Great Britain ✓ +8",
+          "Aahil Titans: Germany ✓ +4",
+          "Deepak Dabbangs: Soviet Union ✓ +9",
+          "Dhruti Devils: “Spain” ✗",
+          "Himani Super Kings: “Canada” ✗",
+          "Unnabh Challengers: “Switzerland” ✗",
+          "Aahil Titans: “Denmark” ✗",
+          "Deepak Dabbangs: Italy ✓ +5",
+          "Dhruti Devils: “Portugal” ✗"
+        ]
+      },
+      "laps": 3
+    },
+    "SET": {
+      "title": "HHB Top 10 Challenge",
+      "subtitle": "Annual Dinner & Gala 2026",
+      "questions": [
+        {
+          "category": "🏏 Cricket",
+          "question": "Most international centuries (men's cricket, all formats)",
+          "source": "Wikipedia: Century (cricket), international centuries list, 27 Nov 2026",
+          "note": "Tests + ODIs + T20Is combined.",
+          "afterNote": "Kohli, Root and Rohit are still playing.",
+          "answers": [
+            {
+              "answer": "Sachin Tendulkar",
+              "stat": "100",
+              "accept": [
+                "sachin",
+                "tendulkar",
+                "little master"
+              ]
+            },
+            {
+              "answer": "Virat Kohli",
+              "stat": "86",
+              "accept": [
+                "virat",
+                "kohli",
+                "king kohli"
+              ]
+            },
+            {
+              "answer": "Ricky Ponting",
+              "stat": "71",
+              "accept": [
+                "ricky",
+                "ponting"
+              ]
+            },
+            {
+              "answer": "Kumar Sangakkara",
+              "stat": "63",
+              "accept": [
+                "kumar",
+                "sangakkara",
+                "sanga",
+                "sangakara"
+              ]
+            },
+            {
+              "answer": "Jacques Kallis",
+              "stat": "62",
+              "accept": [
+                "jacques",
+                "kallis"
+              ]
+            },
+            {
+              "answer": "Joe Root",
+              "stat": "61",
+              "accept": [
+                "root",
+                "joe"
+              ]
+            },
+            {
+              "answer": "Hashim Amla",
+              "stat": "55",
+              "accept": [
+                "hashim",
+                "amla"
+              ]
+            },
+            {
+              "answer": "Mahela Jayawardene",
+              "stat": "54",
+              "accept": [
+                "mahela",
+                "jayawardene",
+                "jayawardena",
+                "jayawardane"
+              ]
+            },
+            {
+              "answer": "Brian Lara",
+              "stat": "53",
+              "accept": [
+                "brian",
+                "lara"
+              ]
+            },
+            {
+              "answer": "Rohit Sharma",
+              "stat": "52",
+              "accept": [
+                "rohit",
+                "hitman"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "David Warner",
+              "rank": "11th (joint)",
+              "accept": [
+                "warner",
+                "david"
+              ]
+            },
+            {
+              "answer": "Steve Smith",
+              "rank": "11th (joint)",
+              "accept": [
+                "smith",
+                "steve",
+                "steven smith"
+              ]
+            },
+            {
+              "answer": "Rahul Dravid",
+              "rank": "13th (joint)",
+              "accept": [
+                "dravid",
+                "rahul",
+                "the wall"
+              ]
+            },
+            {
+              "answer": "Kane Williamson",
+              "rank": "13th (joint)",
+              "accept": [
+                "williamson",
+                "kane"
+              ]
+            },
+            {
+              "answer": "AB de Villiers",
+              "rank": "15th",
+              "accept": [
+                "de villiers",
+                "devilliers",
+                "ab",
+                "abd"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🧺 Food",
+          "question": "Most-grown fruits in the world",
+          "source": "FAO (UN Food & Agriculture Organization) FAOSTAT, world production 2024",
+          "note": "By total world production (tonnes).",
+          "afterNote": "Bananas include plantains, watermelons include other melons, and oranges include mandarins & tangerines. Watermelons and melons counted as fruit (FAO files them under vegetables). Tomatoes counted as vegetables.",
+          "answers": [
+            {
+              "answer": "Bananas / Plantains",
+              "stat": "184 million tonnes",
+              "accept": [
+                "banana",
+                "kela",
+                "plantain",
+                "plantains",
+                "cooking banana",
+                "cooking bananas",
+                "raw banana"
+              ]
+            },
+            {
+              "answer": "Watermelons / Melons",
+              "stat": "133 million tonnes",
+              "accept": [
+                "watermelon",
+                "tarbooz",
+                "tarbuj",
+                "melon",
+                "melons",
+                "cantaloupe",
+                "cantaloupes",
+                "honeydew",
+                "musk melon",
+                "muskmelon",
+                "kharbuja"
+              ]
+            },
+            {
+              "answer": "Oranges / Mandarins / Tangerines",
+              "stat": "119 million tonnes",
+              "accept": [
+                "orange",
+                "santra",
+                "santara",
+                "mandarin",
+                "mandarins",
+                "tangerine",
+                "tangerines",
+                "clementine",
+                "clementines",
+                "satsuma",
+                "satsumas"
+              ]
+            },
+            {
+              "answer": "Apples",
+              "stat": "98 million tonnes",
+              "accept": [
+                "apple",
+                "seb",
+                "saib"
+              ]
+            },
+            {
+              "answer": "Grapes",
+              "stat": "76 million tonnes",
+              "accept": [
+                "grape",
+                "angoor",
+                "angur"
+              ]
+            },
+            {
+              "answer": "Mangoes",
+              "stat": "62 million tonnes",
+              "accept": [
+                "mango",
+                "aam",
+                "guava",
+                "guavas"
+              ]
+            },
+            {
+              "answer": "Pineapples",
+              "stat": "29 million tonnes",
+              "accept": [
+                "pineapple",
+                "ananas"
+              ]
+            },
+            {
+              "answer": "Peaches & nectarines",
+              "stat": "27 million tonnes",
+              "accept": [
+                "peach",
+                "peaches",
+                "nectarine",
+                "nectarines",
+                "aadu"
+              ]
+            },
+            {
+              "answer": "Pears",
+              "stat": "26 million tonnes",
+              "accept": [
+                "pear",
+                "nashpati"
+              ]
+            },
+            {
+              "answer": "Lemons & limes",
+              "stat": "22 million tonnes",
+              "accept": [
+                "lemon",
+                "lemons",
+                "lime",
+                "limes",
+                "nimbu"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Papayas",
+              "rank": "11th",
+              "accept": [
+                "papaya",
+                "papita"
+              ]
+            },
+            {
+              "answer": "Plums",
+              "rank": "12th",
+              "accept": [
+                "plum",
+                "plums",
+                "aloo bukhara",
+                "prune",
+                "prunes"
+              ]
+            },
+            {
+              "answer": "Avocados",
+              "rank": "13th",
+              "accept": [
+                "avocado",
+                "avocados"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🎬 Bollywood",
+          "question": "Highest-grossing Bollywood (Hindi) films, worldwide",
+          "source": "Wikipedia: List of highest-grossing Hindi films (worldwide gross), 27 Nov 2026",
+          "note": "Box-office figures in Indian rupees, worldwide (India + overseas).",
+          "answers": [
+            {
+              "answer": "Dangal (2016)",
+              "stat": "₹2,024 crore",
+              "accept": [
+                "dangal"
+              ]
+            },
+            {
+              "answer": "Dhurandhar: The Revenge (2026)",
+              "stat": "₹1,852 crore",
+              "accept": [
+                "dhurandhar 2",
+                "dhurandhar the revenge",
+                "dhurandhar revenge",
+                "the revenge"
+              ]
+            },
+            {
+              "answer": "Ramayana: Part 1 (2026)",
+              "stat": "₹1,724 crore",
+              "accept": [
+                "ramayana",
+                "ramayan",
+                "ramayana part 1",
+                "ramayana 1"
+              ]
+            },
+            {
+              "answer": "Dhurandhar (2025)",
+              "stat": "₹1,351 crore",
+              "accept": [
+                "dhurandhar",
+                "dhurandhar 1",
+                "dhurandar"
+              ]
+            },
+            {
+              "answer": "Jawan (2023)",
+              "stat": "₹1,148 crore",
+              "accept": [
+                "jawan"
+              ]
+            },
+            {
+              "answer": "Pathaan (2023)",
+              "stat": "₹1,050 crore",
+              "accept": [
+                "pathaan",
+                "pathan"
+              ]
+            },
+            {
+              "answer": "Bajrangi Bhaijaan (2015)",
+              "stat": "₹918 crore",
+              "accept": [
+                "bajrangi",
+                "bajrangi bhaijan"
+              ]
+            },
+            {
+              "answer": "Animal (2023)",
+              "stat": "₹917 crore",
+              "accept": [
+                "animal"
+              ]
+            },
+            {
+              "answer": "Stree 2 (2024)",
+              "stat": "₹912 crore",
+              "accept": [
+                "stree",
+                "stree 2",
+                "stri 2"
+              ]
+            },
+            {
+              "answer": "Secret Superstar (2017)",
+              "stat": "₹874 crore",
+              "accept": [
+                "secret superstar"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Chhaava (2025)",
+              "rank": "11th",
+              "accept": [
+                "chhaava",
+                "chhava",
+                "chaava",
+                "chava"
+              ]
+            },
+            {
+              "answer": "PK (2014)",
+              "rank": "12th",
+              "accept": [
+                "pk",
+                "p k"
+              ]
+            },
+            {
+              "answer": "Gadar 2 (2023)",
+              "rank": "13th",
+              "accept": [
+                "gadar",
+                "gadar 2"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🚗 Cars",
+          "question": "Best-selling car brands in the UK in 2025",
+          "source": "SMMT new car registrations, full year 2025 (via best-selling-cars.com)",
+          "note": "New cars registered in the UK, January to December 2025 (2,020,520 in total).",
+          "answers": [
+            {
+              "answer": "Volkswagen",
+              "stat": "178,607",
+              "accept": [
+                "vw",
+                "volkswagon",
+                "volks wagen"
+              ]
+            },
+            {
+              "answer": "BMW",
+              "stat": "122,723",
+              "accept": [
+                "bmw",
+                "beemer",
+                "bimmer"
+              ]
+            },
+            {
+              "answer": "Ford",
+              "stat": "118,998",
+              "accept": [
+                "ford"
+              ]
+            },
+            {
+              "answer": "Kia",
+              "stat": "113,436",
+              "accept": [
+                "kia"
+              ]
+            },
+            {
+              "answer": "Audi",
+              "stat": "111,115",
+              "accept": [
+                "audi"
+              ]
+            },
+            {
+              "answer": "Hyundai",
+              "stat": "93,124",
+              "accept": [
+                "hyundai",
+                "hundai",
+                "hyundia"
+              ]
+            },
+            {
+              "answer": "Toyota",
+              "stat": "90,126",
+              "accept": [
+                "toyota"
+              ]
+            },
+            {
+              "answer": "Nissan",
+              "stat": "90,102",
+              "accept": [
+                "nissan"
+              ]
+            },
+            {
+              "answer": "Mercedes",
+              "stat": "89,267",
+              "accept": [
+                "mercedes",
+                "mercedes benz",
+                "merc",
+                "benz"
+              ]
+            },
+            {
+              "answer": "MG",
+              "stat": "85,155",
+              "accept": [
+                "mg",
+                "morris garages"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Skoda",
+              "rank": "11th",
+              "accept": [
+                "skoda"
+              ]
+            },
+            {
+              "answer": "Peugeot",
+              "rank": "12th",
+              "accept": [
+                "peugeot",
+                "peugot"
+              ]
+            },
+            {
+              "answer": "Vauxhall",
+              "rank": "13th",
+              "accept": [
+                "vauxhall",
+                "vauxhal",
+                "opel"
+              ]
+            },
+            {
+              "answer": "Volvo",
+              "rank": "14th",
+              "accept": [
+                "volvo"
+              ]
+            },
+            {
+              "answer": "Renault",
+              "rank": "15th",
+              "accept": [
+                "renault",
+                "renalt"
+              ]
+            },
+            {
+              "answer": "Land Rover",
+              "rank": "16th",
+              "accept": [
+                "land rover",
+                "range rover",
+                "landrover"
+              ]
+            },
+            {
+              "answer": "BYD",
+              "rank": "17th",
+              "accept": [
+                "byd"
+              ]
+            },
+            {
+              "answer": "Tesla",
+              "rank": "19th",
+              "accept": [
+                "tesla"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🥇 Sport",
+          "question": "Countries with the most Summer Olympic gold medals (all time)",
+          "source": "Wikipedia: All-time Olympic Games medal table, Summer Games golds, 27 Nov 2026",
+          "note": "Summer Games gold medals, all time.",
+          "afterNote": "Soviet Union counts as its own team (Russia is separate, 13th). Germany excludes East & West Germany. GB and China are tied on 303 golds; GB ranks higher on silvers.",
+          "answers": [
+            {
+              "answer": "United States",
+              "stat": "1,106 golds",
+              "accept": [
+                "usa",
+                "us",
+                "america",
+                "united states of america",
+                "u s a"
+              ]
+            },
+            {
+              "answer": "Soviet Union",
+              "stat": "395 golds",
+              "accept": [
+                "ussr",
+                "soviet",
+                "u s s r"
+              ]
+            },
+            {
+              "answer": "Great Britain",
+              "stat": "303 golds",
+              "accept": [
+                "gb",
+                "team gb",
+                "uk",
+                "britain",
+                "united kingdom",
+                "england"
+              ]
+            },
+            {
+              "answer": "China",
+              "stat": "303 golds",
+              "accept": [
+                "china",
+                "prc"
+              ]
+            },
+            {
+              "answer": "France",
+              "stat": "243 golds",
+              "accept": [
+                "france"
+              ]
+            },
+            {
+              "answer": "Italy",
+              "stat": "229 golds",
+              "accept": [
+                "italy"
+              ]
+            },
+            {
+              "answer": "Germany",
+              "stat": "214 golds",
+              "accept": [
+                "germany"
+              ]
+            },
+            {
+              "answer": "Japan",
+              "stat": "189 golds",
+              "accept": [
+                "japan"
+              ]
+            },
+            {
+              "answer": "Hungary",
+              "stat": "187 golds",
+              "accept": [
+                "hungary"
+              ]
+            },
+            {
+              "answer": "Australia",
+              "stat": "180 golds",
+              "accept": [
+                "australia",
+                "aus",
+                "oz"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "East Germany",
+              "rank": "11th",
+              "accept": [
+                "east germany",
+                "gdr"
+              ]
+            },
+            {
+              "answer": "Sweden",
+              "rank": "12th",
+              "accept": [
+                "sweden"
+              ]
+            },
+            {
+              "answer": "Russia",
+              "rank": "13th (separate from Soviet Union)",
+              "accept": [
+                "russia"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🍽️ Food",
+          "question": "Most-produced meats in the world",
+          "source": "FAO (UN Food & Agriculture Organization) FAOSTAT, world production 2024",
+          "note": "By weight of meat produced worldwide.",
+          "afterNote": "Duck only just beats buffalo.",
+          "answers": [
+            {
+              "answer": "Chicken",
+              "stat": "128 million tonnes",
+              "accept": [
+                "chicken",
+                "murgh",
+                "murg"
+              ]
+            },
+            {
+              "answer": "Pork (pig)",
+              "stat": "125 million tonnes",
+              "accept": [
+                "pork",
+                "pig",
+                "pigs",
+                "bacon",
+                "ham"
+              ]
+            },
+            {
+              "answer": "Beef (cattle)",
+              "stat": "70 million tonnes",
+              "accept": [
+                "beef",
+                "cattle",
+                "cow",
+                "veal"
+              ]
+            },
+            {
+              "answer": "Lamb / mutton (sheep)",
+              "stat": "11.5 million tonnes",
+              "accept": [
+                "lamb",
+                "mutton",
+                "sheep"
+              ]
+            },
+            {
+              "answer": "Goat",
+              "stat": "7.7 million tonnes",
+              "accept": [
+                "goat",
+                "goat meat",
+                "bakra"
+              ]
+            },
+            {
+              "answer": "Duck",
+              "stat": "7.33 million tonnes",
+              "accept": [
+                "duck",
+                "ducks"
+              ]
+            },
+            {
+              "answer": "Buffalo",
+              "stat": "7.30 million tonnes",
+              "accept": [
+                "buffalo",
+                "buff"
+              ]
+            },
+            {
+              "answer": "Goose",
+              "stat": "5.4 million tonnes",
+              "accept": [
+                "goose",
+                "geese"
+              ]
+            },
+            {
+              "answer": "Turkey",
+              "stat": "5.1 million tonnes",
+              "accept": [
+                "turkey"
+              ]
+            },
+            {
+              "answer": "Rabbit",
+              "stat": "0.85 million tonnes",
+              "accept": [
+                "rabbit",
+                "rabbits",
+                "hare"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Horse",
+              "rank": "11th",
+              "accept": [
+                "horse"
+              ]
+            },
+            {
+              "answer": "Camel",
+              "rank": "12th",
+              "accept": [
+                "camel"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🍿 Movies",
+          "question": "Highest-grossing films of all time (worldwide)",
+          "source": "Wikipedia: List of highest-grossing films, 27 Nov 2026",
+          "note": "Worldwide box office in US dollars, not adjusted for inflation.",
+          "afterNote": "Films still in cinemas can move.",
+          "answers": [
+            {
+              "answer": "Avengers: Endgame (2019)",
+              "stat": "$2.94 billion",
+              "accept": [
+                "endgame",
+                "avengers endgame"
+              ]
+            },
+            {
+              "answer": "Avatar (2009)",
+              "stat": "$2.92 billion",
+              "accept": [
+                "avatar",
+                "avatar 1"
+              ]
+            },
+            {
+              "answer": "Spider-Man: Brand New Day (2026)",
+              "stat": "$2.52 billion",
+              "accept": [
+                "brand new day",
+                "spider man brand new day",
+                "spiderman brand new day",
+                "spider man 4"
+              ]
+            },
+            {
+              "answer": "Avatar: The Way of Water (2022)",
+              "stat": "$2.33 billion",
+              "accept": [
+                "avatar 2",
+                "way of water",
+                "the way of water",
+                "avatar the way of water"
+              ]
+            },
+            {
+              "answer": "Titanic (1997)",
+              "stat": "$2.26 billion",
+              "accept": [
+                "titanic"
+              ]
+            },
+            {
+              "answer": "Ne Zha 2 (2025)",
+              "stat": "$2.22 billion",
+              "accept": [
+                "ne zha",
+                "nezha",
+                "ne zha 2",
+                "nezha 2"
+              ]
+            },
+            {
+              "answer": "Star Wars: The Force Awakens (2015)",
+              "stat": "$2.07 billion",
+              "accept": [
+                "star wars",
+                "force awakens",
+                "the force awakens",
+                "star wars 7"
+              ]
+            },
+            {
+              "answer": "Avengers: Infinity War (2018)",
+              "stat": "$2.05 billion",
+              "accept": [
+                "infinity war",
+                "avengers infinity war"
+              ]
+            },
+            {
+              "answer": "Spider-Man: No Way Home (2021)",
+              "stat": "$1.92 billion",
+              "accept": [
+                "no way home",
+                "spider man no way home",
+                "spiderman no way home"
+              ]
+            },
+            {
+              "answer": "Zootopia 2 (2025)",
+              "stat": "$1.87 billion",
+              "accept": [
+                "zootopia",
+                "zootopia 2",
+                "zootropolis",
+                "zootropolis 2"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "The Odyssey (2026)",
+              "rank": "11th",
+              "accept": [
+                "odyssey",
+                "the odyssey"
+              ]
+            },
+            {
+              "answer": "Inside Out 2 (2024)",
+              "rank": "12th",
+              "accept": [
+                "inside out",
+                "inside out 2"
+              ]
+            },
+            {
+              "answer": "Jurassic World (2015)",
+              "rank": "13th",
+              "accept": [
+                "jurassic world",
+                "jurassic park"
+              ]
+            },
+            {
+              "answer": "The Lion King (2019)",
+              "rank": "14th",
+              "accept": [
+                "lion king",
+                "the lion king"
+              ]
+            }
+          ],
+          "ambiguousHint": "Two Avengers, two Avatars and two Spider-Man films are on this board."
+        },
+        {
+          "category": "🌆 World",
+          "question": "Most populated cities in the world",
+          "source": "UN World Urbanization Prospects 2025 (as listed on Wikipedia: List of largest cities)",
+          "note": "Whole built-up urban areas (UN 2025 method).",
+          "afterNote": "The UN's 2025 method puts Jakarta ahead of Tokyo.",
+          "answers": [
+            {
+              "answer": "Jakarta",
+              "stat": "41.9 million",
+              "accept": [
+                "jakarta",
+                "djakarta"
+              ]
+            },
+            {
+              "answer": "Dhaka",
+              "stat": "36.6 million",
+              "accept": [
+                "dhaka",
+                "dacca"
+              ]
+            },
+            {
+              "answer": "Tokyo",
+              "stat": "33.4 million",
+              "accept": [
+                "tokyo"
+              ]
+            },
+            {
+              "answer": "Delhi",
+              "stat": "30.2 million",
+              "accept": [
+                "delhi",
+                "new delhi",
+                "dilli"
+              ]
+            },
+            {
+              "answer": "Shanghai",
+              "stat": "29.6 million",
+              "accept": [
+                "shanghai"
+              ]
+            },
+            {
+              "answer": "Guangzhou",
+              "stat": "27.6 million",
+              "accept": [
+                "guangzhou",
+                "canton"
+              ]
+            },
+            {
+              "answer": "Cairo",
+              "stat": "25.6 million",
+              "accept": [
+                "cairo"
+              ]
+            },
+            {
+              "answer": "Manila",
+              "stat": "24.7 million",
+              "accept": [
+                "manila"
+              ]
+            },
+            {
+              "answer": "Kolkata",
+              "stat": "22.5 million",
+              "accept": [
+                "kolkata",
+                "calcutta"
+              ]
+            },
+            {
+              "answer": "Seoul",
+              "stat": "22.5 million",
+              "accept": [
+                "seoul"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Karachi",
+              "rank": "11th",
+              "accept": [
+                "karachi"
+              ]
+            },
+            {
+              "answer": "Mumbai",
+              "rank": "12th",
+              "accept": [
+                "mumbai",
+                "bombay"
+              ]
+            },
+            {
+              "answer": "São Paulo",
+              "rank": "13th",
+              "accept": [
+                "sao paulo",
+                "san paulo"
+              ]
+            },
+            {
+              "answer": "Bangkok",
+              "rank": "14th",
+              "accept": [
+                "bangkok"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🛒 Shopping",
+          "question": "Biggest UK supermarkets (share of grocery spending)",
+          "source": "Kantar (Worldpanel by Numerator) GB grocery market share, 12 weeks to 19 April 2026, via Grocery Gazette 28 Apr 2026",
+          "note": "Share of all grocery spending in Great Britain.",
+          "afterNote": "Lidl and Morrisons were tied on 8.4% (a record high for Lidl). M&S isn't measured as a grocer by Kantar.",
+          "answers": [
+            {
+              "answer": "Tesco",
+              "stat": "28.1%",
+              "accept": [
+                "tescos",
+                "tesco extra",
+                "tesco express"
+              ]
+            },
+            {
+              "answer": "Sainsbury's",
+              "stat": "15.5%",
+              "accept": [
+                "sainsburys",
+                "sainsbury",
+                "sainsburies"
+              ]
+            },
+            {
+              "answer": "Asda",
+              "stat": "11.6%",
+              "accept": [
+                "asda"
+              ]
+            },
+            {
+              "answer": "Aldi",
+              "stat": "10.6%",
+              "accept": [
+                "aldi"
+              ]
+            },
+            {
+              "answer": "Lidl",
+              "stat": "8.4% (tied)",
+              "accept": [
+                "lidl",
+                "lidel",
+                "liddle"
+              ]
+            },
+            {
+              "answer": "Morrisons",
+              "stat": "8.4% (tied)",
+              "accept": [
+                "morrison",
+                "morrisons",
+                "morisons"
+              ]
+            },
+            {
+              "answer": "Co-op",
+              "stat": "5.1%",
+              "accept": [
+                "coop",
+                "co op",
+                "cooperative",
+                "co-operative"
+              ]
+            },
+            {
+              "answer": "Waitrose",
+              "stat": "4.6%",
+              "accept": [
+                "waitrose",
+                "john lewis"
+              ]
+            },
+            {
+              "answer": "Iceland",
+              "stat": "2.3%",
+              "accept": [
+                "iceland"
+              ]
+            },
+            {
+              "answer": "Ocado",
+              "stat": "2.2%",
+              "accept": [
+                "ocado"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Marks & Spencer",
+              "rank": "not measured by Kantar",
+              "accept": [
+                "m&s",
+                "m and s",
+                "marks and spencer",
+                "marks",
+                "ms food"
+              ]
+            }
+          ]
+        },
+        {
+          "category": "🌱 Food",
+          "question": "Most-grown vegetables in the world",
+          "source": "FAO (UN Food & Agriculture Organization) FAOSTAT, world production 2024",
+          "note": "By total world production (tonnes).",
+          "afterNote": "Potatoes and other root vegetables included. Watermelons and melons are in the fruit question instead.",
+          "answers": [
+            {
+              "answer": "Potatoes",
+              "stat": "390 million tonnes",
+              "accept": [
+                "potato",
+                "aloo",
+                "alu",
+                "spuds",
+                "tattie",
+                "tatties"
+              ]
+            },
+            {
+              "answer": "Cassava",
+              "stat": "342 million tonnes",
+              "accept": [
+                "cassava",
+                "tapioca",
+                "manioc",
+                "yuca"
+              ]
+            },
+            {
+              "answer": "Tomatoes",
+              "stat": "189 million tonnes",
+              "accept": [
+                "tomato",
+                "tamatar"
+              ]
+            },
+            {
+              "answer": "Onions",
+              "stat": "108 million tonnes",
+              "accept": [
+                "onion",
+                "pyaz",
+                "pyaaz",
+                "shallot",
+                "shallots"
+              ]
+            },
+            {
+              "answer": "Yams",
+              "stat": "92 million tonnes",
+              "accept": [
+                "yam"
+              ]
+            },
+            {
+              "answer": "Sweet potatoes",
+              "stat": "91 million tonnes",
+              "accept": [
+                "sweet potato",
+                "shakarkandi"
+              ]
+            },
+            {
+              "answer": "Cucumbers",
+              "stat": "88 million tonnes",
+              "accept": [
+                "cucumber",
+                "kheera",
+                "khira",
+                "gherkin",
+                "gherkins"
+              ]
+            },
+            {
+              "answer": "Cabbages",
+              "stat": "75 million tonnes",
+              "accept": [
+                "cabbage",
+                "patta gobhi",
+                "bandh gobhi"
+              ]
+            },
+            {
+              "answer": "Aubergines",
+              "stat": "58 million tonnes",
+              "accept": [
+                "aubergine",
+                "eggplant",
+                "eggplants",
+                "brinjal",
+                "brinjals",
+                "baingan"
+              ]
+            },
+            {
+              "answer": "Mushrooms",
+              "stat": "52 million tonnes",
+              "accept": [
+                "mushroom"
+              ]
+            }
+          ],
+          "nearMisses": [
+            {
+              "answer": "Carrots & turnips",
+              "rank": "11th",
+              "accept": [
+                "carrot",
+                "carrots",
+                "turnip",
+                "turnips",
+                "gajar",
+                "neeps"
+              ]
+            },
+            {
+              "answer": "Chillies & peppers",
+              "rank": "12th",
+              "accept": [
+                "chilli",
+                "chillies",
+                "chili",
+                "pepper",
+                "peppers",
+                "capsicum",
+                "mirch"
+              ]
+            },
+            {
+              "answer": "Pumpkins & squash",
+              "rank": "13th",
+              "accept": [
+                "pumpkin",
+                "pumpkins",
+                "squash",
+                "kaddu",
+                "gourd"
+              ]
+            },
+            {
+              "answer": "Spinach",
+              "rank": "14th",
+              "accept": [
+                "spinach",
+                "palak"
+              ]
+            },
+            {
+              "answer": "Garlic",
+              "rank": "15th",
+              "accept": [
+                "garlic",
+                "lehsun"
+              ]
+            },
+            {
+              "answer": "Cauliflower & broccoli",
+              "rank": "outside top 15",
+              "accept": [
+                "cauliflower",
+                "broccoli",
+                "gobhi",
+                "phool gobhi"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "history": [
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":2,\"phase\":\"game\",\"q\":{\"start\":2,\"turn\":12,\"revealed\":{\"1\":4,\"2\":2,\"3\":3,\"4\":2,\"5\":0,\"6\":4,\"7\":3},\"missed\":false,\"log\":[\"Deepak Dabbangs: Dhurandhar (2025) ✓ +7\",\"Dhruti Devils: Ramayana: Part 1 (2026) ✓ +8\",\"Himani Super Kings: Dangal (2016) ✓ +10\",\"Unnabh Challengers: “Bahubali 1” ✗\",\"Aahil Titans: “Kabhi Khushi Kabhi Gam” ✗\",\"Deepak Dabbangs: Dhurandhar: The Revenge (2026) ✓ +9\",\"Dhruti Devils: “DDLJ” ✗\",\"Himani Super Kings: Pathaan (2023) ✓ +5\",\"Unnabh Challengers: Jawan (2023) ✓ +6\",\"Aahil Titans: “Race 1” ✗\",\"Deepak Dabbangs: “Lagaan” ✗\",\"Dhruti Devils: Bajrangi Bhaijaan (2015) ✓ +4\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":2,\"phase\":\"game\",\"q\":{\"start\":2,\"turn\":13,\"revealed\":{\"1\":4,\"2\":2,\"3\":3,\"4\":2,\"5\":0,\"6\":4,\"7\":3},\"missed\":false,\"log\":[\"Deepak Dabbangs: Dhurandhar (2025) ✓ +7\",\"Dhruti Devils: Ramayana: Part 1 (2026) ✓ +8\",\"Himani Super Kings: Dangal (2016) ✓ +10\",\"Unnabh Challengers: “Bahubali 1” ✗\",\"Aahil Titans: “Kabhi Khushi Kabhi Gam” ✗\",\"Deepak Dabbangs: Dhurandhar: The Revenge (2026) ✓ +9\",\"Dhruti Devils: “DDLJ” ✗\",\"Himani Super Kings: Pathaan (2023) ✓ +5\",\"Unnabh Challengers: Jawan (2023) ✓ +6\",\"Aahil Titans: “Race 1” ✗\",\"Deepak Dabbangs: “Lagaan” ✗\",\"Dhruti Devils: Bajrangi Bhaijaan (2015) ✓ +4\",\"Himani Super Kings: “Ek Tha Tiger” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":2,\"phase\":\"game\",\"q\":{\"start\":2,\"turn\":14,\"revealed\":{\"1\":4,\"2\":2,\"3\":3,\"4\":2,\"5\":0,\"6\":4,\"7\":3},\"missed\":false,\"log\":[\"Deepak Dabbangs: Dhurandhar (2025) ✓ +7\",\"Dhruti Devils: Ramayana: Part 1 (2026) ✓ +8\",\"Himani Super Kings: Dangal (2016) ✓ +10\",\"Unnabh Challengers: “Bahubali 1” ✗\",\"Aahil Titans: “Kabhi Khushi Kabhi Gam” ✗\",\"Deepak Dabbangs: Dhurandhar: The Revenge (2026) ✓ +9\",\"Dhruti Devils: “DDLJ” ✗\",\"Himani Super Kings: Pathaan (2023) ✓ +5\",\"Unnabh Challengers: Jawan (2023) ✓ +6\",\"Aahil Titans: “Race 1” ✗\",\"Deepak Dabbangs: “Lagaan” ✗\",\"Dhruti Devils: Bajrangi Bhaijaan (2015) ✓ +4\",\"Himani Super Kings: “Ek Tha Tiger” ✗\",\"Unnabh Challengers: “Brahmastra” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":2,\"phase\":\"game\",\"q\":{\"start\":2,\"turn\":15,\"revealed\":{\"1\":4,\"2\":2,\"3\":3,\"4\":2,\"5\":0,\"6\":4,\"7\":3},\"missed\":false,\"log\":[\"Deepak Dabbangs: Dhurandhar (2025) ✓ +7\",\"Dhruti Devils: Ramayana: Part 1 (2026) ✓ +8\",\"Himani Super Kings: Dangal (2016) ✓ +10\",\"Unnabh Challengers: “Bahubali 1” ✗\",\"Aahil Titans: “Kabhi Khushi Kabhi Gam” ✗\",\"Deepak Dabbangs: Dhurandhar: The Revenge (2026) ✓ +9\",\"Dhruti Devils: “DDLJ” ✗\",\"Himani Super Kings: Pathaan (2023) ✓ +5\",\"Unnabh Challengers: Jawan (2023) ✓ +6\",\"Aahil Titans: “Race 1” ✗\",\"Deepak Dabbangs: “Lagaan” ✗\",\"Dhruti Devils: Bajrangi Bhaijaan (2015) ✓ +4\",\"Himani Super Kings: “Ek Tha Tiger” ✗\",\"Unnabh Challengers: “Brahmastra” ✗\",\"Aahil Titans: “Dhoom 1” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":2,\"phase\":\"game\",\"q\":{\"start\":2,\"turn\":15,\"revealed\":{\"1\":4,\"2\":2,\"3\":3,\"4\":2,\"5\":0,\"6\":4,\"7\":3,\"8\":-1,\"9\":-1,\"10\":-1},\"missed\":true,\"log\":[\"Deepak Dabbangs: Dhurandhar (2025) ✓ +7\",\"Dhruti Devils: Ramayana: Part 1 (2026) ✓ +8\",\"Himani Super Kings: Dangal (2016) ✓ +10\",\"Unnabh Challengers: “Bahubali 1” ✗\",\"Aahil Titans: “Kabhi Khushi Kabhi Gam” ✗\",\"Deepak Dabbangs: Dhurandhar: The Revenge (2026) ✓ +9\",\"Dhruti Devils: “DDLJ” ✗\",\"Himani Super Kings: Pathaan (2023) ✓ +5\",\"Unnabh Challengers: Jawan (2023) ✓ +6\",\"Aahil Titans: “Race 1” ✗\",\"Deepak Dabbangs: “Lagaan” ✗\",\"Dhruti Devils: Bajrangi Bhaijaan (2015) ✓ +4\",\"Himani Super Kings: “Ek Tha Tiger” ✗\",\"Unnabh Challengers: “Brahmastra” ✗\",\"Aahil Titans: “Dhoom 1” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":0,\"revealed\":{},\"missed\":false,\"log\":[]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":1,\"revealed\":{},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":28,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":2,\"revealed\":{},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":35,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":26,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":3,\"revealed\":{\"4\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":35,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":34,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":44,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":4,\"revealed\":{\"3\":1,\"4\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":35,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":34,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":49,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":5,\"revealed\":{\"3\":1,\"4\":0,\"6\":2},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":35,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":34,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":49,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":22,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":6,\"revealed\":{\"3\":1,\"4\":0,\"6\":2},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":35,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":34,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":49,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":7,\"revealed\":{\"3\":1,\"4\":0,\"6\":2,\"7\":4},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":38,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":34,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":49,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":8,\"revealed\":{\"3\":1,\"4\":0,\"6\":2,\"7\":4,\"8\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":38,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":49,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":9,\"revealed\":{\"1\":1,\"3\":1,\"4\":0,\"6\":2,\"7\":4,\"8\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":38,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":29,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":10,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"6\":2,\"7\":4,\"8\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":38,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":11,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"5\":3,\"6\":2,\"7\":4,\"8\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\",\"Dhruti Devils: Audi ✓ +6\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":38,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":12,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"5\":3,\"6\":2,\"7\":4,\"8\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\",\"Dhruti Devils: Audi ✓ +6\",\"Himani Super Kings: “Renault” so close (15th)\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":40,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":13,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"5\":3,\"6\":2,\"7\":4,\"8\":0,\"9\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\",\"Dhruti Devils: Audi ✓ +6\",\"Himani Super Kings: “Renault” so close (15th)\",\"Unnabh Challengers: Mercedes ✓ +2\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":40,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":14,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"5\":3,\"6\":2,\"7\":4,\"8\":0,\"9\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\",\"Dhruti Devils: Audi ✓ +6\",\"Himani Super Kings: “Renault” so close (15th)\",\"Unnabh Challengers: Mercedes ✓ +2\",\"Aahil Titans: “Honda” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":40,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":15,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"5\":3,\"6\":2,\"7\":4,\"8\":0,\"9\":0},\"missed\":false,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\",\"Dhruti Devils: Audi ✓ +6\",\"Himani Super Kings: “Renault” so close (15th)\",\"Unnabh Challengers: Mercedes ✓ +2\",\"Aahil Titans: “Honda” ✗\",\"Deepak Dabbangs: “Citroen” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":40,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":3,\"phase\":\"game\",\"q\":{\"start\":3,\"turn\":15,\"revealed\":{\"1\":1,\"2\":2,\"3\":1,\"4\":0,\"5\":3,\"6\":2,\"7\":4,\"8\":0,\"9\":0,\"10\":-1},\"missed\":true,\"log\":[\"Dhruti Devils: “Vauxhall” so close (13th)\",\"Himani Super Kings: “Tesla” so close (19th)\",\"Unnabh Challengers: Kia ✓ +7\",\"Aahil Titans: Ford ✓ +8\",\"Deepak Dabbangs: Hyundai ✓ +5\",\"Dhruti Devils: “BYD” so close (17th)\",\"Himani Super Kings: Toyota ✓ +4\",\"Unnabh Challengers: Nissan ✓ +3\",\"Aahil Titans: Volkswagen ✓ +10\",\"Deepak Dabbangs: BMW ✓ +9\",\"Dhruti Devils: Audi ✓ +6\",\"Himani Super Kings: “Renault” so close (15th)\",\"Unnabh Challengers: Mercedes ✓ +2\",\"Aahil Titans: “Honda” ✗\",\"Deepak Dabbangs: “Citroen” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":40,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":26,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":0,\"revealed\":{},\"missed\":false,\"log\":[]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":40,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":33,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":1,\"revealed\":{\"4\":4},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":50,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":44,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":33,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":2,\"revealed\":{\"1\":0,\"4\":4},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":50,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":45,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":33,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":3,\"revealed\":{\"1\":0,\"4\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":50,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":45,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":35,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":33,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":4,\"revealed\":{\"1\":0,\"4\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":50,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":45,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":33,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":5,\"revealed\":{\"1\":0,\"4\":4,\"5\":3,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":50,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":45,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":6,\"revealed\":{\"1\":0,\"4\":4,\"5\":3,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":45,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":7,\"revealed\":{\"1\":0,\"3\":0,\"4\":4,\"5\":3,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":58,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":8,\"revealed\":{\"1\":0,\"3\":0,\"4\":4,\"5\":3,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":67,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":9,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":67,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":10,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":67,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":11,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":67,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":12,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\",\"Unnabh Challengers: “Switzerland” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":67,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":13,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\",\"Unnabh Challengers: “Switzerland” ✗\",\"Aahil Titans: “Denmark” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":72,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":14,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"6\":2,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\",\"Unnabh Challengers: “Switzerland” ✗\",\"Aahil Titans: “Denmark” ✗\",\"Deepak Dabbangs: Italy ✓ +5\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":72,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":15,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"6\":2,\"7\":1,\"8\":4,\"10\":1},\"missed\":false,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\",\"Unnabh Challengers: “Switzerland” ✗\",\"Aahil Titans: “Denmark” ✗\",\"Deepak Dabbangs: Italy ✓ +5\",\"Dhruti Devils: “Portugal” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":72,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":15,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"6\":2,\"7\":1,\"8\":4,\"9\":-1,\"10\":1},\"missed\":true,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\",\"Unnabh Challengers: “Switzerland” ✗\",\"Aahil Titans: “Denmark” ✗\",\"Deepak Dabbangs: Italy ✓ +5\",\"Dhruti Devils: “Portugal” ✗\"]},\"laps\":3}",
+      "{\"teams\":[{\"name\":\"Unnabh Challengers\",\"score\":58,\"color\":\"#ff8a3d\"},{\"name\":\"Aahil Titans\",\"score\":49,\"color\":\"#4fc3ff\"},{\"name\":\"Deepak Dabbangs\",\"score\":72,\"color\":\"#c58bff\"},{\"name\":\"Dhruti Devils\",\"score\":41,\"color\":\"#ffd23f\"},{\"name\":\"Himani Super Kings\",\"score\":36,\"color\":\"#ff5d8f\"}],\"order\":[0,1,2,3,4,5,6,7,8,9],\"pos\":4,\"phase\":\"game\",\"q\":{\"start\":4,\"turn\":15,\"revealed\":{\"1\":0,\"2\":2,\"3\":0,\"4\":4,\"5\":3,\"6\":2,\"7\":1,\"8\":4,\"9\":-1,\"10\":1},\"missed\":true,\"log\":[\"Himani Super Kings: China ✓ +7\",\"Unnabh Challengers: United States ✓ +10\",\"Aahil Titans: Australia ✓ +1\",\"Deepak Dabbangs: “Russia” so close (13th (separate from Soviet Union))\",\"Dhruti Devils: France ✓ +6\",\"Himani Super Kings: Japan ✓ +3\",\"Unnabh Challengers: Great Britain ✓ +8\",\"Aahil Titans: Germany ✓ +4\",\"Deepak Dabbangs: Soviet Union ✓ +9\",\"Dhruti Devils: “Spain” ✗\",\"Himani Super Kings: “Canada” ✗\",\"Unnabh Challengers: “Switzerland” ✗\",\"Aahil Titans: “Denmark” ✗\",\"Deepak Dabbangs: Italy ✓ +5\",\"Dhruti Devils: “Portugal” ✗\"]},\"laps\":3}"
+    ]
+  },
+  "hhb-top10-setup-v1": {
+    "set": null,
+    "file": null,
+    "selected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "savedAt": "2026-12-04T21:52:33.650Z"
+  }
+}

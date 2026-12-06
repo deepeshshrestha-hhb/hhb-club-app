@@ -1,0 +1,214 @@
+{
+ "captured": "2026-12-06",
+ "settings": {
+  "venue_name": "Crookfur House",
+  "venue_address": "Crookfur Rd, Newton Mearns, Glasgow G77 6JY",
+  "venue_map_url": "https://maps.app.goo.gl/ngQ5aL7D5NBfRQ5k9?g_st=iw"
+ },
+ "roles": [
+  {
+   "role": "Host of the Night",
+   "holder": "Rukhsar Ahmed"
+  },
+  {
+   "role": "Head of Entertainment",
+   "holder": "Deepesh Shrestha"
+  },
+  {
+   "role": "Head of Catering",
+   "holder": "Zaheer Abbas"
+  },
+  {
+   "role": "Head of Hall Arrangements on the Day",
+   "holder": "Atul Anand"
+  },
+  {
+   "role": "Head of Sound & Lighting",
+   "holder": "Rukhsar Ahmed"
+  },
+  {
+   "role": "Overall Program Manager",
+   "holder": "Deepesh Shrestha"
+  },
+  {
+   "role": "Head of Photography",
+   "holder": "Altamash Pervez"
+  }
+ ],
+ "rsvps": [
+  {
+   "member": "Aahil Ahmed",
+   "attending": true,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Allah Nawaz Khan",
+   "attending": true,
+   "adults": 3,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Altamash Pervez",
+   "attending": true,
+   "adults": 1,
+   "teens": 1,
+   "children": 2
+  },
+  {
+   "member": "Atul Anand",
+   "attending": true,
+   "adults": 1,
+   "teens": 1,
+   "children": 1
+  },
+  {
+   "member": "Deepak Tejwani",
+   "attending": true,
+   "adults": 1,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Deepesh Shrestha",
+   "attending": true,
+   "adults": 1,
+   "teens": 1,
+   "children": 1
+  },
+  {
+   "member": "Farooq Afzal",
+   "attending": false,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Hasan Ali",
+   "attending": true,
+   "adults": 2,
+   "teens": 2,
+   "children": 0
+  },
+  {
+   "member": "Jalal Miah",
+   "attending": true,
+   "adults": 1,
+   "teens": 1,
+   "children": 0
+  },
+  {
+   "member": "Mehtab Malik",
+   "attending": true,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Nabeel Shaikh",
+   "attending": true,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Purvaiz Mohammed",
+   "attending": false,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Rafay Khan",
+   "attending": true,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Rukhsar Ahmed",
+   "attending": true,
+   "adults": 2,
+   "teens": 1,
+   "children": 0
+  },
+  {
+   "member": "Sandip Biswas",
+   "attending": true,
+   "adults": 0,
+   "teens": 1,
+   "children": 0
+  },
+  {
+   "member": "Sengole Gomez",
+   "attending": true,
+   "adults": 0,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Shreya Vargheese",
+   "attending": true,
+   "adults": 1,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Suraj Suvarna",
+   "attending": true,
+   "adults": 1,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Thomas Jose",
+   "attending": true,
+   "adults": 1,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Zaheer Abbas",
+   "attending": true,
+   "adults": 1,
+   "teens": 0,
+   "children": 0
+  },
+  {
+   "member": "Ziad Karamat",
+   "attending": true,
+   "adults": 1,
+   "teens": 1,
+   "children": 1
+  }
+ ],
+ "champions": [
+  {
+   "event": "Annual Doubles Classic",
+   "winners": "Atul / Dhawal"
+  },
+  {
+   "event": "Championships – Pool A",
+   "winners": "Atul / Zaheer"
+  },
+  {
+   "event": "Championships – Pool B",
+   "winners": "Shiva / Jalal"
+  },
+  {
+   "event": "Annual Players League",
+   "winners": "Thomas"
+  }
+ ],
+ "summary": {
+  "adults": 36,
+  "children": 5,
+  "guests": 31,
+  "members_no": 2,
+  "members_yes": 19,
+  "teens": 9,
+  "total": 50
+ }
+}

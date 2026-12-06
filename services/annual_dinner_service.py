@@ -30,7 +30,7 @@ EVENT_START_ISO = "2026-12-05T17:00:00+00:00"  # 5 pm UK time (GMT in December)
 EVENT_DATE_DISPLAY = "Saturday 5 December 2026"
 EVENT_TIME_DISPLAY = "5:00 pm – 9:00 pm"
 # Dashboard banner shows up to and including this date, then hides itself.
-BANNER_LAST_DAY = date(2026, 12, 6)
+BANNER_LAST_DAY = date(2026, 12, 31)
 
 DATA_PATH = Path(Config.DATA_DIR) / "AnnualDinner2026.xlsx"
 
