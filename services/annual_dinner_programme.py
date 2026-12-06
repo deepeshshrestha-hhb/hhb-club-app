@@ -38,7 +38,7 @@ SCHEDULE = [
      "lead": "Deepesh", "mins": 5, "highlight": True, "link": "awards-special-2.html"},
     {"time": "19:20", "title": "Song Performance 3", "sub": "“Jab Koi Baat Bigad Jaye”",
      "lead": "Zaheer", "mins": 5},
-    {"time": "19:25", "title": "Dinner served", "sub": "With the snacks, which arrived late",
+    {"time": "19:25", "title": "Dinner with snacks",
      "lead": "Zaheer", "mins": 45, "highlight": True},
     {"time": "20:10", "title": "Dessert, music and mingling", "lead": "Everybody", "mins": 15},
     {"time": "20:25", "title": "Family Fortunes (Top 10)", "lead": "Deepesh", "mins": 20,
@@ -49,7 +49,7 @@ SCHEDULE = [
      "href": "/tournaments/championships/2027", "link_label": "See the Championships 2027 pairs"},
     {"time": "21:00", "title": "Surprise Game", "lead": "Deepesh", "mins": 15, "highlight": True,
      "link": "surprise-game.html", "link_label": "See the result"},
-    {"time": "21:15", "title": "Closing Thanks and Group Photos", "lead": "Rukhsar/Deepesh", "mins": 15},
+    {"time": "21:15", "title": "Closing Thanks and Group Photos", "lead": "Rukhsar/Deepak", "mins": 15},
     {"time": "21:30", "title": "Close", "end": True},
 ]
 
