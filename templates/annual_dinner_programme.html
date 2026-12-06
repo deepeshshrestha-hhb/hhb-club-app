@@ -70,6 +70,7 @@
                         {% if s.sub %}<div class="ad-slot-sub">{{ s.sub }}</div>{% endif %}
                         {% if s.lead %}<div class="ad-slot-lead">{{ s.lead }}</div>{% endif %}
                         {% if s.link %}<a class="ad-slot-link d-print-none" href="{{ url_for('static', filename='annual_dinner_2026/' ~ s.link) }}" target="_blank" rel="noopener">{{ s.link_label or 'View the slides' }} &raquo;</a>{% endif %}
+                        {% if s.href %}<a class="ad-slot-link d-print-none" href="{{ s.href }}">{{ s.link_label }} &raquo;</a>{% endif %}
                     </div>
                     {% if s.mins %}<span class="ad-slot-mins">{{ s.mins }} min</span>{% endif %}
                 </li>
