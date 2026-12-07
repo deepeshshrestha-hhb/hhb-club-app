@@ -16,6 +16,7 @@ Event ID conventions used by tournament routes:
     championships_<year>    HHB Annual Championships
     league_<year>           HHB Annual Players League
 """
+import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -169,6 +170,29 @@ def upload_photo(
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
     save_excel(df, PHOTOS_FILE)
     return row
+
+
+_MAX_CAPTION_LEN = 300
+
+# Serialises caption edits: an admin captioning a gallery fires several saves in
+# quick succession, and two overlapping read-modify-writes of Photos.xlsx would
+# silently drop one of them (gunicorn runs 4 threads in one process).
+_caption_lock = threading.Lock()
+
+
+def update_caption(photo_id: str, caption: str) -> str | None:
+    """Set one photo's caption (blank clears it). Returns the saved caption, or
+    None if no photo has that ID."""
+    photo_id = (photo_id or "").strip()
+    caption = " ".join((caption or "").split())[:_MAX_CAPTION_LEN]
+    with _caption_lock:
+        df = _load()
+        mask = df["photo_id"] == photo_id
+        if not photo_id or not mask.any():
+            return None
+        df.loc[mask, "caption"] = caption
+        save_excel(df, PHOTOS_FILE)
+    return caption
 
 
 def delete_photo(photo_id: str) -> bool:
