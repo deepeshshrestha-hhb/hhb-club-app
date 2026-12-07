@@ -108,10 +108,16 @@ ACCOMMODATION = {
         "Heating, gas and electricity are included (biomass boiler).",
         "A farm estate of about 600 acres, with woodland and cycle trails.",
     ],
+    # Shown as a green banner at the top of the Costs card.
+    "status": {
+        "headline": "Booking secured: the £450 deposit has been paid.",
+        "next": "Next: the accommodation payment is due by Sat 2 January 2027. "
+                "Reminders will go out just before Christmas.",
+    },
     "terms": [
-        "The £450 security deposit is paid now to secure the booking. It's on top of the "
+        "The £450 security deposit has been paid to secure the booking. It's on top of the "
         "accommodation cost (not taken off it) and is refunded after the stay.",
-        "The accommodation cost is due 6 weeks before arrival (around Sat 2 January 2027).",
+        "The accommodation cost is due by Sat 2 January 2027 (6 weeks before arrival).",
     ],
 }
 
