@@ -11,15 +11,18 @@
 
 <!-- Event summary (overview shown above the photos) -->
 {% if summary %}
+{# Annual Dinner galleries open the summary by default so visitors don't miss
+   it; every other event keeps it collapsed. #}
+{% set summary_open = event_id.startswith('annual_dinner') %}
 <div class="card hhb-card mb-4">
     <div class="card-body p-0">
-        <button class="btn w-100 d-flex justify-content-between align-items-center fw-bold text-start collapsed"
+        <button class="btn w-100 d-flex justify-content-between align-items-center fw-bold text-start{{ '' if summary_open else ' collapsed' }}"
                 type="button" data-bs-toggle="collapse" data-bs-target="#eventSummaryCollapse"
-                aria-expanded="false" aria-controls="eventSummaryCollapse">
+                aria-expanded="{{ 'true' if summary_open else 'false' }}" aria-controls="eventSummaryCollapse">
             <span>Event Summary</span>
             <span class="summary-chevron">&#9656;</span>
         </button>
-        <div id="eventSummaryCollapse" class="collapse">
+        <div id="eventSummaryCollapse" class="collapse{{ ' show' if summary_open }}">
             <div class="px-3 pb-2">
                 <p class="mb-2" style="white-space: pre-line;">{{ summary }}</p>
                 <button class="btn btn-sm btn-link p-0 text-decoration-none"
