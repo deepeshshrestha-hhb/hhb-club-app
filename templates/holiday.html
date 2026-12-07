@@ -62,8 +62,7 @@
         <h1>{{ title }}</h1>
         {% if accommodation %}
         <p><strong>{{ weekends[0].dates }}</strong> · {{ state.booking.heads }} people from
-            {{ state.booking.going_families }} families are in! Here's where we're proposing to stay. Once the final
-            costs are in, each family please tick to confirm so we can book.</p>
+            {{ state.booking.going_families }} families are in! Here's where we're staying.</p>
         {% elif weekends|length == 1 %}
         <p>Our 3-night February mid-term break: <strong>{{ weekends[0].dates }}</strong> — tell us if your family can make it and how many of you are coming.</p>
         {% else %}
