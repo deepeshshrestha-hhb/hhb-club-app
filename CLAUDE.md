@@ -2094,6 +2094,19 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     rows were stamped one second apart, last photo of the night first. That
     way the gallery reads in the order of the evening.
 
+- **2026-12-07 — Admins edit photo captions inline on event galleries.**
+  On `/photos/event/<id>`, a logged-in admin gets a caption box with a Save
+  button under each photo; Enter also saves. Visitors still see the plain
+  caption. Each save posts JSON to `POST /photos/<photo_id>/caption`
+  (`photos_service.update_caption()`), which returns 403 to non-admins rather
+  than using `admin_required`'s login redirect, which wouldn't suit `fetch()`.
+  A module lock serialises the Photos.xlsx read-modify-write, since an admin
+  captioning a gallery fires several saves in quick succession across
+  gunicorn's 4 threads. The caption is whitespace-collapsed and capped at 300
+  characters. The lightbox caption updates without a page reload. Only the
+  event gallery has this; the club gallery (`/photos/gallery`) still uses
+  Admin → Photos.
+
 - **2026-11-13/14 — Morning "429 hibernate-rate-limited" outages: Render's
   block lifts by itself around 8 am; accepted as is.**
   - **Symptom (since 10 Nov):** after the service sleeps overnight (the

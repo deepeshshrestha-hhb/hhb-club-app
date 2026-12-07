@@ -2,7 +2,7 @@ from flask import (
     Blueprint, render_template, abort, request, redirect, url_for, flash, jsonify, session
 )
 
-from services.photos_service import get_generic_photos, get_event_photos
+from services.photos_service import get_generic_photos, get_event_photos, update_caption
 from services.event_summary_service import get_summary, save_summary
 from services import ai_service
 from routes.admin_routes import admin_required
@@ -37,6 +37,20 @@ def event_gallery(event_id):
         ai_enabled=ai_service.is_enabled(),
         ai_presets=ai_service.PRESETS,
     )
+
+
+@photos_bp.route("/photos/<photo_id>/caption", methods=["POST"])
+def save_photo_caption(photo_id):
+    """Admin-only inline caption edit from a gallery page. JSON in/out; returns
+    403 rather than using admin_required, whose login redirect doesn't suit a
+    fetch() call."""
+    if not session.get("is_admin"):
+        return jsonify({"error": "Admin login required."}), 403
+    data = request.get_json(silent=True) or {}
+    caption = update_caption(photo_id, data.get("caption", ""))
+    if caption is None:
+        return jsonify({"error": "Photo not found."}), 404
+    return jsonify({"caption": caption})
 
 
 @photos_bp.route("/photos/event/<event_id>/summary", methods=["POST"])

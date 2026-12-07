@@ -84,7 +84,15 @@
                  class="img-fluid rounded shadow-sm"
                  style="object-fit: cover; border-radius: 0.4rem;">
         </div>
-        {% if photo.caption %}
+        {% if session.get('is_admin') %}
+        <div class="input-group input-group-sm mt-1 caption-edit" data-index="{{ loop.index0 }}"
+             data-url="{{ url_for('photos.save_photo_caption', photo_id=photo.photo_id) }}">
+            <input type="text" class="form-control caption-input" maxlength="300"
+                   value="{{ photo.caption }}" placeholder="Add a caption…" aria-label="Photo caption">
+            <button type="button" class="btn btn-outline-secondary caption-save" title="Save caption" disabled>Save</button>
+        </div>
+        <div class="caption-status small text-center" style="min-height:1.1rem;"></div>
+        {% elif photo.caption %}
         <p class="text-muted small mt-1 mb-0 text-center">{{ photo.caption }}</p>
         {% endif %}
         {% if photo.event_date and photo.event_date not in ('', 'nan') %}
@@ -193,6 +201,49 @@
     // Reset arrow visibility each time the lightbox opens
     modalEl.addEventListener('show.bs.modal', function () {
         modalEl.classList.remove('nav-hidden');
+    });
+
+    // Admin inline caption editing: Save (or Enter) posts just that caption.
+    document.querySelectorAll('.caption-edit').forEach(function (box) {
+        const input  = box.querySelector('.caption-input');
+        const btn    = box.querySelector('.caption-save');
+        const status = box.nextElementSibling;
+        let saved = input.value;
+
+        function setStatus(text, cls) {
+            status.textContent = text;
+            status.className = 'caption-status small text-center ' + (cls || '');
+        }
+
+        input.addEventListener('input', function () {
+            btn.disabled = input.value.trim() === saved;
+            setStatus(btn.disabled ? '' : 'Unsaved', 'text-warning');
+        });
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); if (!btn.disabled) btn.click(); }
+        });
+
+        btn.addEventListener('click', async function () {
+            btn.disabled = true;
+            setStatus('Saving…', 'text-muted');
+            try {
+                const res = await fetch(box.dataset.url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ caption: input.value })
+                });
+                const data = await res.json().catch(function () { return {}; });
+                if (!res.ok) throw new Error(data.error || 'Save failed.');
+                saved = input.value = data.caption;
+                PHOTOS[parseInt(box.dataset.index, 10)].caption = data.caption;
+                box.closest('.col-6').querySelector('img').alt = data.caption;
+                setStatus('✓ Saved', 'text-success');
+            } catch (e) {
+                btn.disabled = false;
+                setStatus(e.message === 'Failed to fetch' ? 'Network error, try again.' : e.message, 'text-danger');
+            }
+        });
     });
 })();
 </script>
