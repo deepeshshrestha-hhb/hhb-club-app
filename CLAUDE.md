@@ -2079,6 +2079,20 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
       night" buttons. The photos button reads "coming soon" for members until
       the `annual_dinner_and_award_nights_gala_2026` gallery has a photo or
       summary.
+  - **2026-12-06/07 — Gala summary and 80 photos posted.** The event summary
+    was saved through the live admin editor on the gallery page. The 80 photos
+    were picked from 105 iPhone HEICs (videos, 5 blurry shots and 20
+    near-duplicates dropped), converted to 1600px JPGs, and given placeholder
+    captions the admin will rewrite. The admin upload form takes one file at a
+    time, and the Browser pane can't read local files, so a one-off script
+    (with the user's OK) pulled `data/Photos.xlsx` fresh from R2, uploaded the
+    JPGs under `photos/`, appended the rows and re-uploaded the workbook. Then
+    **Admin → Refresh Data from R2** loaded them on the live site. This is safe
+    for Photos.xlsx because the live site uploads it to R2 on every write. It
+    would *not* be safe for an open Weekly Score session (see the 2026-10-04
+    Hasan entry). The gallery sorts by `upload_date`, newest first, so the
+    rows were stamped one second apart, last photo of the night first. That
+    way the gallery reads in the order of the evening.
 
 - **2026-11-13/14 — Morning "429 hibernate-rate-limited" outages: Render's
   block lifts by itself around 8 am; accepted as is.**
