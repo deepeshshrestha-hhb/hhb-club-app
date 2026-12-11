@@ -2207,6 +2207,9 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     `static/js/xp_frozen.js`; the table sizes columns from content, so a fixed
     offset overlapped). The family header row's first cell now spans just
     those two columns. Print turns sticky off.
+  - **2026-12-11 — "How to order" is collapsed by default** (a `<details>`,
+    tap the heading to open). Ordering is done, so the page now mainly serves
+    as a reference for what each family ordered.
 
 - **2026-11-16 — League Final Standings now shows an NPD column** (before
   Win %). Ranking has always been Won -> NPD -> Win % (League Rule 9), but

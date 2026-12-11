@@ -30,9 +30,9 @@
         The prices you see for each person don't include it. It's added once to your family total, e.g. £100 of food &amp; drinks = £10 tip, £110 to pay.
     </div>
 
-    <div class="xp-card mb-3 no-print">
-        <h2>How to order</h2>
-        <ol class="xp-steps mb-3">
+    <details class="xp-card xp-howto mb-3 no-print">
+        <summary><h2>How to order</h2> <span class="xp-howto-hint">tap to show</span></summary>
+        <ol class="xp-steps mt-3 mb-3">
             <li>Choose your <strong>family</strong>.</li>
             <li>Choose the <strong>person</strong> you're ordering for.</li>
             <li>Choose their courses: <strong>2 Course</strong> is any two of starter, main and dessert
@@ -55,7 +55,7 @@
         <p class="mb-2"><strong>On the day:</strong> you can order extras (food or drinks) or anything from the
             À La Carte menu. We'll settle up for anything ordered on the day separately with {{ ev.organiser }}.</p>
         <a class="btn btn-outline-primary btn-sm" href="https://www.cityoftemple.co.uk/menu.html" target="_blank" rel="noopener">View the City of Temple menus ↗</a>
-    </div>
+    </details>
 
     <div class="alert alert-warning fw-semibold no-print {% if not state.locked %}d-none{% endif %}" id="xpLocked" role="status">
         🔒 {{ state.locked_message }}{% if is_admin %} <span class="fw-normal">(You're logged in as admin, so you can still edit.)</span>{% endif %}
