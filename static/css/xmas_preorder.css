@@ -114,6 +114,14 @@ footer { display: none; } /* club footer isn't relevant on this private page */
 
 .xp-tip-alert { background: #fff4d6; border: 2px solid #e8a317; border-radius: .75rem; padding: .75rem 1rem;
     color: #5a3d00; font-size: 1.05rem; }
+/* "How to order" is collapsed by default (<details>); the heading is the toggle. */
+.xp-howto > summary { display: flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none; }
+.xp-howto > summary::-webkit-details-marker { display: none; }
+.xp-howto > summary::before { content: "▸"; color: var(--xp-blue); font-size: 1.1rem; transition: transform .15s; }
+.xp-howto[open] > summary::before { transform: rotate(90deg); }
+.xp-howto > summary h2 { margin: 0; }
+.xp-howto-hint { color: var(--xp-soft); font-size: .85rem; }
+.xp-howto[open] .xp-howto-hint { display: none; }
 .xp-steps { padding-left: 1.3rem; }
 .xp-steps li { margin-bottom: .25rem; }
 .xp-drinks-head { font-weight: 700; color: var(--xp-blue); border-top: 1px solid var(--xp-line); padding-top: .75rem; margin-bottom: .5rem; }
