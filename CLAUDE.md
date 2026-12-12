@@ -2210,6 +2210,15 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   - **2026-12-11 — "How to order" is collapsed by default** (a `<details>`,
     tap the heading to open). Ordering is done, so the page now mainly serves
     as a reference for what each family ordered.
+  - **2026-12-12 — Final bill & refunds section** at the bottom of the page
+    (`templates/_xmas_final_settlement.html`, data hand-entered in
+    `FINAL_SETTLEMENT`). Bill £436.80 (pre-orders of the 24 who came £431.80
+    + £6 extras − £1 veg Chilli Momo undercharge), less the £140 advance =
+    £296.80, + £33.20 tip; Deepesh paid £470 in all. Refunds: Barun Lal £86.46
+    (didn't come), Birendra Shrestha £21.40 (Anu didn't come), Keshav
+    Bhattarai £8.69 (2 masala teas were complimentary); Deepesh's family takes
+    the £6 extras (fries + Can Diet Coke for Deelisha and Unnabh). Hidden by
+    the "Exclude prices" switch. The live order data itself was not changed.
 
 - **2026-11-16 — League Final Standings now shows an NPD column** (before
   Win %). Ranking has always been Won -> NPD -> Win % (League Rule 9), but

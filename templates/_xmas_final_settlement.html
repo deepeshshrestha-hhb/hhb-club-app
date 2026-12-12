@@ -1,0 +1,59 @@
+{# Final bill & refunds after the lunch; data in xmas2026_preorder_service.FINAL_SETTLEMENT. #}
+<section id="xpFinal" class="xp-card xp-final mt-3">
+    <h2>🧾 Final bill &amp; refunds</h2>
+    <p class="small text-muted">After the lunch on Saturday 12 December. The Nepalese Masala Tea was complimentary for everyone.</p>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <h3>Restaurant bill</h3>
+            <table class="table table-sm mb-0">
+                <tbody>
+                    {% for label, amt in final.bill %}
+                    <tr><td>{{ label }}</td><td class="text-end text-nowrap">{% if amt.startswith('-') %}−£{{ amt[1:] }}{% else %}£{{ amt }}{% endif %}</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot><tr><td>Bill total</td><td class="text-end">£{{ final.bill_total }}</td></tr></tfoot>
+            </table>
+        </div>
+        <div class="col-12 col-md-6">
+            <h3>Paid by {{ ev.organiser }}</h3>
+            <table class="table table-sm mb-0">
+                <tbody>
+                    {% for label, amt in final.payments %}
+                    <tr><td>{{ label }}</td><td class="text-end text-nowrap">£{{ amt }}</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot><tr><td>Total paid</td><td class="text-end">£{{ final.paid_total }}</td></tr></tfoot>
+            </table>
+        </div>
+    </div>
+
+    <h3 class="mt-4">Family totals</h3>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0" id="xpFinalFamilies">
+            <thead>
+                <tr><th>Family</th><th class="text-end">Refund / to pay</th><th class="text-end">Paid</th>
+                    <th class="text-end">Final total</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+                {% for f in final.families %}
+                <tr{% if f.refund %} class="table-success"{% elif f.extra %} class="table-warning"{% endif %}>
+                    <td class="fw-semibold text-nowrap">{{ f.family }}</td>
+                    <td class="text-end text-nowrap fw-semibold">
+                        {% if f.refund %}Refund £{{ f.refund }}{% elif f.extra %}+£{{ f.extra }}{% else %}<span class="text-muted fw-normal">—</span>{% endif %}
+                    </td>
+                    <td class="text-end">£{{ f.paid }}</td>
+                    <td class="text-end">£{{ f.final }}</td>
+                    <td class="small">{{ f.note or '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr><td>Total</td><td class="text-end text-nowrap">Refunds £{{ final.totals.refund }}</td>
+                    <td class="text-end">£{{ final.totals.paid }}</td><td class="text-end">£{{ final.totals.final }}</td><td></td></tr>
+            </tfoot>
+        </table>
+    </div>
+    <p class="small text-muted mt-2 mb-0">Final totals include the 10% tip on each family's food &amp; drinks, except the
+        £6.00 of extras ordered on the day.</p>
+</section>
