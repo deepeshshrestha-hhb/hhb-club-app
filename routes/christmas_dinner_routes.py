@@ -61,7 +61,8 @@ def _preorder_ctx(state):
 @christmas_dinner_bp.route("/preorder")
 def preorder_page():
     return render_template("xmas_preorder.html", menu=xps.menu_for_template(),
-                           families=xps.FAMILIES, notes_max=xps.NOTES_MAX, **_preorder_ctx(xps.get_state()))
+                           families=xps.FAMILIES, notes_max=xps.NOTES_MAX, final=xps.FINAL_SETTLEMENT,
+                           **_preorder_ctx(xps.get_state()))
 
 
 @christmas_dinner_bp.route("/preorder/state")

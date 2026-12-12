@@ -44,6 +44,43 @@ EVENT = {
     "organiser": "Deepesh",
 }
 
+# --------------------------------------------------------------------------
+# Final bill & refunds (after the lunch on 12 Dec 2026). Hand-entered from the
+# restaurant receipt and the pre-orders; shown at the bottom of the page.
+# refund > 0 is money back to the family; extra > 0 is money the family owes.
+# --------------------------------------------------------------------------
+
+FINAL_SETTLEMENT = {
+    "bill": [
+        ("Pre-ordered food & drinks for the 24 who came", "431.80"),
+        ("Extras ordered on the day (French fries, Can Diet Coke)", "6.00"),
+        ("Veg Chilli Momo charged £1 less than on this page", "-1.00"),
+    ],
+    "bill_total": "436.80",
+    "payments": [
+        ("Advance paid to the restaurant", "140.00"),
+        ("Paid on the day", "296.80"),
+        ("Tip paid on the day", "33.20"),
+    ],
+    "paid_total": "470.00",
+    "families": [
+        {"family": "Barun Lal", "paid": "86.46", "final": "0.00", "refund": "86.46",
+         "note": "Couldn't make it, so full refund"},
+        {"family": "Birendra Shrestha", "paid": "70.02", "final": "48.62", "refund": "21.40",
+         "note": "Anu couldn't make it: her meal, drink and tip refunded"},
+        {"family": "Deepak Subedi", "paid": "34.87", "final": "34.87"},
+        {"family": "Deepesh Shrestha", "paid": "70.68", "final": "76.68", "extra": "6.00",
+         "note": "French fries and a Can Diet Coke on the day (Deelisha & Unnabh)"},
+        {"family": "Kalyan Bhandari", "paid": "70.18", "final": "70.18"},
+        {"family": "Keshav Bhattarai", "paid": "98.62", "final": "89.93", "refund": "8.69",
+         "note": "2 Nepalese Masala Teas were on the house: teas and their tip refunded"},
+        {"family": "Keshav Dahal", "paid": "18.10", "final": "18.10"},
+        {"family": "Pankaj Shah", "paid": "37.29", "final": "37.29"},
+        {"family": "Ram Aryal", "paid": "105.33", "final": "105.33"},
+    ],
+    "totals": {"paid": "591.55", "final": "481.00", "refund": "116.55", "extra": "6.00"},
+}
+
 LOCKED_MESSAGE = "Orders are closed — contact Deepesh for changes."
 
 TIP_PERCENT = 10  # added on top of each family's food & drinks total
