@@ -2400,8 +2400,8 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     phones get theirs 15s after the tap (`PHONE_RESULT_DELAY`).
   - **Scoring:** names in exactly the right spot, out of 9. Pass is 40%, so 4.
   - **Correct order:** `PLAYERS[...]["answer"]` in `age_game_service.py`. Only
-    the order is stored, never dates of birth. Pujan is in a PLACEHOLDER
-    position (last) until the real DOB is known.
+    the order is stored, never dates of birth. All 18 are real as of
+    2026-12-23. "Show the right order" puts it in a column beside each player's.
   - **Storage:** every move is saved locally, but R2 uploads are batched (10s).
   - Styled as a round of the Daiquiri with Deepesh show: shares `daiquiri.css`,
     title, taglines, portraits, crown and backdrop, so retire the two together.

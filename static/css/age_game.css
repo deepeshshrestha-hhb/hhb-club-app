@@ -36,6 +36,20 @@
 .board .rows b{ width:calc(7*var(--u)); text-align:center; }
 .board .rows span{ flex:1; white-space:nowrap; }
 .board .rows i{ width:calc(6*var(--u)); text-align:center; }
+.heads,.answer{ display:none; }
+/* Right order shown: the cards make way so both columns fit in full. */
+.compare .cards,.compare .end:first-of-type{ display:none; }
+.compare .game{ grid-template-columns:1fr 1fr; gap:calc(5*var(--u)); }
+.compare .board{ max-width:calc(84*var(--u)); }
+.compare .lists,.compare .heads{ display:grid; grid-template-columns:1fr 1fr; gap:calc(1.6*var(--u)); }
+.compare .heads{ margin:0; font-size:calc(2.6*var(--u)); line-height:1.5; font-weight:700; color:var(--gold2); text-shadow:0 1px 8px #000; }
+.compare .answer{ display:block; }
+.compare .board h2 span{ color:var(--gold2); font-weight:700; }
+.compare .board .rows li{ font-size:calc(3.4*var(--u)); }
+.compare .board .rows b{ width:calc(5.6*var(--u)); }
+.compare .board .rows i{ width:calc(5*var(--u)); }
+.answer li:not(.missed){ opacity:.55; }
+.answer li.missed::before{ background:#6b5116; border-color:var(--gold2); }
 .cards{ display:grid; gap:calc(2*var(--u)); }
 .card{ padding:calc(1.6*var(--u)); border-radius:calc(3*var(--u)); background:rgba(4,35,31,.72); border:1px solid rgba(232,200,119,.55); }
 .scan img{ display:block; width:calc(27*var(--u)); height:calc(27*var(--u)); margin:0 auto; border-radius:calc(1.6*var(--u)); border:calc(.5*var(--u)) solid var(--gold2); background:#fff; }
