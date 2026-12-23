@@ -108,7 +108,7 @@ routes/                 # Flask blueprints (thin; delegate to services)
                         #   + /preorder meal pre-order & payment tracker (see Decisions Log 2026-11-14)
   annual_dinner_routes.py # /annual-dinner + api/ (state, rsvp, role claim) + admin/ (settings,
                         #   roles, champions, rsvp delete, export.csv/.xlsx) - Annual Dinner & Gala 2026
-  daiquiri_routes.py    # /daiquiri (phone ballot) + /daiquiri/tv (QR, live count, reveal) - UNLISTED
+  daiquiri_routes.py    # /party/daiquiri (phone ballot) + /party/daiquiri/tv (QR, live count, reveal) - UNLISTED
                         #   private Rapid Fire vote (see Decisions Log 2026-12-23)
   age_game_routes.py    # /party/age-ordering-game (TV, QRs, host) + /ayush + /prakriti (phones) -
                         #   UNLISTED private Christmas Day game (see Decisions Log 2026-12-23)
@@ -2367,10 +2367,10 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
 
 - **2026-12-23 — Added the unlisted "Daiquiri with Deepesh" Rapid Fire vote**
   for the Christmas Day party (not a club feature; noindex, linked nowhere).
-  - **Pages:** `/daiquiri` is the phone ballot (Prakriti or Ayush);
-    `/daiquiri/tv` is the TV screen with the QR code and live vote count. Host
+  - **Pages:** `/party/daiquiri` is the phone ballot (Prakriti or Ayush);
+    `/party/daiquiri/tv` is the TV screen with the QR code and live vote count. Host
     buttons (Close, Reopen, Reveal, Replay, Clear all votes) show only when
-    logged in: `/admin/login?next=/daiquiri/tv`. The TV follows the server's
+    logged in: `/admin/login?next=/party/daiquiri/tv`. The TV follows the server's
     status, so the host can also run it from a phone.
   - **Secrecy:** the split isn't sent to any browser, the admin's included,
     until Reveal. Phones get the result 18s later (`PHONE_REVEAL_DELAY`) so
@@ -2379,7 +2379,8 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     both.
   - **One vote per phone:** a random cookie, changeable until voting closes.
   - **QR code:** a static SVG (`static/img/daiquiri/qr.svg`) pointing at
-    `https://www.hhbclub.co.uk/daiquiri`. Regenerate it if the URL changes.
+    `https://www.hhbclub.co.uk/party/daiquiri`. Regenerate it if the URL changes.
+    The pages started at `/daiquiri[/tv]`, which now redirect.
   - **Theme:** colours, fonts, backdrop and portraits come from the show page,
     `G:\My Drive\Party plans\Christmas Party 2026\Daiquiri with Deepesh.html`.
   - Rules are tested in `tests/test_daiquiri_vote.py`. Retire after the party.
