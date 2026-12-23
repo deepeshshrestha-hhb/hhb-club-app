@@ -44,7 +44,7 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 <header>
   <h1 class="show-title">Daiquiri <em>with</em> Deepesh</h1>
-  <p class="eyebrow">Getting into our Gang is tough… This is the entrance exam · Cut-off {{ pass_mark }}%</p>
+  <p class="eyebrow">Getting into our Group is tough… This is the entrance exam · Cut-off {{ pass_mark }}%</p>
 </header>
 <main class="game">
   {{ board("prakriti") }}
@@ -52,7 +52,7 @@
   {{ board("ayush") }}
 </main>
 <div class="drama" id="drama" aria-hidden="true">
-  <p class="eyebrow">Gang entrance exam</p>
+  <p class="eyebrow">Group entrance exam</p>
   <div class="suspects">
     {% for pid in ("prakriti", "ayush") %}
     <span class="frame"><img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt=""></span>

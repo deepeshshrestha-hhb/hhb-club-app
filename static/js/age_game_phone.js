@@ -15,13 +15,13 @@
     if (!state.mine) {
       heading.textContent = "Sort " + game.group + " by age";
       note.textContent = state.started ? "Another phone is already playing as " + game.name + "."
-        : "Getting into our Gang is tough! Put them in order, oldest at the top. You need " + game.pass_mark + "% to get in.";
+        : "Getting into our Group is tough! Put them in order, oldest at the top. You need " + game.pass_mark + "% to get in.";
       startButton.hidden = state.started;
     } else if (!done) {
       heading.textContent = "Sort " + game.group + " by age";
       note.textContent = "Oldest at the top. Tap the arrows or drag the dots.";
     } else if (r) {
-      heading.textContent = r.percent + "%: " + (r.passed ? "you’re in the Gang!" : "not in the Gang!");
+      heading.textContent = r.percent + "%: " + (r.passed ? "you’re in the Group!" : "not in the Group!");
       note.textContent = r.correct + " of " + r.total + " in the right spot.";
     } else {
       heading.textContent = "Your answer is in!";

@@ -7,7 +7,7 @@
   var API = "/party/age-ordering-game/api/";
   var LINES = ["Checking with the uncles…", "Double-checking with the aunties…",
                "Passport DOB v real DOB: validating…", "Asking who was senior at school…",
-               "The Gang has made its decision…"];
+               "The Group has made its decision…"];
   var LINE_MS = 2000, TICK_MS = 200, PAUSE_MS = 600;
   var state = null, seq = 0, runs = 0;
   var revealing = 0;         // id of the running reveal; 0 when none
