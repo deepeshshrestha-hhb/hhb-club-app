@@ -2393,8 +2393,8 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     the host resets that player.
   - **Scoring:** names in exactly the right spot, out of 9. Pass is 40%, so 4.
   - **Correct order:** `PLAYERS[...]["answer"]` in `age_game_service.py`. Only
-    the order is stored, never dates of birth. Birendra, Anu and Pujan are in
-    PLACEHOLDER positions until their real DOBs are known.
+    the order is stored, never dates of birth. Pujan is in a PLACEHOLDER
+    position (last) until the real DOB is known.
   - **Storage:** every move is saved locally, but R2 uploads are batched (10s).
   - Shares `daiquiri.css`, portraits and backdrop, so retire the two together.
   - Tested in `tests/test_age_game.py`.
