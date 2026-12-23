@@ -102,3 +102,7 @@ data/championship_draw_2027.json.tmp
 # Daiquiri with Deepesh Rapid Fire vote - created on first vote, stored in R2, not source-controlled
 data/daiquiri_vote_2026.json
 data/daiquiri_vote_2026.json.tmp
+
+# Age Ordering Game - created on first play, stored in R2, not source-controlled
+data/age_game_2026.json
+data/age_game_2026.json.tmp

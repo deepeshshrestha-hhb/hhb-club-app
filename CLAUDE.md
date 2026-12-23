@@ -110,6 +110,8 @@ routes/                 # Flask blueprints (thin; delegate to services)
                         #   roles, champions, rsvp delete, export.csv/.xlsx) - Annual Dinner & Gala 2026
   daiquiri_routes.py    # /daiquiri (phone ballot) + /daiquiri/tv (QR, live count, reveal) - UNLISTED
                         #   private Rapid Fire vote (see Decisions Log 2026-12-23)
+  age_game_routes.py    # /party/age-ordering-game (TV, QRs, host) + /ayush + /prakriti (phones) -
+                        #   UNLISTED private Christmas Day game (see Decisions Log 2026-12-23)
 services/               # Business logic + data parsing (the heart of the app)
   spond_service.py      # Live Spond fetch: events (calendar) + members (CSV) + per-date confirmed
                         #   attendees (get_confirmed_attendees, for Weekly Score Upload, and
@@ -152,6 +154,7 @@ services/               # Business logic + data parsing (the heart of the app)
                         #   families seed, MENU_XMAS2026, Decimal price_order(), kitchen summary, export
   daiquiri_vote_service.py # Rapid Fire vote (data/daiquiri_vote_2026.json): one vote per phone (cookie),
                         #   open -> closed -> revealed, percentages only
+  age_game_service.py   # Age Ordering Game (data/age_game_2026.json): correct order, live moves, scoring
   annual_dinner_service.py # Annual Dinner & Gala 2026 (data/AnnualDinner2026.xlsx: Settings, Roles,
                         #   RSVPs, Champions sheets); champions auto-pulled from 2026 scoresheets;
                         #   get_banner() feeds the Dashboard banner (None after 6 Dec 2026)
@@ -2380,6 +2383,21 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   - **Theme:** colours, fonts, backdrop and portraits come from the show page,
     `G:\My Drive\Party plans\Christmas Party 2026\Daiquiri with Deepesh.html`.
   - Rules are tested in `tests/test_daiquiri_vote.py`. Retire after the party.
+- **2026-12-23 — Added the unlisted Age Ordering Game** for the same party
+  (noindex, linked nowhere). Ayush sorts 9 ladies and Prakriti 9 men, oldest
+  first; the TV follows every move.
+  - **Pages:** `/party/age-ordering-game` is the TV (host login:
+    `/admin/login?next=/party/age-ordering-game`); `/ayush` and `/prakriti`
+    under it are the phones, each with its own static QR SVG in
+    `static/img/age_game/`. The first phone to tap Start holds the game until
+    the host resets that player.
+  - **Scoring:** names in exactly the right spot, out of 9. Pass is 40%, so 4.
+  - **Correct order:** `PLAYERS[...]["answer"]` in `age_game_service.py`. Only
+    the order is stored, never dates of birth. Birendra, Anu and Pujan are in
+    PLACEHOLDER positions until their real DOBs are known.
+  - **Storage:** every move is saved locally, but R2 uploads are batched (10s).
+  - Shares `daiquiri.css`, portraits and backdrop, so retire the two together.
+  - Tested in `tests/test_age_game.py`.
 
 ---
 

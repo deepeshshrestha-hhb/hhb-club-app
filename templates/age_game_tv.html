@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oldest to Youngest · Ayush v Prakriti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/daiquiri.css') }}?v={{ asset_version('css/daiquiri.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/age_game.css') }}?v={{ asset_version('css/age_game.css') }}">
+</head>
+{% macro board(pid) %}
+<section class="board" data-board="{{ pid }}">
+  <h2>{{ players[pid].name }} <span>sorts {{ players[pid].group }}</span></h2>
+  <p class="end">Oldest</p>
+  <ol class="rows">
+    {% for name in state.players[pid].order %}
+    <li data-name="{{ name }}"><b></b><span>{{ name }}</span><i></i></li>
+    {% endfor %}
+  </ol>
+  <p class="end">Youngest</p>
+</section>
+{% endmacro %}
+{% macro card(pid) %}
+<div class="card" data-card="{{ pid }}">
+  <img class="face" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt="">
+  <div class="scan">
+    <img src="{{ url_for('static', filename='img/age_game/qr-' ~ pid ~ '.svg') }}" alt="QR code for {{ players[pid].name }}">
+  </div>
+  <p class="status" aria-live="polite"></p>
+</div>
+{% endmacro %}
+<body class="tv age-tv">
+<div class="bg" aria-hidden="true"></div>
+<header>
+  <h1 class="show-title">Oldest <em>to</em> Youngest</h1>
+</header>
+<main class="game">
+  {{ board("ayush") }}
+  <div class="cards">{{ card("ayush") }}{{ card("prakriti") }}</div>
+  {{ board("prakriti") }}
+</main>
+<footer class="host">
+  {% if is_admin %}
+  <button type="button" class="primary" data-action="show" id="answers">Show the right order</button>
+  <button type="button" data-action="reset" data-player="ayush">Reset Ayush</button>
+  <button type="button" data-action="reset" data-player="prakriti">Reset Prakriti</button>
+  <button type="button" id="fullscreen">Full screen</button>
+  {% else %}
+  <a href="{{ url_for('admin.login', next=url_for('age_game.tv')) }}">Host login</a>
+  {% endif %}
+  <span id="message" role="status"></span>
+</footer>
+<script>window.AGE_GAME = {{ state|tojson }};</script>
+<script src="{{ url_for('static', filename='js/age_game_tv.js') }}?v={{ asset_version('js/age_game_tv.js') }}"></script>
+</body>
+</html>
