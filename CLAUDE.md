@@ -2391,6 +2391,9 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     under it are the phones, each with its own static QR SVG in
     `static/img/age_game/`. The first phone to tap Start holds the game until
     the host resets that player.
+  - **Reveal:** no score reaches any browser until both have submitted and the
+    host taps Reveal. The TV then plays 10s of drama and shows both scores;
+    phones get theirs 15s after the tap (`PHONE_RESULT_DELAY`).
   - **Scoring:** names in exactly the right spot, out of 9. Pass is 40%, so 4.
   - **Correct order:** `PLAYERS[...]["answer"]` in `age_game_service.py`. Only
     the order is stored, never dates of birth. Pujan is in a PLACEHOLDER

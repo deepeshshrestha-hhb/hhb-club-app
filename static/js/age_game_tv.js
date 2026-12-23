@@ -1,11 +1,18 @@
 /* TV screen for the Age Ordering Game: follows both phones live.
-   If the tick-off gets longer than about 6s, raise PHONE_RESULT_DELAY in
-   age_game_service.py so the phone doesn't spoil the score. */
+   The host's Reveal plays the drama (10s), ticks both lists off together, then
+   shows both scores. If that gets longer than about 13s, raise
+   PHONE_RESULT_DELAY in age_game_service.py so the phones don't spoil it. */
 (function () {
   "use strict";
   var API = "/party/age-ordering-game/api/";
-  var TICK_MS = 420, PAUSE_MS = 900;
+  var LINES = ["Checking with the uncles…", "Double-checking with the aunties…",
+               "Passport DOB v real DOB: validating…", "Asking who was senior at school…",
+               "The Group has made its decision…"];
+  var LINE_MS = 2000, TICK_MS = 200, PAUSE_MS = 600;
   var state = null, seq = 0, runs = 0;
+  var revealing = 0;         // id of the running reveal; 0 when none
+  var line = document.getElementById("line");
+  var revealButton = document.getElementById("reveal");
   var ui = {};
   var message = document.getElementById("message");
   var answersButton = document.getElementById("answers");
@@ -13,7 +20,7 @@
   document.querySelectorAll("[data-board]").forEach(function (board) {
     var pid = board.dataset.board, card = document.querySelector('[data-card="' + pid + '"]');
     ui[pid] = { rows: Array.from(board.querySelectorAll("li")), card: card,
-                status: card.querySelector(".status"), revealing: 0,
+                status: card.querySelector(".status"),
                 task: board.querySelector("h2 span") };
     ui[pid].taskText = ui[pid].task.textContent;
   });
@@ -50,53 +57,65 @@
     markAll(u, p);
     u.card.classList.add("scored");
     u.card.classList.toggle("winner", r.passed);   // a pass earns the crown
-    say(u, r.percent + "%", r.correct + " of " + r.total + " right. " + (r.passed ? "Passed!" : "Not a pass!"));
+    say(u, r.percent + "%", r.correct + " of " + r.total + " right. " + (r.passed ? "You’re in!" : "Not in!"));
   }
-  function reveal(u, p) {
-    var run = u.revealing = ++runs, i = 0;
-    say(u, "", "Answer’s in! Checking…");
-    setTimeout(function step() {
-      if (u.revealing !== run) return;
-      if (i < p.order.length) {
-        mark(u.rows.find(function (li) { return li.dataset.name === p.order[i]; }), p.result.spots[i]);
-        i++;
-        setTimeout(step, i < p.order.length ? TICK_MS : PAUSE_MS);
-      } else {
-        u.revealing = 0;
-        showScore(u, p);
-        if (p.result.passed) startConfetti();
-        apply(state);
-      }
-    }, PAUSE_MS);
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function reveal() {
+    var run = revealing = ++runs, players = state.players, pids = Object.keys(ui), i;
+    document.body.classList.add("dramatic");
+    for (i = 0; i < LINES.length; i++) {
+      line.textContent = LINES[i];
+      line.classList.remove("pop"); void line.offsetWidth; line.classList.add("pop");
+      await wait(LINE_MS);
+      if (revealing !== run) return;
+    }
+    document.body.classList.remove("dramatic");
+    await wait(PAUSE_MS);
+    for (i = 0; i < 9; i++) {
+      if (revealing !== run) return;
+      pids.forEach(function (pid) {
+        var p = players[pid];
+        mark(ui[pid].rows.find(function (li) { return li.dataset.name === p.order[i]; }), p.result.spots[i]);
+      });
+      await wait(TICK_MS);
+    }
+    await wait(PAUSE_MS);
+    if (revealing !== run) return;
+    revealing = 0;
+    apply(state);
+    if (pids.some(function (pid) { return players[pid].result.passed; })) startConfetti();
   }
 
   function apply(next) {
-    var prev = state;
+    var prev = state, pids = Object.keys(ui);
     state = next;
-    Object.keys(ui).forEach(function (pid) {
+    if (!next.revealed) {                // a reset cancels a reveal
+      revealing = 0;
+      document.body.classList.remove("dramatic");
+      if (prev && prev.revealed) stopConfetti();
+    }
+    var starting = next.revealed && prev && !prev.revealed;
+    pids.forEach(function (pid) {
       var u = ui[pid], p = next.players[pid], old = prev && prev.players[pid];
       var name = pid.charAt(0).toUpperCase() + pid.slice(1);
       u.card.classList.toggle("started", p.started);
-      u.task.textContent = next.answers && !u.revealing ? "· the right order" : u.taskText;
-      if (!p.submitted) {
-        u.revealing = 0;
+      u.task.textContent = next.answers ? "· the right order" : u.taskText;
+      if (!next.revealed || starting) {
         u.card.classList.remove("scored", "winner");
-        markAll(u, p);
+        u.rows.forEach(function (li) { mark(li, null); });
         place(u, p.order, old && p.started ? old.order : null);
-        say(u, "", p.started ? name + " is sorting…" : name + ", scan me!");
-      } else if (old && !old.submitted) {
-        place(u, p.order);
-        reveal(u, p);
-      } else if (!u.revealing) {
-        var shown = next.answers ? next.answers[pid] : p.order;
-        place(u, shown);
+        say(u, "", p.submitted ? "Answer locked in!" : p.started ? name + " is sorting…" : name + ", scan me!");
+      } else if (!revealing) {
+        place(u, next.answers ? next.answers[pid] : p.order);
         if (!u.card.classList.contains("scored")) showScore(u, p);
       }
     });
-    if (answersButton) {
+    if (starting) reveal();
+    if (revealButton) {
+      revealButton.hidden = next.revealed || !pids.every(function (pid) { return next.players[pid].submitted; });
       answersButton.dataset.action = next.answers ? "hide" : "show";
       answersButton.textContent = next.answers ? "Show their answers" : "Show the right order";
-      answersButton.hidden = !Object.keys(ui).every(function (pid) { return next.players[pid].submitted && !ui[pid].revealing; });
+      answersButton.hidden = !next.revealed || !!revealing;
     }
   }
 

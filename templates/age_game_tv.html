@@ -44,16 +44,26 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 <header>
   <h1 class="show-title">Daiquiri <em>with</em> Deepesh</h1>
-  <p class="eyebrow">Oldest to Youngest round · Who knows the gang best?</p>
+  <p class="eyebrow">Getting into our Group is tough… This is the entrance exam · Cut-off {{ pass_mark }}%</p>
 </header>
 <main class="game">
   {{ board("prakriti") }}
   <div class="cards">{{ card("prakriti") }}{{ card("ayush") }}</div>
   {{ board("ayush") }}
 </main>
+<div class="drama" id="drama" aria-hidden="true">
+  <p class="eyebrow">Group entrance exam</p>
+  <div class="suspects">
+    {% for pid in ("prakriti", "ayush") %}
+    <span class="frame"><img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt=""></span>
+    {% endfor %}
+  </div>
+  <p class="big" id="line"></p>
+</div>
 <footer class="host">
   {% if is_admin %}
-  <button type="button" class="primary" data-action="show" id="answers">Show the right order</button>
+  <button type="button" class="primary" data-action="reveal" id="reveal">Reveal the results</button>
+  <button type="button" data-action="show" id="answers">Show the right order</button>
   <button type="button" data-action="reset" data-player="prakriti">Reset Prakriti</button>
   <button type="button" data-action="reset" data-player="ayush">Reset Ayush</button>
   <button type="button" id="fullscreen">Full screen</button>

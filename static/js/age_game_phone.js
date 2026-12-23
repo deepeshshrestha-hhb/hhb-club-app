@@ -15,17 +15,17 @@
     if (!state.mine) {
       heading.textContent = "Sort " + game.group + " by age";
       note.textContent = state.started ? "Another phone is already playing as " + game.name + "."
-        : "Put them in order, oldest at the top. Everyone can see your moves on the TV!";
+        : "Getting into our Group is tough! Put them in order, oldest at the top. You need " + game.pass_mark + "% to get in.";
       startButton.hidden = state.started;
     } else if (!done) {
       heading.textContent = "Sort " + game.group + " by age";
       note.textContent = "Oldest at the top. Tap the arrows or drag the dots.";
     } else if (r) {
-      heading.textContent = r.percent + "%: " + (r.passed ? "you passed!" : "not a pass!");
+      heading.textContent = r.percent + "%: " + (r.passed ? "you’re in the Group!" : "not in the Group!");
       note.textContent = r.correct + " of " + r.total + " in the right spot.";
     } else {
       heading.textContent = "Your answer is in!";
-      note.textContent = "Eyes on the TV for your score.";
+      note.textContent = "Eyes on the TV for the results.";
     }
     rows.forEach(function (li) {
       var i = order.indexOf(li.dataset.name), right = done && r ? r.spots[i] : null;
