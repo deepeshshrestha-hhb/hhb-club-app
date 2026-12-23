@@ -64,7 +64,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Config:** copy `.env.example` → `.env` and fill in Spond creds (required for
   the live calendar/members), plus optional `R2_*` / `ADMIN_*` vars. `.env` is
   gitignored.
-- **Tests / lint:** no linter and almost no tests. The one exception is
+- **Tests / lint:** no linter and almost no tests. The exceptions are
+  `python -m unittest tests.test_daiquiri_vote` (Rapid Fire vote rules) and
   `python -m unittest tests.test_xmas_pricing` (Christmas Lunch pre-order
   pricing). For
   data-format changes the real confirmation is the page rendering **on Render**
@@ -107,6 +108,8 @@ routes/                 # Flask blueprints (thin; delegate to services)
                         #   + /preorder meal pre-order & payment tracker (see Decisions Log 2026-11-14)
   annual_dinner_routes.py # /annual-dinner + api/ (state, rsvp, role claim) + admin/ (settings,
                         #   roles, champions, rsvp delete, export.csv/.xlsx) - Annual Dinner & Gala 2026
+  daiquiri_routes.py    # /daiquiri (phone ballot) + /daiquiri/tv (QR, live count, reveal) - UNLISTED
+                        #   private Rapid Fire vote (see Decisions Log 2026-12-23)
 services/               # Business logic + data parsing (the heart of the app)
   spond_service.py      # Live Spond fetch: events (calendar) + members (CSV) + per-date confirmed
                         #   attendees (get_confirmed_attendees, for Weekly Score Upload, and
@@ -147,6 +150,8 @@ services/               # Business logic + data parsing (the heart of the app)
                         #   per family (0 = can't make it) + totals; VENUE + family list at the top
   xmas2026_preorder_service.py # Christmas Lunch 2026 pre-orders (data/xmas2026_preorders.xlsx):
                         #   families seed, MENU_XMAS2026, Decimal price_order(), kitchen summary, export
+  daiquiri_vote_service.py # Rapid Fire vote (data/daiquiri_vote_2026.json): one vote per phone (cookie),
+                        #   open -> closed -> revealed, percentages only
   annual_dinner_service.py # Annual Dinner & Gala 2026 (data/AnnualDinner2026.xlsx: Settings, Roles,
                         #   RSVPs, Champions sheets); champions auto-pulled from 2026 scoresheets;
                         #   get_banner() feeds the Dashboard banner (None after 6 Dec 2026)
@@ -2344,6 +2349,25 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
   The Calendar's Annual Championships card shows a "DRAW PUBLISHED » View
   Championship" badge after "2027: 24, 31 Jan" whenever 2027 is in
   `list_championship_years()` (i.e. while a draw is published).
+
+- **2026-12-23 — Added the unlisted "Daiquiri with Deepesh" Rapid Fire vote**
+  for the Christmas Day party (not a club feature; noindex, linked nowhere).
+  - **Pages:** `/daiquiri` is the phone ballot (Prakriti or Ayush);
+    `/daiquiri/tv` is the TV screen with the QR code and live vote count. Host
+    buttons (Close, Reopen, Reveal, Replay, Clear all votes) show only when
+    logged in: `/admin/login?next=/daiquiri/tv`. The TV follows the server's
+    status, so the host can also run it from a phone.
+  - **Secrecy:** the split isn't sent to any browser, the admin's included,
+    until Reveal. Phones get the result 18s later (`PHONE_REVEAL_DELAY`) so
+    they don't spoil the ~13s TV build-up; keep it longer than the timings in
+    `static/js/daiquiri_tv.js`. Only percentages are shown, and a tie crowns
+    both.
+  - **One vote per phone:** a random cookie, changeable until voting closes.
+  - **QR code:** a static SVG (`static/img/daiquiri/qr.svg`) pointing at
+    `https://www.hhbclub.co.uk/daiquiri`. Regenerate it if the URL changes.
+  - **Theme:** colours, fonts, backdrop and portraits come from the show page,
+    `G:\My Drive\Party plans\Christmas Party 2026\Daiquiri with Deepesh.html`.
+  - Rules are tested in `tests/test_daiquiri_vote.py`. Retire after the party.
 
 ---
 

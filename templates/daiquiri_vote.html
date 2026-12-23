@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04231f">
+<title>Vote · Daiquiri with Deepesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/daiquiri.css') }}?v={{ asset_version('css/daiquiri.css') }}">
+</head>
+<body class="ballot">
+<main>
+  <p class="eyebrow">Rapid Fire round</p>
+  <h1 class="show-title">Daiquiri <em>with</em> Deepesh</h1>
+  <h2 id="heading"></h2>
+  <p id="note" class="note"></p>
+
+  <div class="choices" id="choices">
+    {% for c in contestants %}
+    <button type="button" class="choice" data-id="{{ c.id }}" aria-pressed="false">
+      <span class="frame">
+        <img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ c.id ~ '.jpg') }}" alt="">
+        {% include "_daiquiri_crown.svg" %}
+      </span>
+      <span class="name">{{ c.name }}</span>
+      <span class="tag" data-tag></span>
+    </button>
+    {% endfor %}
+  </div>
+  <p id="error" class="error" role="alert"></p>
+</main>
+<script>window.DAIQUIRI_STATE = {{ state|tojson }};</script>
+<script src="{{ url_for('static', filename='js/daiquiri_vote.js') }}?v={{ asset_version('js/daiquiri_vote.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daiquiri with Deepesh · Rapid Fire vote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/daiquiri.css') }}?v={{ asset_version('css/daiquiri.css') }}">
+</head>
+{% macro plate(c) %}
+<div class="plate" data-plate="{{ c.id }}">
+  <span class="frame">
+    <img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ c.id ~ '.jpg') }}" alt="">
+    {% include "_daiquiri_crown.svg" %}
+  </span>
+  <p class="role">{{ c.role }}</p>
+  <p class="name">{{ c.full_name }}</p>
+</div>
+{% endmacro %}
+{% macro glass(c) %}
+<div class="glass" data-glass="{{ c.id }}">
+  <svg viewBox="0 0 160 220" aria-hidden="true">
+    <defs><clipPath id="bowl-{{ c.id }}"><path d="M18 14c0 78 26 118 62 118s62-40 62-118z"/></clipPath></defs>
+    <g clip-path="url(#bowl-{{ c.id }})">
+      <path d="M0 0h160v140H0z" fill="rgba(255,255,255,.1)"/>
+      <g class="liquid"><path d="M-40 14q20-9 40 0t40 0 40 0 40 0 40 0 40 0v130H-40z" fill="#e4573d"/><path d="M-40 14q20-9 40 0t40 0 40 0 40 0 40 0 40 0v9H-40z" fill="#ff8a70"/></g>
+    </g>
+    <path d="M18 14c0 78 26 118 62 118s62-40 62-118" fill="none" stroke="#fff3d4" stroke-width="4"/>
+    <path d="M14 14h132" stroke="#e8c877" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 9"/>
+    <path d="M80 132v68M46 206q34-12 68 0z" fill="none" stroke="#fff3d4" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <p class="pct" data-pct></p>
+  <p class="glass-name">{{ c.name }}</p>
+</div>
+{% endmacro %}
+<body class="tv" data-phase="vote">
+<div class="bg" aria-hidden="true"></div>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header>
+  <h1 class="show-title">Daiquiri <em>with</em> Deepesh</h1>
+  <p class="eyebrow">Rapid Fire round · You decide the winner</p>
+</header>
+
+<main class="stage">
+  {{ plate(contestants[0]) }}
+  <section class="centre" aria-live="polite">
+    <div class="panel" data-show="vote">
+      <p class="lead">Who won? Scan to vote</p>
+      <img class="qr" src="{{ url_for('static', filename='img/daiquiri/qr.svg') }}" alt="QR code for hhbclub.co.uk/daiquiri">
+      <p class="url">hhbclub.co.uk/daiquiri</p>
+      <p class="count"><b data-total>0</b> <span data-votes>votes in</span></p>
+    </div>
+    <div class="panel" data-show="closed">
+      <p class="eyebrow">Voting is closed</p>
+      <p class="big">The votes are in</p>
+      <p class="count"><b data-total>0</b> <span data-votes>votes in</span></p>
+    </div>
+    <div class="panel" data-show="counting winner">
+      <p class="lead" id="line"></p>
+      <div class="glasses">{{ glass(contestants[0]) }}{{ glass(contestants[1]) }}</div>
+    </div>
+    <div class="panel" data-show="drum">
+      <p class="big">And the<br>winner is<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+    </div>
+  </section>
+  {{ plate(contestants[1]) }}
+</main>
+
+<footer class="host">
+  {% if is_admin %}
+  <button type="button" class="primary" data-action="close" data-when="open">Close voting</button>
+  <button type="button" data-action="reopen" data-when="closed">Reopen voting</button>
+  <button type="button" class="primary" data-action="reveal" data-when="closed">Reveal the winner</button>
+  <button type="button" data-local="replay" data-when="revealed">Replay the reveal</button>
+  <button type="button" data-local="fullscreen" data-when="open closed revealed">Full screen</button>
+  <button type="button" data-action="reset" data-when="open closed revealed">Clear all votes</button>
+  {% else %}
+  <a href="{{ url_for('admin.login', next=url_for('daiquiri.tv')) }}">Host login</a>
+  {% endif %}
+  <span id="message" role="status"></span>
+</footer>
+
+<script>window.DAIQUIRI_STATE = {{ state|tojson }};</script>
+<script src="{{ url_for('static', filename='js/daiquiri_tv.js') }}?v={{ asset_version('js/daiquiri_tv.js') }}"></script>
+</body>
+</html>
