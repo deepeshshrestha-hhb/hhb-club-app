@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04231f">
+<title>{{ player.name }} · Oldest to Youngest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/daiquiri.css') }}?v={{ asset_version('css/daiquiri.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/age_game.css') }}?v={{ asset_version('css/age_game.css') }}">
+</head>
+<body class="ballot age-phone" data-screen="start">
+<main>
+  <h1 id="heading"></h1>
+  <p id="note"></p>
+
+  <section class="intro">
+    <img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt="">
+    <button type="button" class="big-button" id="start">I’m {{ player.name }}, start!</button>
+  </section>
+
+  <section class="sorter">
+    <p class="end">Oldest</p>
+    <ol class="rows" id="rows">
+      {% for name in state.order %}
+      <li data-name="{{ name }}">
+        <span class="grip" aria-hidden="true"><b></b></span><span class="who">{{ name }}</span><i></i>
+        <button type="button" data-step="-1" aria-label="Move {{ name }} up">▲</button>
+        <button type="button" data-step="1" aria-label="Move {{ name }} down">▼</button>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="end">Youngest</p>
+    <button type="button" class="big-button" id="submit">Submit my answer</button>
+  </section>
+  <p id="error" class="error" role="alert"></p>
+</main>
+<script>window.AGE_GAME = {{ {"pid": pid, "name": player.name, "group": player.group, "state": state}|tojson }};</script>
+<script src="{{ url_for('static', filename='js/age_game_phone.js') }}?v={{ asset_version('js/age_game_phone.js') }}"></script>
+</body>
+</html>

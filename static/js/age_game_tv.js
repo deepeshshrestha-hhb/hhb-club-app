@@ -1,0 +1,158 @@
+/* TV screen for the Age Ordering Game: follows both phones live.
+   If the tick-off gets longer than about 6s, raise PHONE_RESULT_DELAY in
+   age_game_service.py so the phone doesn't spoil the score. */
+(function () {
+  "use strict";
+  var API = "/party/age-ordering-game/api/";
+  var TICK_MS = 420, PAUSE_MS = 900;
+  var state = null, seq = 0, runs = 0;
+  var ui = {};
+  var message = document.getElementById("message");
+  var answersButton = document.getElementById("answers");
+
+  document.querySelectorAll("[data-board]").forEach(function (board) {
+    var pid = board.dataset.board, card = document.querySelector('[data-card="' + pid + '"]');
+    ui[pid] = { rows: Array.from(board.querySelectorAll("li")), card: card,
+                status: card.querySelector(".status"), revealing: 0,
+                task: board.querySelector("h2 span") };
+    ui[pid].taskText = ui[pid].task.textContent;
+  });
+
+  function place(u, order, before) {
+    u.rows.forEach(function (li) {
+      var i = order.indexOf(li.dataset.name);
+      li.style.transform = "translateY(" + i * 100 + "%)";
+      li.querySelector("b").textContent = i + 1;
+      // Light up the ones that were moved; in a swap that's both.
+      if (before && before.indexOf(li.dataset.name) !== i) {
+        li.classList.add("moved");
+        clearTimeout(li.timer);
+        li.timer = setTimeout(function () { li.classList.remove("moved"); }, 900);
+      }
+    });
+  }
+  function mark(li, right) {
+    li.classList.remove("moved");
+    li.classList.toggle("right", right === true);
+    li.classList.toggle("wrong", right === false);
+    li.querySelector("i").textContent = right === true ? "✓" : right === false ? "✗" : "";
+  }
+  function markAll(u, p) {
+    u.rows.forEach(function (li) { mark(li, p.result ? p.result.spots[p.order.indexOf(li.dataset.name)] : null); });
+  }
+  function say(u, big, text) {
+    u.status.textContent = "";
+    if (big) { var s = document.createElement("strong"); s.textContent = big; u.status.appendChild(s); }
+    u.status.appendChild(document.createTextNode(text));
+  }
+  function showScore(u, p) {
+    var r = p.result;
+    markAll(u, p);
+    u.card.classList.add("scored");
+    say(u, r.percent + "%", r.correct + " of " + r.total + " right. " + (r.passed ? "Passed!" : "Not a pass!"));
+  }
+  function reveal(u, p) {
+    var run = u.revealing = ++runs, i = 0;
+    say(u, "", "Answer’s in! Checking…");
+    setTimeout(function step() {
+      if (u.revealing !== run) return;
+      if (i < p.order.length) {
+        mark(u.rows.find(function (li) { return li.dataset.name === p.order[i]; }), p.result.spots[i]);
+        i++;
+        setTimeout(step, i < p.order.length ? TICK_MS : PAUSE_MS);
+      } else {
+        u.revealing = 0;
+        showScore(u, p);
+        if (state.answers) apply(state);
+      }
+    }, PAUSE_MS);
+  }
+
+  function apply(next) {
+    var prev = state;
+    state = next;
+    Object.keys(ui).forEach(function (pid) {
+      var u = ui[pid], p = next.players[pid], old = prev && prev.players[pid];
+      var name = pid.charAt(0).toUpperCase() + pid.slice(1);
+      u.card.classList.toggle("started", p.started);
+      u.task.textContent = next.answers && !u.revealing ? "· the right order" : u.taskText;
+      if (!p.submitted) {
+        u.revealing = 0;
+        u.card.classList.remove("scored");
+        markAll(u, p);
+        place(u, p.order, old && p.started ? old.order : null);
+        say(u, "", p.started ? name + " is sorting…" : name + ", scan me!");
+      } else if (old && !old.submitted) {
+        place(u, p.order);
+        reveal(u, p);
+      } else if (!u.revealing) {
+        var shown = next.answers ? next.answers[pid] : p.order;
+        place(u, shown);
+        if (!u.card.classList.contains("scored")) showScore(u, p);
+      }
+    });
+    if (answersButton) {
+      answersButton.dataset.action = next.answers ? "hide" : "show";
+      answersButton.textContent = next.answers ? "Show their answers" : "Show the right order";
+      answersButton.hidden = !Object.keys(ui).every(function (pid) { return next.players[pid].submitted && !ui[pid].revealing; });
+    }
+  }
+
+  /* ---- Host controls ---- */
+  var armed = null;
+  function disarm() {
+    if (!armed) return;
+    clearTimeout(armed.timer);
+    armed.button.textContent = armed.label;
+    armed = null;
+  }
+  document.querySelectorAll(".host button[data-action]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      message.textContent = "";
+      if (b.dataset.action === "reset" && !(armed && armed.button === b)) {
+        disarm();
+        armed = { button: b, label: b.textContent, timer: setTimeout(disarm, 4000) };
+        b.textContent = "Tap again to reset";
+        return;
+      }
+      disarm();
+      b.disabled = true;
+      fetch(API + "host", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: b.dataset.action, player: b.dataset.player })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        seq++;                           // drop any poll sent before this action
+        if (d.ok) apply(d.state); else message.textContent = d.error;
+      }).catch(function () { message.textContent = "No connection. Try again."; })
+        .then(function () { b.disabled = false; });
+    });
+  });
+  var full = document.getElementById("fullscreen");
+  if (full) full.addEventListener("click", function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(function () {});
+  });
+
+  /* ---- Live updates ---- */
+  function poll() {
+    var mine = seq;
+    fetch(API + "tv-state").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (s) {
+      if (message.textContent === "Reconnecting…") message.textContent = "";
+      if (mine === seq) apply(s);
+    }).catch(function () { message.textContent = "Reconnecting…"; })
+      .then(function () { setTimeout(poll, 500); });
+  }
+
+  // Keep the laptop driving the TV from dimming mid-game.
+  function stayAwake() {
+    if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").catch(function () {});
+  }
+  document.addEventListener("visibilitychange", stayAwake);
+  stayAwake();
+
+  apply(window.AGE_GAME);
+  poll();
+})();
