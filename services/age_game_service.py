@@ -21,7 +21,7 @@ from config import Config
 from services import r2_service
 
 PASS_MARK = 40  # percent, so 4 of 9
-GAME_SECONDS = 180
+GAME_SECONDS = 300
 GRACE = 1  # seconds after 0:00 for a last move still on its way from a phone
 
 # "answer" is oldest first. Source: "Glasgow Gang DOBs.xlsx" in Deepesh's Drive.
