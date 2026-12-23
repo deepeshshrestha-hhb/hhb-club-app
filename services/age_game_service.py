@@ -3,10 +3,11 @@ Age Ordering Game (Christmas Day 2026): data/age_game_2026.json
 
 A private party game, not a club feature (see routes/age_game_routes.py).
 Ayush sorts the ladies and Prakriti sorts the men, oldest first, on their
-phones while the TV shows every move. Submitting locks the list and scores it.
+phones while the TV shows every move. Submitting locks the list. Once both are
+in, the host reveals the two scores together.
 
 Only the correct ORDER lives here, never the dates of birth. Neither the order
-nor a score is sent to any browser before the player submits.
+nor a score is sent to any browser, the host's included, before the reveal.
 
 Storage follows daiquiri_vote_service.py (lock, atomic save, R2 copy), except
 that R2 uploads are batched because every single move is saved.
@@ -40,9 +41,9 @@ PLAYERS = {
     },
 }
 
-# The TV takes about 6s (static/js/age_game_tv.js) to tick off the answers.
-# The phone gets the score only after this long, so it can't spoil it.
-PHONE_RESULT_DELAY = 8
+# The TV takes about 13s (static/js/age_game_tv.js) from the reveal to the scores.
+# Phones get theirs only after this long, so they can't spoil it.
+PHONE_RESULT_DELAY = 15
 UPLOAD_EVERY = 10  # seconds
 
 DATA_PATH = Path(Config.DATA_DIR) / "age_game_2026.json"
@@ -65,6 +66,7 @@ def _load() -> dict:
         except (json.JSONDecodeError, OSError):
             data = {}
     data.setdefault("show_answers", False)
+    data.setdefault("revealed_at", None)
     for pid, player in PLAYERS.items():
         # Start afresh if the list of people has changed since it was saved.
         if sorted(data.get(pid, {}).get("order", [])) != sorted(player["answer"]):
@@ -105,11 +107,12 @@ def _player_state(data: dict, pid: str) -> dict:
     game = data[pid]
     return {"started": bool(game["phone"]), "order": game["order"],
             "submitted": bool(game["submitted_at"]),
-            "result": score(pid, game["order"]) if game["submitted_at"] else None}
+            "result": score(pid, game["order"]) if data["revealed_at"] else None}
 
 
 def _tv_state(data: dict) -> dict:
-    state = {"players": {pid: _player_state(data, pid) for pid in PLAYERS}, "answers": None}
+    state = {"players": {pid: _player_state(data, pid) for pid in PLAYERS},
+             "revealed": bool(data["revealed_at"]), "answers": None}
     if data["show_answers"]:
         state["answers"] = {pid: p["answer"] for pid, p in PLAYERS.items()}
     return state
@@ -118,7 +121,7 @@ def _tv_state(data: dict) -> dict:
 def _phone_state(data: dict, pid: str, phone) -> dict:
     game, state = data[pid], _player_state(data, pid)
     state["mine"] = bool(phone) and game["phone"] == phone
-    if state["submitted"] and time.time() - game["submitted_at"] < PHONE_RESULT_DELAY:
+    if data["revealed_at"] and time.time() - data["revealed_at"] < PHONE_RESULT_DELAY:
         state["result"] = None
     return state
 
@@ -166,16 +169,19 @@ def update(pid: str, phone: str, order, submit=False) -> tuple:
 
 
 def host_action(action: str, pid=None) -> tuple:
-    """Host controls: reset one player, or show/hide the right order."""
+    """Host controls: reveal both scores, show/hide the right order, reset one player."""
     with _lock:
         data = _load()
         if action == "reset" and pid in PLAYERS:
             data[pid] = _new_game(pid)
             data["show_answers"] = False
-        elif action == "show" and all(data[p]["submitted_at"] for p in PLAYERS):
-            data["show_answers"] = True
-        elif action == "show":
+            data["revealed_at"] = None
+        elif action == "reveal" and not all(data[p]["submitted_at"] for p in PLAYERS):
             return None, "Both players need to submit first."
+        elif action == "reveal" and not data["revealed_at"]:
+            data["revealed_at"] = time.time()
+        elif action == "show" and data["revealed_at"]:
+            data["show_answers"] = True
         elif action == "hide":
             data["show_answers"] = False
         else:

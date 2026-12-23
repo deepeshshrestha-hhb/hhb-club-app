@@ -46,30 +46,45 @@ class AgeGameTests(unittest.TestCase):
         tv = ags.get_tv_state()["players"]["ayush"]
         self.assertEqual((tv["order"], tv["result"]), (with_correct(4), None))
         state, _ = ags.update("ayush", "a", with_correct(5), submit=True)
-        self.assertIsNone(state["result"])  # phone waits for the TV
-        self.assertEqual(ags.get_tv_state()["players"]["ayush"]["result"]["correct"], 5)
+        self.assertTrue(state["submitted"])
         self.assertIsNotNone(ags.update("ayush", "a", LADIES)[1])
+
+    def submit_both(self):
+        for pid, phone in (("ayush", "a"), ("prakriti", "p")):
+            ags.start(pid, phone)
+            ags.update(pid, phone, ags.PLAYERS[pid]["answer"], submit=True)
+
+    def test_scores_wait_for_the_host_then_the_tv(self):
+        ags.start("ayush", "a")
+        ags.update("ayush", "a", LADIES, submit=True)
+        self.assertIsNotNone(ags.host_action("reveal")[1])  # Prakriti isn't done
+        self.submit_both()
+        tv = ags.get_tv_state()
+        self.assertEqual([p["result"] for p in tv["players"].values()], [None, None])
+        self.assertIsNone(ags.get_phone_state("ayush", "a")["result"])
+        state, _ = ags.host_action("reveal")
+        self.assertEqual([p["result"]["percent"] for p in state["players"].values()], [100, 100])
+        self.assertIsNotNone(ags.host_action("reveal")[1])  # only once
+        self.assertIsNone(ags.get_phone_state("ayush", "a")["result"])  # phone waits for the TV
         later = ags.time.time() + ags.PHONE_RESULT_DELAY
         with mock.patch.object(ags.time, "time", return_value=later):
-            self.assertEqual(ags.get_phone_state("ayush", "a")["result"]["correct"], 5)
+            self.assertEqual(ags.get_phone_state("ayush", "a")["result"]["correct"], 9)
 
     def test_bad_lists_rejected(self):
         ags.start("ayush", "a")
         for bad in (None, "x", [], LADIES[:8], LADIES[:8] + LADIES[:1], [1] * 9, [{}] * 9):
             self.assertIsNotNone(ags.update("ayush", "a", bad)[1])
 
-    def test_answers_only_after_both_submit_and_reset(self):
-        ags.start("ayush", "a")
-        ags.update("ayush", "a", LADIES, submit=True)
+    def test_answers_only_after_reveal_and_reset(self):
+        self.submit_both()
         self.assertIsNotNone(ags.host_action("show")[1])
-        ags.start("prakriti", "p")
-        ags.update("prakriti", "p", ags.PLAYERS["prakriti"]["answer"], submit=True)
-        self.assertIsNone(ags.get_tv_state()["answers"])
+        self.assertIsNone(ags.host_action("reveal")[0]["answers"])
         self.assertEqual(ags.host_action("show")[0]["answers"]["ayush"], LADIES)
         state, _ = ags.host_action("reset", "ayush")
-        self.assertIsNone(state["answers"])
+        self.assertEqual((state["revealed"], state["answers"]), (False, None))
         self.assertFalse(state["players"]["ayush"]["started"])
         self.assertTrue(state["players"]["prakriti"]["submitted"])
+        self.assertIsNone(state["players"]["prakriti"]["result"])
 
 
 if __name__ == "__main__":

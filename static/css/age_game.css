@@ -47,6 +47,19 @@
 .card.scored .role{ display:none; }
 .card.scored .status{ animation:pop .6s cubic-bezier(.3,1.5,.5,1); }
 
+.age-tv .drama{
+  position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:calc(4*var(--u)); background:rgba(2,14,12,.95); opacity:0; visibility:hidden; transition:opacity .5s,visibility .5s;
+}
+.dramatic .drama{ opacity:1; visibility:visible; }
+.drama .eyebrow{ font-size:calc(3*var(--u)); }
+.suspects{ display:flex; gap:calc(16*var(--u)); }
+.suspects .frame{ width:calc(32*var(--u)); }
+.dramatic .suspects .frame{ animation:spot 1s ease-in-out infinite alternate; }
+.dramatic .suspects .frame:last-child{ animation-direction:alternate-reverse; }
+.drama .big{ min-height:1.2em; padding:0 3vw; font-size:calc(8*var(--u)); }
+.drama .pop{ animation:pop .5s cubic-bezier(.3,1.5,.5,1); }
+
 /* ---------- Phone ---------- */
 .age-phone{ --row:clamp(43px,calc((100svh - 276px)/9),62px); --gap:5px; }
 .age-phone main{ padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px)); }
@@ -88,5 +101,5 @@
   .age-tv .game{ grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce){
-  .rows li{ transition:none; } .card.scored .status{ animation:none; }
+  .rows li{ transition:none; } .card.scored .status,.dramatic .suspects .frame,.drama .pop{ animation:none; }
 }

@@ -42,7 +42,7 @@ def _headers(response):
 
 @age_game_bp.route("")
 def tv():
-    return render_template("age_game_tv.html", players=ags.PLAYERS, roles=ROLES, state=ags.get_tv_state(),
+    return render_template("age_game_tv.html", players=ags.PLAYERS, roles=ROLES, pass_mark=ags.PASS_MARK, state=ags.get_tv_state(),
                            is_admin=bool(session.get("is_admin")))
 
 
@@ -52,7 +52,8 @@ def phone(pid):
         abort(404)
     cookie = _phone()
     response = make_response(render_template(
-        "age_game_phone.html", pid=pid, player=ags.PLAYERS[pid], state=ags.get_phone_state(pid, cookie)))
+        "age_game_phone.html", pid=pid, player=ags.PLAYERS[pid],
+        pass_mark=ags.PASS_MARK, state=ags.get_phone_state(pid, cookie)))
     if not cookie:
         response.set_cookie(COOKIE, uuid.uuid4().hex, max_age=30 * 86400, httponly=True, samesite="Lax")
     return response
