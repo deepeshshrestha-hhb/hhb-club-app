@@ -15,11 +15,15 @@
 <section class="board" data-board="{{ pid }}">
   <h2>{{ players[pid].name }} <span>sorts {{ players[pid].group }}</span></h2>
   <p class="end">Oldest</p>
-  <ol class="rows">
+  <p class="heads"><span>{{ players[pid].name }}’s order</span><span>Right order</span></p>
+  <div class="lists">
+  <ol class="rows picks">
     {% for name in state.players[pid].order %}
     <li data-name="{{ name }}"><b></b><span>{{ name }}</span><i></i></li>
     {% endfor %}
   </ol>
+  <ol class="rows answer"></ol>
+  </div>
   <p class="end">Youngest</p>
 </section>
 {% endmacro %}

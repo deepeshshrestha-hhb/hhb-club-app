@@ -25,13 +25,12 @@ GAME_SECONDS = 180
 GRACE = 1  # seconds after 0:00 for a last move still on its way from a phone
 
 # "answer" is oldest first. Source: "Glasgow Gang DOBs.xlsx" in Deepesh's Drive.
-# PLACEHOLDER POSITION: Pujan had a dummy date on 2026-12-23.
 PLAYERS = {
     "ayush": {
         "name": "Ayush", "group": "the ladies",
         "answer": [
-            "Anu Shrestha", "Anjana Dahal", "Bandana Bhattarai", "Saroja Aryal", "Utsheela Pradhan",
-            "Taptika Bhandari", "Pratima Poudel", "Archana Karna", "Pujan Rai",
+            "Anu Shrestha", "Anjana Dahal", "Bandana Bhattarai", "Saroja Aryal", "Pujan Rai",
+            "Utsheela Pradhan", "Taptika Bhandari", "Pratima Poudel", "Archana Karna",
         ],
     },
     "prakriti": {

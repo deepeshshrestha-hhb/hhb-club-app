@@ -19,7 +19,7 @@
 
   document.querySelectorAll("[data-board]").forEach(function (board) {
     var pid = board.dataset.board, card = document.querySelector('[data-card="' + pid + '"]');
-    ui[pid] = { rows: Array.from(board.querySelectorAll("li")), card: card,
+    ui[pid] = { rows: Array.from(board.querySelectorAll(".picks li")), answer: board.querySelector(".answer"), card: card,
                 status: card.querySelector(".status"), board: board, stamp: card.querySelector(".stamp"),
                 task: board.querySelector("h2 span") };
     ui[pid].taskText = ui[pid].task.textContent;
@@ -64,6 +64,19 @@
     u.status.textContent = "";
     if (big) { var s = document.createElement("strong"); s.textContent = big; u.status.appendChild(s); }
     u.status.appendChild(document.createTextNode(text));
+  }
+  /* The right order in its own column, lit up where the player went wrong. */
+  function showAnswer(u, p, answer) {
+    u.answer.textContent = "";
+    (answer || []).forEach(function (name, i) {
+      var li = document.createElement("li"), n = document.createElement("b"), who = document.createElement("span");
+      n.textContent = i + 1;
+      who.textContent = name;
+      li.append(n, who);
+      li.classList.toggle("missed", !p.result.spots[i]);
+      li.style.transform = "translateY(" + i * 100 + "%)";
+      u.answer.appendChild(li);
+    });
   }
   function showScore(u, p) {
     var r = p.result;
@@ -118,7 +131,7 @@
       u.card.classList.toggle("locked", locked);
       u.board.classList.toggle("locked", locked);
       u.stamp.textContent = p.timed_out ? "Time’s up" : "Submitted";
-      u.task.textContent = next.answers ? "· the right order" : u.taskText;
+      u.task.textContent = next.answers ? p.result.percent + "% · " + p.result.correct + " of " + p.result.total + " right" : u.taskText;
       if (!next.revealed || starting) {
         u.card.classList.remove("scored", "winner");
         u.rows.forEach(function (li) { mark(li, null); });
@@ -126,10 +139,12 @@
         say(u, "", p.timed_out ? name + " ran out of time!" : p.submitted ? name + " has submitted!"
           : !p.started ? name + ", scan me!" : next.time_left === null ? name + " is ready!" : name + " is sorting…");
       } else if (!revealing) {
-        place(u, next.answers ? next.answers[pid] : p.order);
+        place(u, p.order);
         if (!u.card.classList.contains("scored")) showScore(u, p);
       }
+      if (!prev || !!next.answers !== !!prev.answers) showAnswer(u, p, next.answers && next.answers[pid]);
     });
+    document.body.classList.toggle("compare", !!next.answers);
     if (starting) reveal();
     document.body.classList.toggle("timing", next.time_left !== null && !all("submitted"));
     tick();
@@ -137,7 +152,7 @@
       startButton.hidden = next.time_left !== null || !all("started") || all("submitted");
       revealButton.hidden = next.revealed || !all("submitted");
       answersButton.dataset.action = next.answers ? "hide" : "show";
-      answersButton.textContent = next.answers ? "Show their answers" : "Show the right order";
+      answersButton.textContent = next.answers ? "Hide the right order" : "Show the right order";
       answersButton.hidden = !next.revealed || !!revealing;
     }
   }
