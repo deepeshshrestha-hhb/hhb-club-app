@@ -42,7 +42,8 @@ def _headers(response):
 
 @age_game_bp.route("")
 def tv():
-    return render_template("age_game_tv.html", players=ags.PLAYERS, roles=ROLES, pass_mark=ags.PASS_MARK, state=ags.get_tv_state(),
+    return render_template("age_game_tv.html", players=ags.PLAYERS, roles=ROLES, pass_mark=ags.PASS_MARK,
+                           minutes=ags.GAME_SECONDS // 60, state=ags.get_tv_state(),
                            is_admin=bool(session.get("is_admin")))
 
 

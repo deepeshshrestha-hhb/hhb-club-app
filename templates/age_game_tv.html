@@ -29,6 +29,7 @@
     <span class="frame">
       <img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt="">
       {% include "_daiquiri_crown.svg" %}
+      <span class="stamp" aria-hidden="true"></span>
     </span>
     <p class="role">{{ roles[pid] }}</p>
   </div>
@@ -48,7 +49,7 @@
 </header>
 <main class="game">
   {{ board("prakriti") }}
-  <div class="cards">{{ card("prakriti") }}{{ card("ayush") }}</div>
+  <div class="cards">{{ card("prakriti") }}<p class="clock" id="clock" role="timer"></p>{{ card("ayush") }}</div>
   {{ board("ayush") }}
 </main>
 <div class="drama" id="drama" aria-hidden="true">
@@ -62,6 +63,7 @@
 </div>
 <footer class="host">
   {% if is_admin %}
+  <button type="button" class="primary" data-action="start" id="start">Start the {{ minutes }}-minute timer</button>
   <button type="button" class="primary" data-action="reveal" id="reveal">Reveal the results</button>
   <button type="button" data-action="show" id="answers">Show the right order</button>
   <button type="button" data-action="reset" data-player="prakriti">Reset Prakriti</button>

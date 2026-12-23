@@ -2391,6 +2391,10 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     under it are the phones, each with its own static QR SVG in
     `static/img/age_game/`. The first phone to tap Start holds the game until
     the host resets that player.
+  - **Timer:** the host starts it (`GAME_SECONDS`, 3 minutes) once both phones
+    have joined; nobody can sort before that. At 0:00 the server takes whatever
+    order each player has. The TV stamps a photo and turns that list gold as
+    soon as it is in. Resetting a player clears the clock for both.
   - **Reveal:** no score reaches any browser until both have submitted and the
     host taps Reveal. The TV then plays 10s of drama and shows both scores;
     phones get theirs 15s after the tap (`PHONE_RESULT_DELAY`).
