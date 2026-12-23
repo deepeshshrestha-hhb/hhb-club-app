@@ -38,7 +38,7 @@ class AgeGameTests(unittest.TestCase):
         self.assertIsNotNone(ags.update("ayush", "a", LADIES)[1])  # not started yet
         self.assertIsNone(ags.get_tv_state()["time_left"])
         self.join_and_go()
-        self.assertAlmostEqual(ags.get_tv_state()["time_left"], 180, delta=1)
+        self.assertAlmostEqual(ags.get_tv_state()["time_left"], ags.GAME_SECONDS, delta=1)
         self.assertIsNotNone(ags.host_action("start")[1])  # can't restart a running clock
         self.assertIsNone(ags.update("ayush", "a", LADIES)[1])
 
