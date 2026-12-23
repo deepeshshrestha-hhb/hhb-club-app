@@ -51,8 +51,8 @@
   <section class="centre" aria-live="polite">
     <div class="panel" data-show="vote">
       <p class="lead">Who won? Scan to vote</p>
-      <img class="qr" src="{{ url_for('static', filename='img/daiquiri/qr.svg') }}" alt="QR code for hhbclub.co.uk/daiquiri">
-      <p class="url">hhbclub.co.uk/daiquiri</p>
+      <img class="qr" src="{{ url_for('static', filename='img/daiquiri/qr.svg') }}?v={{ asset_version('img/daiquiri/qr.svg') }}" alt="QR code for hhbclub.co.uk/party/daiquiri">
+      <p class="url">hhbclub.co.uk/party/daiquiri</p>
       <p class="count"><b data-total>0</b> <span data-votes>votes in</span></p>
     </div>
     <div class="panel" data-show="closed">

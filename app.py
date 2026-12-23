@@ -19,7 +19,7 @@ from routes.vote_routes import vote_bp
 from routes.holiday_routes import holiday_bp
 from routes.christmas_dinner_routes import christmas_dinner_bp
 from routes.annual_dinner_routes import annual_dinner_bp
-from routes.daiquiri_routes import daiquiri_bp
+from routes.daiquiri_routes import daiquiri_bp, daiquiri_old_bp
 from routes.age_game_routes import age_game_bp
 from services import r2_service
 from services import committee_service
@@ -86,6 +86,7 @@ def create_app():
     app.register_blueprint(christmas_dinner_bp)
     app.register_blueprint(annual_dinner_bp)
     app.register_blueprint(daiquiri_bp)
+    app.register_blueprint(daiquiri_old_bp)
     app.register_blueprint(age_game_bp)
 
     @app.context_processor

@@ -44,7 +44,7 @@
     error.textContent = "";
     render();
     note.textContent = "Sending your vote…";
-    fetch("/daiquiri/api/vote", {
+    fetch("/party/daiquiri/api/vote", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ choice: id })
@@ -62,7 +62,7 @@
 
   function poll() {
     if (busy || document.hidden || state.results) return;
-    fetch("/daiquiri/api/state").then(function (r) { return r.json(); }).then(function (s) {
+    fetch("/party/daiquiri/api/state").then(function (r) { return r.json(); }).then(function (s) {
       if (!busy) { state = s; render(); }
     }).catch(function () {});
   }

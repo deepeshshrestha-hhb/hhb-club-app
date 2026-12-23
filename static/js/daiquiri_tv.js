@@ -129,7 +129,7 @@
       }
       disarm();
       lock(true);
-      fetch("/daiquiri/api/host", {
+      fetch("/party/daiquiri/api/host", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: action })
@@ -146,7 +146,7 @@
   var seq = 0;
   function poll() {
     var mine = seq;
-    fetch("/daiquiri/api/tv-state").then(function (r) {
+    fetch("/party/daiquiri/api/tv-state").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (s) {

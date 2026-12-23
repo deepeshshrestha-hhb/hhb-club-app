@@ -1,8 +1,9 @@
 """Unlisted "Daiquiri with Deepesh" Rapid Fire vote (Christmas Day 2026).
 
-/daiquiri     - the phone ballot the QR code opens
-/daiquiri/tv  - the TV screen: QR code, live vote count and the reveal, with
+/party/daiquiri     - the phone ballot the QR code opens
+/party/daiquiri/tv  - the TV screen: QR code, live vote count and the reveal, with
                 host controls when logged in as admin
+/daiquiri[/tv]      - the first address, now redirects to the two above
 
 Deliberately not linked from anywhere on the site and not in robots.txt; every
 response carries X-Robots-Tag: noindex.
@@ -10,11 +11,22 @@ response carries X-Robots-Tag: noindex.
 import re
 import uuid
 
-from flask import Blueprint, jsonify, make_response, render_template, request, session
+from flask import Blueprint, jsonify, make_response, redirect, render_template, request, session, url_for
 
 from services import daiquiri_vote_service as dvs
 
-daiquiri_bp = Blueprint("daiquiri", __name__, url_prefix="/daiquiri")
+daiquiri_bp = Blueprint("daiquiri", __name__, url_prefix="/party/daiquiri")
+daiquiri_old_bp = Blueprint("daiquiri_old", __name__, url_prefix="/daiquiri")
+
+
+@daiquiri_old_bp.route("")
+def old_ballot():
+    return redirect(url_for("daiquiri.ballot"))
+
+
+@daiquiri_old_bp.route("/tv")
+def old_tv():
+    return redirect(url_for("daiquiri.tv"))
 
 COOKIE = "daiquiri_voter"
 
