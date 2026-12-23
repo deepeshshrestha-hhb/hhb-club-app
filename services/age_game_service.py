@@ -22,19 +22,19 @@ from services import r2_service
 PASS_MARK = 40  # percent, so 4 of 9
 
 # "answer" is oldest first. Source: "Glasgow Gang DOBs.xlsx" in Deepesh's Drive.
-# PLACEHOLDER POSITIONS: Birendra, Anu and Pujan had dummy dates on 2026-12-23.
+# PLACEHOLDER POSITION: Pujan had a dummy date on 2026-12-23.
 PLAYERS = {
     "ayush": {
         "name": "Ayush", "group": "the ladies",
         "answer": [
-            "Anjana Dahal", "Bandana Bhattarai", "Saroja Aryal", "Anu Shrestha", "Utsheela Pradhan",
+            "Anu Shrestha", "Anjana Dahal", "Bandana Bhattarai", "Saroja Aryal", "Utsheela Pradhan",
             "Taptika Bhandari", "Pratima Poudel", "Archana Karna", "Pujan Rai",
         ],
     },
     "prakriti": {
         "name": "Prakriti", "group": "the men",
         "answer": [
-            "Keshav Bhattarai", "Keshav Dahal", "Ram Aryal", "Birendra Shrestha", "Kalyan Bhandari",
+            "Birendra Shrestha", "Keshav Bhattarai", "Keshav Dahal", "Ram Aryal", "Kalyan Bhandari",
             "Barun Lal", "Pankaj Shah", "Deepak Subedi", "Deepesh Shrestha",
         ],
     },
