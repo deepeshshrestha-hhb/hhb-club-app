@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Oldest to Youngest · Ayush v Prakriti</title>
+<title>Daiquiri with Deepesh · Oldest to Youngest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +25,13 @@
 {% endmacro %}
 {% macro card(pid) %}
 <div class="card" data-card="{{ pid }}">
-  <img class="face" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt="">
+  <div class="guest">
+    <span class="frame">
+      <img class="portrait" src="{{ url_for('static', filename='img/daiquiri/' ~ pid ~ '.jpg') }}" alt="">
+      {% include "_daiquiri_crown.svg" %}
+    </span>
+    <p class="role">{{ roles[pid] }}</p>
+  </div>
   <div class="scan">
     <img src="{{ url_for('static', filename='img/age_game/qr-' ~ pid ~ '.svg') }}" alt="QR code for {{ players[pid].name }}">
   </div>
@@ -34,19 +40,22 @@
 {% endmacro %}
 <body class="tv age-tv">
 <div class="bg" aria-hidden="true"></div>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <header>
-  <h1 class="show-title">Oldest <em>to</em> Youngest</h1>
+  <h1 class="show-title">Daiquiri <em>with</em> Deepesh</h1>
+  <p class="eyebrow">Oldest to Youngest round · Who knows the gang best?</p>
 </header>
 <main class="game">
-  {{ board("ayush") }}
-  <div class="cards">{{ card("ayush") }}{{ card("prakriti") }}</div>
   {{ board("prakriti") }}
+  <div class="cards">{{ card("prakriti") }}{{ card("ayush") }}</div>
+  {{ board("ayush") }}
 </main>
 <footer class="host">
   {% if is_admin %}
   <button type="button" class="primary" data-action="show" id="answers">Show the right order</button>
-  <button type="button" data-action="reset" data-player="ayush">Reset Ayush</button>
   <button type="button" data-action="reset" data-player="prakriti">Reset Prakriti</button>
+  <button type="button" data-action="reset" data-player="ayush">Reset Ayush</button>
   <button type="button" id="fullscreen">Full screen</button>
   {% else %}
   <a href="{{ url_for('admin.login', next=url_for('age_game.tv')) }}">Host login</a>

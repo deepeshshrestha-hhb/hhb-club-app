@@ -14,10 +14,12 @@ import uuid
 from flask import Blueprint, abort, jsonify, make_response, render_template, request, session
 
 from services import age_game_service as ags
+from services.daiquiri_vote_service import CONTESTANTS
 
 age_game_bp = Blueprint("age_game", __name__, url_prefix="/party/age-ordering-game")
 
 COOKIE = "age_game_phone"
+ROLES = {c["id"]: c["role"] for c in CONTESTANTS}  # same taglines as the Daiquiri pages
 
 
 def _phone():
@@ -40,7 +42,7 @@ def _headers(response):
 
 @age_game_bp.route("")
 def tv():
-    return render_template("age_game_tv.html", players=ags.PLAYERS, state=ags.get_tv_state(),
+    return render_template("age_game_tv.html", players=ags.PLAYERS, roles=ROLES, state=ags.get_tv_state(),
                            is_admin=bool(session.get("is_admin")))
 
 
