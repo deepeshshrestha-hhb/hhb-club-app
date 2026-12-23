@@ -49,6 +49,7 @@
     var r = p.result;
     markAll(u, p);
     u.card.classList.add("scored");
+    u.card.classList.toggle("winner", r.passed);   // a pass earns the crown
     say(u, r.percent + "%", r.correct + " of " + r.total + " right. " + (r.passed ? "Passed!" : "Not a pass!"));
   }
   function reveal(u, p) {
@@ -63,7 +64,8 @@
       } else {
         u.revealing = 0;
         showScore(u, p);
-        if (state.answers) apply(state);
+        if (p.result.passed) startConfetti();
+        apply(state);
       }
     }, PAUSE_MS);
   }
@@ -78,7 +80,7 @@
       u.task.textContent = next.answers && !u.revealing ? "· the right order" : u.taskText;
       if (!p.submitted) {
         u.revealing = 0;
-        u.card.classList.remove("scored");
+        u.card.classList.remove("scored", "winner");
         markAll(u, p);
         place(u, p.order, old && p.started ? old.order : null);
         say(u, "", p.started ? name + " is sorting…" : name + ", scan me!");
@@ -144,6 +146,43 @@
       if (mine === seq) apply(s);
     }).catch(function () { message.textContent = "Reconnecting…"; })
       .then(function () { setTimeout(poll, 500); });
+  }
+
+  /* ---- Decoration (as in daiquiri_tv.js) ---- */
+  var box = document.getElementById("sparkles");
+  for (var i = 0; i < 36; i++) {
+    var s = document.createElement("i"), size = 2 + Math.random() * 4;
+    s.style.cssText = "width:" + size + "px;height:" + size + "px;left:" + Math.random() * 100 + "%;top:" +
+      Math.random() * 70 + "%;animation-delay:" + Math.random() * 3.4 + "s;animation-duration:" + (2.4 + Math.random() * 2.6) + "s";
+    box.appendChild(s);
+  }
+
+  var canvas = document.getElementById("confetti"), ctx = canvas.getContext("2d"), frame = null;
+  function stopConfetti() {
+    cancelAnimationFrame(frame);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  function startConfetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stopConfetti();
+    var W = canvas.width = innerWidth, H = canvas.height = innerHeight, t0 = performance.now(), last = t0;
+    var colours = ["#e8c877", "#c99a3c", "#e4573d", "#ff8a70", "#fff3d4", "#1b8a7a"];
+    var bits = Array.from({ length: 220 }, function () {
+      return { x: Math.random() * W, y: -Math.random() * H, w: 6 + Math.random() * 8, v: H * (0.22 + Math.random() * 0.25),
+               a: Math.random() * 6, s: 2 + Math.random() * 5, c: colours[Math.floor(Math.random() * colours.length)] };
+    });
+    (function draw(now) {
+      var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), age = now - t0;
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      bits.forEach(function (b) {
+        b.y += b.v * dt; b.a += b.s * dt; b.x += Math.sin(b.a) * 40 * dt;
+        if (b.y > H && age < 9000) b.y = -20;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c;
+        ctx.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2); ctx.restore();
+      });
+      if (age < 14000) frame = requestAnimationFrame(draw); else stopConfetti();
+    })(t0);
   }
 
   // Keep the laptop driving the TV from dimming mid-game.

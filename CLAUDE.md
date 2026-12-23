@@ -2396,7 +2396,8 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     the order is stored, never dates of birth. Pujan is in a PLACEHOLDER
     position (last) until the real DOB is known.
   - **Storage:** every move is saved locally, but R2 uploads are batched (10s).
-  - Shares `daiquiri.css`, portraits and backdrop, so retire the two together.
+  - Styled as a round of the Daiquiri with Deepesh show: shares `daiquiri.css`,
+    title, taglines, portraits, crown and backdrop, so retire the two together.
   - Tested in `tests/test_age_game.py`.
 
 ---
