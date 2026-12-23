@@ -23,6 +23,38 @@ class AgeGameTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
+    def join_and_go(self):
+        ags.start("ayush", "a")
+        ags.start("prakriti", "p")
+        self.assertIsNone(ags.host_action("start")[1])
+
+    def at(self, seconds):
+        """Pretend it's this many seconds from now."""
+        return mock.patch.object(ags.time, "time", return_value=ags.time.time() + seconds)
+
+    def test_timer_needs_both_and_gates_play(self):
+        ags.start("ayush", "a")
+        self.assertIsNotNone(ags.host_action("start")[1])
+        self.assertIsNotNone(ags.update("ayush", "a", LADIES)[1])  # not started yet
+        self.assertIsNone(ags.get_tv_state()["time_left"])
+        self.join_and_go()
+        self.assertAlmostEqual(ags.get_tv_state()["time_left"], 180, delta=1)
+        self.assertIsNotNone(ags.host_action("start")[1])  # can't restart a running clock
+        self.assertIsNone(ags.update("ayush", "a", LADIES)[1])
+
+    def test_time_up_takes_what_they_have(self):
+        self.join_and_go()
+        ags.update("prakriti", "p", ags.PLAYERS["prakriti"]["answer"], submit=True)
+        ags.update("ayush", "a", with_correct(4))
+        with self.at(ags.GAME_SECONDS + ags.GRACE + 1):
+            tv = ags.get_tv_state()
+            self.assertEqual([(p["submitted"], p["timed_out"]) for p in tv["players"].values()],
+                             [(True, True), (True, False)])
+            self.assertIsNotNone(ags.update("ayush", "a", LADIES)[1])
+            state, _ = ags.host_action("reveal")
+            self.assertEqual(state["players"]["ayush"]["result"]["correct"], 4)
+            self.assertIsNone(ags.host_action("reset", "ayush")[0]["time_left"])
+
     def test_starts_alphabetical_with_nine_each(self):
         for player in ags.get_tv_state()["players"].values():
             self.assertEqual(player["order"], sorted(player["order"]))
@@ -41,7 +73,7 @@ class AgeGameTests(unittest.TestCase):
         self.assertIsNone(ags.start("prakriti", "b")[1])
 
     def test_moves_show_live_and_submit_locks(self):
-        ags.start("ayush", "a")
+        self.join_and_go()
         ags.update("ayush", "a", with_correct(4))
         tv = ags.get_tv_state()["players"]["ayush"]
         self.assertEqual((tv["order"], tv["result"]), (with_correct(4), None))
@@ -50,12 +82,13 @@ class AgeGameTests(unittest.TestCase):
         self.assertIsNotNone(ags.update("ayush", "a", LADIES)[1])
 
     def submit_both(self):
+        if ags.get_tv_state()["time_left"] is None:
+            self.join_and_go()
         for pid, phone in (("ayush", "a"), ("prakriti", "p")):
-            ags.start(pid, phone)
             ags.update(pid, phone, ags.PLAYERS[pid]["answer"], submit=True)
 
     def test_scores_wait_for_the_host_then_the_tv(self):
-        ags.start("ayush", "a")
+        self.join_and_go()
         ags.update("ayush", "a", LADIES, submit=True)
         self.assertIsNotNone(ags.host_action("reveal")[1])  # Prakriti isn't done
         self.submit_both()
@@ -71,7 +104,7 @@ class AgeGameTests(unittest.TestCase):
             self.assertEqual(ags.get_phone_state("ayush", "a")["result"]["correct"], 9)
 
     def test_bad_lists_rejected(self):
-        ags.start("ayush", "a")
+        self.join_and_go()
         for bad in (None, "x", [], LADIES[:8], LADIES[:8] + LADIES[:1], [1] * 9, [{}] * 9):
             self.assertIsNotNone(ags.update("ayush", "a", bad)[1])
 

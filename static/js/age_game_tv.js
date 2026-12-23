@@ -12,7 +12,7 @@
   var state = null, seq = 0, runs = 0;
   var revealing = 0;         // id of the running reveal; 0 when none
   var line = document.getElementById("line");
-  var revealButton = document.getElementById("reveal");
+  var revealButton = document.getElementById("reveal"), startButton = document.getElementById("start");
   var ui = {};
   var message = document.getElementById("message");
   var answersButton = document.getElementById("answers");
@@ -20,10 +20,23 @@
   document.querySelectorAll("[data-board]").forEach(function (board) {
     var pid = board.dataset.board, card = document.querySelector('[data-card="' + pid + '"]');
     ui[pid] = { rows: Array.from(board.querySelectorAll("li")), card: card,
-                status: card.querySelector(".status"),
+                status: card.querySelector(".status"), board: board, stamp: card.querySelector(".stamp"),
                 task: board.querySelector("h2 span") };
     ui[pid].taskText = ui[pid].task.textContent;
   });
+
+  /* The server says how long is left; each screen counts down in between. */
+  var clock = document.getElementById("clock"), deadline = null;
+  function syncClock(left) {
+    var d = left === null ? null : Date.now() + left * 1000;
+    if (d === null || deadline === null || Math.abs(d - deadline) > 400) deadline = d;
+  }
+  function secondsLeft() { return deadline === null ? null : Math.max(0, Math.ceil((deadline - Date.now()) / 1000)); }
+  function showClock(on) {
+    var s = on ? secondsLeft() : null;
+    clock.textContent = s === null ? "" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    clock.classList.toggle("hurry", s !== null && s <= 30);
+  }
 
   function place(u, order, before) {
     u.rows.forEach(function (li) {
@@ -88,6 +101,7 @@
 
   function apply(next) {
     var prev = state, pids = Object.keys(ui);
+    function all(key) { return pids.every(function (pid) { return next.players[pid][key]; }); }
     state = next;
     if (!next.revealed) {                // a reset cancels a reveal
       revealing = 0;
@@ -99,25 +113,37 @@
       var u = ui[pid], p = next.players[pid], old = prev && prev.players[pid];
       var name = pid.charAt(0).toUpperCase() + pid.slice(1);
       u.card.classList.toggle("started", p.started);
+      // In but not yet scored: stamp the photo and turn the whole list gold.
+      var locked = p.submitted && (!next.revealed || starting || !!revealing);
+      u.card.classList.toggle("locked", locked);
+      u.board.classList.toggle("locked", locked);
+      u.stamp.textContent = p.timed_out ? "Time’s up" : "Submitted";
       u.task.textContent = next.answers ? "· the right order" : u.taskText;
       if (!next.revealed || starting) {
         u.card.classList.remove("scored", "winner");
         u.rows.forEach(function (li) { mark(li, null); });
         place(u, p.order, old && p.started ? old.order : null);
-        say(u, "", p.submitted ? "Answer locked in!" : p.started ? name + " is sorting…" : name + ", scan me!");
+        say(u, "", p.timed_out ? name + " ran out of time!" : p.submitted ? name + " has submitted!"
+          : !p.started ? name + ", scan me!" : next.time_left === null ? name + " is ready!" : name + " is sorting…");
       } else if (!revealing) {
         place(u, next.answers ? next.answers[pid] : p.order);
         if (!u.card.classList.contains("scored")) showScore(u, p);
       }
     });
     if (starting) reveal();
+    document.body.classList.toggle("timing", next.time_left !== null && !all("submitted"));
+    tick();
     if (revealButton) {
-      revealButton.hidden = next.revealed || !pids.every(function (pid) { return next.players[pid].submitted; });
+      startButton.hidden = next.time_left !== null || !all("started") || all("submitted");
+      revealButton.hidden = next.revealed || !all("submitted");
       answersButton.dataset.action = next.answers ? "hide" : "show";
       answersButton.textContent = next.answers ? "Show their answers" : "Show the right order";
       answersButton.hidden = !next.revealed || !!revealing;
     }
   }
+
+  function tick() { showClock(document.body.classList.contains("timing")); }
+  setInterval(tick, 200);
 
   /* ---- Host controls ---- */
   var armed = null;
@@ -143,7 +169,7 @@
         body: JSON.stringify({ action: b.dataset.action, player: b.dataset.player })
       }).then(function (r) { return r.json(); }).then(function (d) {
         seq++;                           // drop any poll sent before this action
-        if (d.ok) apply(d.state); else message.textContent = d.error;
+        if (d.ok) { syncClock(d.state.time_left); apply(d.state); } else message.textContent = d.error;
       }).catch(function () { message.textContent = "No connection. Try again."; })
         .then(function () { b.disabled = false; });
     });
@@ -162,7 +188,7 @@
       return r.json();
     }).then(function (s) {
       if (message.textContent === "Reconnecting…") message.textContent = "";
-      if (mine === seq) apply(s);
+      if (mine === seq) { syncClock(s.time_left); apply(s); }
     }).catch(function () { message.textContent = "Reconnecting…"; })
       .then(function () { setTimeout(poll, 500); });
   }
@@ -211,6 +237,7 @@
   document.addEventListener("visibilitychange", stayAwake);
   stayAwake();
 
+  syncClock(window.AGE_GAME.time_left);
   apply(window.AGE_GAME);
   poll();
 })();

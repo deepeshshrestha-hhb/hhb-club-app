@@ -16,6 +16,10 @@
 .rows li.right::before{ background:#12694c; border-color:#7fe0b4; }
 .rows li.wrong::before{ background:#5b2420; border-color:#c9685a; }
 .end{ color:var(--gold2); font-weight:600; }
+.clock{ margin:0; color:var(--gold2); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+.clock:empty{ display:none; }
+.clock.hurry{ color:var(--coral2); animation:tick 1s ease-in-out infinite; }
+@keyframes tick{ 50%{ transform:scale(1.12); } }
 
 .age-tv .show-title,.age-phone .show-title{ padding-bottom:.1em; } /* room for the q and p tails */
 
@@ -37,8 +41,22 @@
 .scan img{ display:block; width:calc(27*var(--u)); height:calc(27*var(--u)); margin:0 auto; border-radius:calc(1.6*var(--u)); border:calc(.5*var(--u)) solid var(--gold2); background:#fff; }
 .guest{ display:none; }
 .card .frame{ width:calc(18*var(--u)); }
+.age-tv .clock{ font-size:calc(11*var(--u)); text-shadow:0 2px 16px #000; }
+.age-tv.timing .card .frame{ width:calc(13*var(--u)); }
 .card.started .scan{ display:none; }
 .card.started .guest{ display:block; }
+.stamp{
+  display:none; position:absolute; left:50%; top:62%; padding:.12em .4em; white-space:nowrap;
+  font-size:calc(4.4*var(--u)); font-weight:700; line-height:1.15; letter-spacing:.05em; text-transform:uppercase;
+  color:#fff; background:var(--coral); border:calc(.5*var(--u)) solid #fff3d4; border-radius:calc(1*var(--u));
+  box-shadow:0 6px 24px rgba(0,0,0,.6); transform:translate(-50%,-50%) rotate(-9deg);
+}
+.card.locked .stamp{ display:block; animation:stamp .5s cubic-bezier(.3,1.4,.5,1); }
+@keyframes stamp{ from{ opacity:0; transform:translate(-50%,-50%) rotate(-24deg) scale(3); } }
+.card.locked{ border:calc(.4*var(--u)) solid var(--gold2); box-shadow:0 0 calc(5*var(--u)) rgba(232,200,119,.55); }
+.card.locked .status{ color:var(--gold2); }
+.board.locked .rows li::before{ background:#6b5116; border-color:var(--gold2); }
+.board.locked .rows b{ color:#fff3d4; }
 .card .role{ margin-top:calc(1*var(--u)); font-size:calc(1.7*var(--u)); letter-spacing:.12em; text-transform:uppercase; color:var(--gold2); font-weight:700; white-space:nowrap; }
 .status{ margin-top:calc(.8*var(--u)); font-size:calc(2.8*var(--u)); font-weight:600; line-height:1.25; color:var(--cream); }
 .status strong{ display:block; font-size:calc(8*var(--u)); line-height:1.05; color:var(--gold2); font-variant-numeric:tabular-nums; }
@@ -60,16 +78,20 @@
 .drama .big{ min-height:1.2em; padding:0 3vw; font-size:calc(8*var(--u)); }
 .drama .pop{ animation:pop .5s cubic-bezier(.3,1.5,.5,1); }
 
+/* Ticks still win over the gold while the lists are being marked. */
+.board.locked .rows li.right::before{ background:#12694c; border-color:#7fe0b4; }
+.board.locked .rows li.wrong::before{ background:#5b2420; border-color:#c9685a; }
+
 /* ---------- Phone ---------- */
 .age-phone{ --row:clamp(43px,calc((100svh - 276px)/9),62px); --gap:5px; }
 .age-phone main{ padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px)); }
 .age-phone .show-title{ margin:0 0 4px; font-size:min(24px,6.4vw); }
 .age-phone .eyebrow{ display:none; }
-.age-phone[data-screen="start"] .eyebrow{ display:block; }
-.age-phone[data-screen="start"] .show-title{ margin:2px 0 24px; font-size:min(33px,8vw); }
+.age-phone:is([data-screen="start"],[data-screen="wait"]) .eyebrow{ display:block; }
+.age-phone:is([data-screen="start"],[data-screen="wait"]) .show-title{ margin:2px 0 24px; font-size:min(33px,8vw); }
 .age-phone h2{ font-family:"Playfair Display",Georgia,serif; font-weight:800; font-size:23px; line-height:1.2; font-variant-numeric:lining-nums; }
 .age-phone #note{ margin-top:4px; color:#cfe3de; font-size:16px; line-height:1.35; }
-.age-phone[data-screen="start"] h2{ font-size:26px; }
+.age-phone:is([data-screen="start"],[data-screen="wait"]) h2{ font-size:26px; }
 .age-phone .end{ font-size:14px; line-height:1.6; }
 .age-phone .rows{ user-select:none; -webkit-user-select:none; }
 .age-phone .rows li{ font-size:18px; font-weight:600; text-align:left; transition:transform .12s ease-out; }
@@ -89,8 +111,11 @@
 .big-button{ width:100%; min-height:54px; margin-top:6px; border:0; border-radius:999px; background:#c9432b; color:#fff; font-size:20px; font-weight:700; }
 .big-button:disabled{ opacity:.6; }
 .big-button.armed{ background:var(--gold2); color:#04231f; }
+.headline{ display:flex; align-items:center; justify-content:center; gap:14px; }
+.age-phone .clock{ font-size:25px; }
+.age-phone[data-screen="wait"] #start{ display:none; }
 .intro .frame{ width:60%; margin:22px auto; }
-.age-phone[data-screen="start"] .sorter,.age-phone:not([data-screen="start"]) .intro{ display:none; }
+.age-phone:is([data-screen="start"],[data-screen="wait"]) .sorter,.age-phone:is([data-screen="play"],[data-screen="done"]) .intro{ display:none; }
 .age-phone[data-screen="done"] .grip::before,.age-phone[data-screen="done"] .rows button,.age-phone[data-screen="done"] #submit{ display:none; }
 .age-phone[data-screen="done"] .grip{ touch-action:auto; }
 .age-phone .error{ margin-top:8px; min-height:0; }
@@ -101,5 +126,5 @@
   .age-tv .game{ grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce){
-  .rows li{ transition:none; } .card.scored .status,.dramatic .suspects .frame,.drama .pop{ animation:none; }
+  .rows li{ transition:none; } .card.scored .status,.dramatic .suspects .frame,.drama .pop,.clock.hurry,.card.locked .stamp{ animation:none; }
 }

@@ -9,14 +9,33 @@
   var startButton = document.getElementById("start"), submitButton = document.getElementById("submit");
   var rows = Array.from(list.querySelectorAll("li"));
 
+  /* The server says how long is left; each screen counts down in between. */
+  var clock = document.getElementById("clock"), deadline = null;
+  function syncClock(left) {
+    var d = left === null ? null : Date.now() + left * 1000;
+    if (d === null || deadline === null || Math.abs(d - deadline) > 400) deadline = d;
+  }
+  function secondsLeft() { return deadline === null ? null : Math.max(0, Math.ceil((deadline - Date.now()) / 1000)); }
+  function showClock(on) {
+    var s = on ? secondsLeft() : null;
+    clock.textContent = s === null ? "" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    clock.classList.toggle("hurry", s !== null && s <= 30);
+  }
+
+  function take(next) { state = next; syncClock(next.time_left); }
+  function playing() { return state.mine && !state.submitted && secondsLeft() > 0; }
+
   function render() {
-    var r = state.result, done = state.mine && state.submitted;
-    document.body.dataset.screen = !state.mine ? "start" : done ? "done" : "play";
+    var r = state.result, done = state.mine && state.submitted, waiting = !done && state.time_left === null;
+    document.body.dataset.screen = !state.mine ? "start" : waiting ? "wait" : done ? "done" : "play";
     if (!state.mine) {
       heading.textContent = "Sort " + game.group + " by age";
       note.textContent = state.started ? "Another phone is already playing as " + game.name + "."
         : "Getting into our Group is tough! Put them in order, oldest at the top. You need " + game.pass_mark + "% to get in.";
       startButton.hidden = state.started;
+    } else if (waiting) {
+      heading.textContent = "You’re in, " + game.name + "!";
+      note.textContent = "The clock starts when Deepesh says go. Be ready to sort " + game.group + ", oldest at the top.";
     } else if (!done) {
       heading.textContent = "Sort " + game.group + " by age";
       note.textContent = "Oldest at the top. Tap the arrows or drag the dots.";
@@ -24,8 +43,8 @@
       heading.textContent = r.percent + "%: " + (r.passed ? "you’re in the Group!" : "not in the Group!");
       note.textContent = r.correct + " of " + r.total + " in the right spot.";
     } else {
-      heading.textContent = "Your answer is in!";
-      note.textContent = "Eyes on the TV for the results.";
+      heading.textContent = state.timed_out ? "Time’s up!" : "Your answer is in!";
+      note.textContent = (state.timed_out ? "We’ve taken the order you had. " : "") + "Eyes on the TV for the results.";
     }
     rows.forEach(function (li) {
       var i = order.indexOf(li.dataset.name), right = done && r ? r.spots[i] : null;
@@ -34,11 +53,12 @@
       li.classList.toggle("right", right === true);
       li.classList.toggle("wrong", right === false);
       li.querySelector("i").textContent = right === true ? "✓" : right === false ? "✗" : "";
-      li.querySelector('[data-step="-1"]').disabled = i === 0 || submitting;
-      li.querySelector('[data-step="1"]').disabled = i === rows.length - 1 || submitting;
+      li.querySelector('[data-step="-1"]').disabled = i === 0 || submitting || !playing();
+      li.querySelector('[data-step="1"]').disabled = i === rows.length - 1 || submitting || !playing();
     });
-    submitButton.disabled = submitting;
+    submitButton.disabled = submitting || !playing();
     submitButton.classList.toggle("armed", !!armed);
+    showClock(state.mine && !state.submitted);
     submitButton.textContent = submitting ? "Sending…" : armed ? "Sure? Tap again to submit" : "Submit my answer";
   }
 
@@ -64,7 +84,7 @@
         return;
       }
       error.textContent = "";
-      state = d.state;
+      take(d.state);
       if (submit) { submitting = false; unsent = false; }
       render();
       if (unsent) send();
@@ -76,7 +96,7 @@
   }
 
   function move(from, to) {
-    if (from < 0 || from >= order.length || to < 0 || to >= order.length || from === to || submitting) return;
+    if (from < 0 || from >= order.length || to < 0 || to >= order.length || from === to || submitting || !playing()) return;
     order.splice(to, 0, order.splice(from, 1)[0]);
     clearTimeout(armed); armed = null;
     render();
@@ -87,7 +107,7 @@
     startButton.disabled = true;
     error.textContent = "";
     post("start").then(function (d) {
-      if (d.ok) { state = d.state; order = state.order.slice(); }
+      if (d.ok) { take(d.state); order = state.order.slice(); }
       else error.textContent = d.error;
     }).catch(function () { error.textContent = "No connection. Try again."; })
       .then(function () { startButton.disabled = false; render(); });
@@ -146,11 +166,23 @@
       if (mine !== seq || sending || submitting || drag) return;
       // While playing, this phone's own order is the newest one.
       if (!(s.mine && state.mine && !s.submitted)) order = s.order.slice();
-      state = s;
+      take(s);
       render();
     }).catch(function () {});
   }
-  setInterval(poll, 2000);
+  // Ask more often around "go" and "time's up", so the phone switches promptly.
+  (function pollLoop() {
+    setTimeout(function () { poll(); pollLoop(); }, state.mine && !state.submitted && !playing() ? 700 : 2000);
+  })();
+  var couldPlay = playing();
+  setInterval(function () {
+    showClock(state.mine && !state.submitted);
+    if (couldPlay && !playing()) {       // time's up: let go of the list
+      if (drag) { drag.li.classList.remove("drag"); drag = null; }
+      render();
+    }
+    couldPlay = playing();
+  }, 200);
   document.addEventListener("visibilitychange", poll);
 
   function stayAwake() {
@@ -158,5 +190,6 @@
   }
   document.addEventListener("visibilitychange", stayAwake);
   stayAwake();
+  syncClock(state.time_left);
   render();
 })();

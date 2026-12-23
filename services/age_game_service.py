@@ -3,8 +3,8 @@ Age Ordering Game (Christmas Day 2026): data/age_game_2026.json
 
 A private party game, not a club feature (see routes/age_game_routes.py).
 Ayush sorts the ladies and Prakriti sorts the men, oldest first, on their
-phones while the TV shows every move. Submitting locks the list. Once both are
-in, the host reveals the two scores together.
+phones while the TV shows every move. The host starts a timer once both phones
+have joined; submitting, or running out of time, locks a list. Once both are in, the host reveals the two scores together.
 
 Only the correct ORDER lives here, never the dates of birth. Neither the order
 nor a score is sent to any browser, the host's included, before the reveal.
@@ -21,6 +21,8 @@ from config import Config
 from services import r2_service
 
 PASS_MARK = 40  # percent, so 4 of 9
+GAME_SECONDS = 180
+GRACE = 1  # seconds after 0:00 for a last move still on its way from a phone
 
 # "answer" is oldest first. Source: "Glasgow Gang DOBs.xlsx" in Deepesh's Drive.
 # PLACEHOLDER POSITION: Pujan had a dummy date on 2026-12-23.
@@ -67,11 +69,20 @@ def _load() -> dict:
             data = {}
     data.setdefault("show_answers", False)
     data.setdefault("revealed_at", None)
+    data.setdefault("ends_at", None)
     for pid, player in PLAYERS.items():
         # Start afresh if the list of people has changed since it was saved.
         if sorted(data.get(pid, {}).get("order", [])) != sorted(player["answer"]):
             data[pid] = _new_game(pid)
+        # Out of time: whatever they have is their answer.
+        if data["ends_at"] and not data[pid]["submitted_at"] and time.time() > data["ends_at"] + GRACE:
+            data[pid]["submitted_at"] = data["ends_at"] + GRACE
     return data
+
+
+def _time_left(data: dict):
+    """Seconds on the clock, or None if the host hasn't started it."""
+    return max(0, round(data["ends_at"] - time.time(), 2)) if data["ends_at"] else None
 
 
 def _upload():
@@ -107,12 +118,13 @@ def _player_state(data: dict, pid: str) -> dict:
     game = data[pid]
     return {"started": bool(game["phone"]), "order": game["order"],
             "submitted": bool(game["submitted_at"]),
+            "timed_out": bool(game["submitted_at"] and data["ends_at"] and game["submitted_at"] > data["ends_at"]),
             "result": score(pid, game["order"]) if data["revealed_at"] else None}
 
 
 def _tv_state(data: dict) -> dict:
     state = {"players": {pid: _player_state(data, pid) for pid in PLAYERS},
-             "revealed": bool(data["revealed_at"]), "answers": None}
+             "time_left": _time_left(data), "revealed": bool(data["revealed_at"]), "answers": None}
     if data["show_answers"]:
         state["answers"] = {pid: p["answer"] for pid, p in PLAYERS.items()}
     return state
@@ -121,6 +133,7 @@ def _tv_state(data: dict) -> dict:
 def _phone_state(data: dict, pid: str, phone) -> dict:
     game, state = data[pid], _player_state(data, pid)
     state["mine"] = bool(phone) and game["phone"] == phone
+    state["time_left"] = _time_left(data)
     if data["revealed_at"] and time.time() - data["revealed_at"] < PHONE_RESULT_DELAY:
         state["result"] = None
     return state
@@ -157,6 +170,8 @@ def update(pid: str, phone: str, order, submit=False) -> tuple:
             return None, "This phone isn't playing. Ask the host to reset your game."
         if game["submitted_at"]:
             return None, "Your answer is already in."
+        if not data["ends_at"]:
+            return None, "Wait for the host to start the timer."
         if (not isinstance(order, list) or not all(isinstance(n, str) for n in order)
                 or sorted(order) != sorted(PLAYERS[pid]["answer"])):
             return None, "That list doesn't look right. Reload the page."
@@ -169,13 +184,18 @@ def update(pid: str, phone: str, order, submit=False) -> tuple:
 
 
 def host_action(action: str, pid=None) -> tuple:
-    """Host controls: reveal both scores, show/hide the right order, reset one player."""
+    """Host controls: start the timer, reveal both scores, show/hide the right order, reset one player."""
     with _lock:
         data = _load()
         if action == "reset" and pid in PLAYERS:
             data[pid] = _new_game(pid)
             data["show_answers"] = False
             data["revealed_at"] = None
+            data["ends_at"] = None  # the clock starts again once they're back
+        elif action == "start" and not all(data[p]["phone"] for p in PLAYERS):
+            return None, "Both players need to join first."
+        elif action == "start" and not data["ends_at"]:
+            data["ends_at"] = time.time() + GAME_SECONDS
         elif action == "reveal" and not all(data[p]["submitted_at"] for p in PLAYERS):
             return None, "Both players need to submit first."
         elif action == "reveal" and not data["revealed_at"]:
