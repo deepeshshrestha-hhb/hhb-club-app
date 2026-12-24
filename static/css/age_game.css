@@ -59,6 +59,14 @@
 .age-tv.timing .card .frame{ width:calc(13*var(--u)); }
 .card.started .scan{ display:none; }
 .card.started .guest{ display:block; }
+/* Out of the row, so a message coming or going never moves a button mid-click. */
+.age-tv .host{ position:relative; }
+.age-tv #message{ position:absolute; bottom:100%; left:50%; transform:translateX(-50%); white-space:nowrap; text-shadow:0 1px 8px #000; }
+.host label{ display:flex; align-items:center; gap:8px; color:var(--cream); font-size:15px; }
+.host input{
+  width:4.2em; padding:7px 8px; font:inherit; font-weight:700; text-align:center;
+  color:#fff; background:#0b2f2c; border:1px solid var(--gold2); border-radius:10px;
+}
 .stamp{
   display:none; position:absolute; left:50%; top:62%; padding:.12em .4em; white-space:nowrap;
   font-size:calc(4.4*var(--u)); font-weight:700; line-height:1.15; letter-spacing:.05em; text-transform:uppercase;

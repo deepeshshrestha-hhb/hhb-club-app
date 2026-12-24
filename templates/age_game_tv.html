@@ -67,7 +67,10 @@
 </div>
 <footer class="host">
   {% if is_admin %}
-  <button type="button" class="primary" data-action="start" id="start">Start the {{ minutes }}-minute timer</button>
+  <label id="minutes-box">Timer
+    <input type="number" id="minutes" min="{{ min_minutes }}" max="{{ max_minutes }}" step="0.5" value="{{ state.minutes }}"> minutes
+  </label>
+  <button type="button" class="primary" data-action="start" id="start">Start the timer</button>
   <button type="button" class="primary" data-action="reveal" id="reveal">Reveal the results</button>
   <button type="button" data-action="show" id="answers">Show the right order</button>
   <button type="button" data-action="reset" data-player="prakriti">Reset Prakriti</button>

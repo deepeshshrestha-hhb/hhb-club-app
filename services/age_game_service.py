@@ -21,7 +21,8 @@ from config import Config
 from services import r2_service
 
 PASS_MARK = 40  # percent, so 4 of 9
-GAME_SECONDS = 300
+DEFAULT_MINUTES = 3  # the host can change it on the TV page
+MIN_MINUTES, MAX_MINUTES = 1, 30
 GRACE = 1  # seconds after 0:00 for a last move still on its way from a phone
 
 # "answer" is oldest first. Source: "Glasgow Gang DOBs.xlsx" in Deepesh's Drive.
@@ -69,6 +70,7 @@ def _load() -> dict:
     data.setdefault("show_answers", False)
     data.setdefault("revealed_at", None)
     data.setdefault("ends_at", None)
+    data.setdefault("minutes", DEFAULT_MINUTES)
     for pid, player in PLAYERS.items():
         # Start afresh if the list of people has changed since it was saved.
         if sorted(data.get(pid, {}).get("order", [])) != sorted(player["answer"]):
@@ -123,7 +125,7 @@ def _player_state(data: dict, pid: str) -> dict:
 
 def _tv_state(data: dict) -> dict:
     state = {"players": {pid: _player_state(data, pid) for pid in PLAYERS},
-             "time_left": _time_left(data), "revealed": bool(data["revealed_at"]), "answers": None}
+             "time_left": _time_left(data), "minutes": data["minutes"], "revealed": bool(data["revealed_at"]), "answers": None}
     if data["show_answers"]:
         state["answers"] = {pid: p["answer"] for pid, p in PLAYERS.items()}
     return state
@@ -182,11 +184,17 @@ def update(pid: str, phone: str, order, submit=False) -> tuple:
         return _phone_state(data, pid, phone), None
 
 
-def host_action(action: str, pid=None) -> tuple:
-    """Host controls: start the timer, reveal both scores, show/hide the right order, reset one player."""
+def host_action(action: str, pid=None, minutes=None) -> tuple:
+    """Host controls: set the minutes, start the timer, reveal both scores, show/hide the right order, reset one player."""
     with _lock:
         data = _load()
-        if action == "reset" and pid in PLAYERS:
+        if action in ("minutes", "start") and minutes is not None and not data["ends_at"]:
+            if type(minutes) not in (int, float) or not MIN_MINUTES <= minutes <= MAX_MINUTES:
+                return None, f"Choose between {MIN_MINUTES} and {MAX_MINUTES} minutes."
+            data["minutes"] = minutes
+        if action == "minutes" and (not data["ends_at"] or minutes == data["minutes"]):
+            pass  # set above, or already what the running clock was started with
+        elif action == "reset" and pid in PLAYERS:
             data[pid] = _new_game(pid)
             data["show_answers"] = False
             data["revealed_at"] = None
@@ -194,7 +202,7 @@ def host_action(action: str, pid=None) -> tuple:
         elif action == "start" and not all(data[p]["phone"] for p in PLAYERS):
             return None, "Both players need to join first."
         elif action == "start" and not data["ends_at"]:
-            data["ends_at"] = time.time() + GAME_SECONDS
+            data["ends_at"] = time.time() + data["minutes"] * 60
         elif action == "reveal" and not all(data[p]["submitted_at"] for p in PLAYERS):
             return None, "Both players need to submit first."
         elif action == "reveal" and not data["revealed_at"]:
