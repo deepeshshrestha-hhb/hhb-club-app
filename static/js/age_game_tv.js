@@ -13,6 +13,7 @@
   var revealing = 0;         // id of the running reveal; 0 when none
   var line = document.getElementById("line");
   var revealButton = document.getElementById("reveal"), startButton = document.getElementById("start");
+  var minutesBox = document.getElementById("minutes-box"), minutes = document.getElementById("minutes");
   var ui = {};
   var message = document.getElementById("message");
   var answersButton = document.getElementById("answers");
@@ -149,6 +150,8 @@
     document.body.classList.toggle("timing", next.time_left !== null && !all("submitted"));
     tick();
     if (revealButton) {
+      minutesBox.hidden = next.time_left !== null;
+      if (document.activeElement !== minutes) minutes.value = next.minutes;
       startButton.hidden = next.time_left !== null || !all("started") || all("submitted");
       revealButton.hidden = next.revealed || !all("submitted");
       answersButton.dataset.action = next.answers ? "hide" : "show";
@@ -168,6 +171,18 @@
     armed.button.textContent = armed.label;
     armed = null;
   }
+  function send(body) {
+    return fetch(API + "host", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      seq++;                             // drop any poll sent before this action
+      if (d.ok) { syncClock(d.state.time_left); apply(d.state); } else message.textContent = d.error;
+    }).catch(function () { message.textContent = "No connection. Try again."; });
+  }
+  if (minutes) minutes.addEventListener("change", function () {
+    message.textContent = "";
+    send({ action: "minutes", minutes: Number(minutes.value) });
+  });
   document.querySelectorAll(".host button[data-action]").forEach(function (b) {
     b.addEventListener("click", function () {
       message.textContent = "";
@@ -179,14 +194,9 @@
       }
       disarm();
       b.disabled = true;
-      fetch(API + "host", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: b.dataset.action, player: b.dataset.player })
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        seq++;                           // drop any poll sent before this action
-        if (d.ok) { syncClock(d.state.time_left); apply(d.state); } else message.textContent = d.error;
-      }).catch(function () { message.textContent = "No connection. Try again."; })
-        .then(function () { b.disabled = false; });
+      var body = { action: b.dataset.action, player: b.dataset.player };
+      if (body.action === "start") body.minutes = Number(minutes.value);
+      send(body).then(function () { b.disabled = false; });
     });
   });
   var full = document.getElementById("fullscreen");

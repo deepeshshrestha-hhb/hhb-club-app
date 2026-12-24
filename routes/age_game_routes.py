@@ -43,7 +43,7 @@ def _headers(response):
 @age_game_bp.route("")
 def tv():
     return render_template("age_game_tv.html", players=ags.PLAYERS, roles=ROLES, pass_mark=ags.PASS_MARK,
-                           minutes=ags.GAME_SECONDS // 60, state=ags.get_tv_state(),
+                           min_minutes=ags.MIN_MINUTES, max_minutes=ags.MAX_MINUTES, state=ags.get_tv_state(),
                            is_admin=bool(session.get("is_admin")))
 
 
@@ -93,4 +93,4 @@ def api_host():
         return _reply(None, "Please log in as admin again.", 403)
     body = request.get_json(silent=True)
     body = body if isinstance(body, dict) else {}
-    return _reply(*ags.host_action(body.get("action"), body.get("player")))
+    return _reply(*ags.host_action(body.get("action"), body.get("player"), body.get("minutes")))

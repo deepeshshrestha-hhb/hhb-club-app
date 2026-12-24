@@ -32,13 +32,31 @@ class AgeGameTests(unittest.TestCase):
         """Pretend it's this many seconds from now."""
         return mock.patch.object(ags.time, "time", return_value=ags.time.time() + seconds)
 
+    def test_host_sets_the_minutes(self):
+        for bad in (0, 31, "4", True, float("nan")):
+            self.assertIsNotNone(ags.host_action("minutes", minutes=bad)[1], bad)
+        self.assertEqual(ags.get_tv_state()["minutes"], 3)
+        self.assertIsNone(ags.host_action("minutes", minutes=4)[1])
+        for pid in ags.PLAYERS:
+            ags.start(pid, "a" * 32)
+        ags.host_action("reset", "ayush")
+        self.assertEqual(ags.get_tv_state()["minutes"], 4)  # a reset keeps it
+        ags.start("ayush", "a" * 32)
+        self.assertIsNotNone(ags.host_action("start", minutes=0)[1])
+        self.assertIsNone(ags.get_tv_state()["time_left"])
+        self.assertIsNone(ags.host_action("start", minutes=4.5)[1])
+        self.assertAlmostEqual(ags.get_tv_state()["time_left"], 270, delta=1)
+        self.assertIsNone(ags.host_action("minutes", minutes=4.5)[1])
+        self.assertIsNotNone(ags.host_action("minutes", minutes=9)[1])  # not mid-game
+        self.assertAlmostEqual(ags.get_tv_state()["time_left"], 270, delta=1)
+
     def test_timer_needs_both_and_gates_play(self):
         ags.start("ayush", "a")
         self.assertIsNotNone(ags.host_action("start")[1])
         self.assertIsNotNone(ags.update("ayush", "a", LADIES)[1])  # not started yet
         self.assertIsNone(ags.get_tv_state()["time_left"])
         self.join_and_go()
-        self.assertAlmostEqual(ags.get_tv_state()["time_left"], ags.GAME_SECONDS, delta=1)
+        self.assertAlmostEqual(ags.get_tv_state()["time_left"], ags.DEFAULT_MINUTES * 60, delta=1)
         self.assertIsNotNone(ags.host_action("start")[1])  # can't restart a running clock
         self.assertIsNone(ags.update("ayush", "a", LADIES)[1])
 
@@ -46,7 +64,7 @@ class AgeGameTests(unittest.TestCase):
         self.join_and_go()
         ags.update("prakriti", "p", ags.PLAYERS["prakriti"]["answer"], submit=True)
         ags.update("ayush", "a", with_correct(4))
-        with self.at(ags.GAME_SECONDS + ags.GRACE + 1):
+        with self.at(ags.DEFAULT_MINUTES * 60 + ags.GRACE + 1):
             tv = ags.get_tv_state()
             self.assertEqual([(p["submitted"], p["timed_out"]) for p in tv["players"].values()],
                              [(True, True), (True, False)])
