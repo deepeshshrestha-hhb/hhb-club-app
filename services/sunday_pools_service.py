@@ -37,6 +37,25 @@ POOLS_PATH = Path(Config.DATA_DIR) / "sunday_pools.json"
 # 9-10am continues as normal open play, unaffected.
 POOL_HOUR = 10
 
+# One-off Sundays where the session runs at a different time: ISO date ->
+# start hour (24hr) of the hour that's split into pools.
+POOL_HOUR_BY_DATE = {
+    "2026-12-27": 13,  # Parklands, 12-2pm: pools play the 1-2pm half
+}
+
+
+def pool_hour(target_date) -> int:
+    return POOL_HOUR_BY_DATE.get(target_date.isoformat(), POOL_HOUR)
+
+
+def slot_label(target_date=None) -> str:
+    """'10–11am' normally, '1–2pm' for a 13:00 exception."""
+    start = pool_hour(target_date) if target_date else POOL_HOUR
+    end = start + 1
+    suffix = "am" if end < 12 else "pm"
+    return f"{(start - 1) % 12 + 1}–{(end - 1) % 12 + 1}{suffix}"
+
+
 # Which physical courts each pool plays on alternates week to week - Courts
 # 1-2 have slightly better lighting, so the committee wants both pools to
 # get equal time there rather than Pool A always getting them. Keyed off the
@@ -73,11 +92,11 @@ def _save(data: dict):
     r2_service.upload_file(POOLS_PATH)
 
 
-def _historical_attendees_10_11(target_date) -> list[str]:
-    """Confirmed full names for target_date's 10-11am session only, from
+def _historical_attendees(target_date) -> list[str]:
+    """Confirmed full names for target_date's Pool Play hour only, from
     data/signups_history.csv (accepted RSVPs, ~6 months retained - see
     analytics_service.py). Mirrors weekly_score_service._historical_attendees
-    but scoped to POOL_HOUR specifically, since Pool Play only concerns the
+    but scoped to pool_hour() specifically, since Pool Play only concerns the
     second half of the session."""
     path = Path(Config.DATA_DIR) / "signups_history.csv"
     if not path.exists():
@@ -89,7 +108,7 @@ def _historical_attendees_10_11(target_date) -> list[str]:
                 start = datetime.fromisoformat(row.get("start") or "")
             except ValueError:
                 continue
-            if start.date() != target_date or start.hour != POOL_HOUR:
+            if start.date() != target_date or start.hour != pool_hour(target_date):
                 continue
             full_name = (row.get("full_name") or "").strip()
             if full_name:
@@ -98,17 +117,17 @@ def _historical_attendees_10_11(target_date) -> list[str]:
 
 
 def _attendees_for_pools(target_date) -> list[str]:
-    """Full names of everyone confirmed for target_date's 10-11am session.
+    """Full names of everyone confirmed for target_date's Pool Play hour.
     Historical-cache-first for a date that's today-or-earlier (settled, and
     avoids hammering Spond live for an already-decided attendance list - see
     weekly_score_service._historical_attendees for the reasoning this
     mirrors); a live Spond query otherwise (or as a fallback if the cache has
     nothing yet, e.g. too recent to have synced)."""
     if target_date <= date.today():
-        names = _historical_attendees_10_11(target_date)
+        names = _historical_attendees(target_date)
         if names:
             return names
-    raw = spond_service.get_confirmed_attendees_for_hour(target_date, POOL_HOUR)
+    raw = spond_service.get_confirmed_attendees_for_hour(target_date, pool_hour(target_date))
     names = {
         f"{a['first_name']} {a['last_name']}".strip()
         for a in raw if (a.get("first_name") or "").strip()
@@ -135,7 +154,7 @@ def generate_pools(date_str: str) -> dict:
     attendees = _attendees_for_pools(target_date)
     if not attendees:
         raise ValueError(
-            "No confirmed 10-11am sign-ups found for that date yet - try again "
+            f"No confirmed {slot_label(target_date)} sign-ups found for that date yet - try again "
             "closer to the day, or check Spond sign-ups directly."
         )
 
