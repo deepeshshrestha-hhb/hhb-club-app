@@ -2409,6 +2409,14 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     title, taglines, portraits, crown and backdrop, so retire the two together.
   - Tested in `tests/test_age_game.py`.
 
+- **2026-12-26 — Sunday Pools: per-date time exception.** The 27-Dec session
+  is at Parklands, 12-2pm, so pools split the **1-2pm** hour instead of
+  10-11am. `sunday_pools_service.POOL_HOUR_BY_DATE` maps an ISO date to the
+  start hour; the attendee lookup, page heading and error message follow it.
+  Add a line there for any future one-off. If no Spond event starts at that
+  hour, `get_confirmed_attendees_for_hour()` uses one already running then
+  (a single 12-2pm event). Court badges still follow the weekly alternation.
+
 ---
 
 ## Next Steps / TODO

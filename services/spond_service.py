@@ -221,7 +221,9 @@ async def _fetch_confirmed_attendees_for_hour_async(target_date, hour):
     per-date fetch merges every event that day (e.g. both the 9-10 and 10-11
     Eastwood sessions), which is fine for Weekly Score Upload but not for
     Sunday Pool Play, which only splits the 10-11 half of the session and
-    needs to isolate just that event's sign-ups."""
+    needs to isolate just that event's sign-ups. If no event starts at `hour`,
+    falls back to one already running then (e.g. a single 12-2pm booking when
+    asked for 13)."""
     if spond is None:
         raise RuntimeError(
             "The 'spond' package is not installed. Run: pip install spond"
@@ -252,11 +254,20 @@ async def _fetch_confirmed_attendees_for_hour_async(target_date, hour):
         await s.clientsession.close()
 
     members = {m.get("id"): m for m in (group.get("members") or [])}
-    attendees = {}
+    slot = datetime(target_date.year, target_date.month, target_date.day, hour, tzinfo=LOCAL_TZ)
+    starting, running = [], []
     for ev in events or []:
         start = _parse_timestamp(ev.get("startTimestamp"))
-        if start is None or start.hour != hour:
+        end = _parse_timestamp(ev.get("endTimestamp"))
+        if start is None:
             continue
+        if start.hour == hour:
+            starting.append(ev)
+        elif end is not None and start <= slot < end:
+            running.append(ev)
+
+    attendees = {}
+    for ev in starting or running:
         accepted = (ev.get("responses") or {}).get("acceptedIds") or []
         for uid in accepted:
             m = members.get(uid)

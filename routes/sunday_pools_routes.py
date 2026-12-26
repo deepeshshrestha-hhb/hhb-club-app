@@ -35,15 +35,19 @@ def sunday_pools_page():
     # pools were generated before this alternation feature shipped (and so
     # has no pool_a_courts/pool_b_courts in its stored JSON) still displays
     # the correct courts, with no need to regenerate that week's pools.
-    court_labels = sunday_pools_service.court_assignment(date.fromisoformat(shown_date)) if shown_date else None
+    shown = date.fromisoformat(shown_date) if shown_date else None
+    court_labels = sunday_pools_service.court_assignment(shown) if shown else None
+    default_date = _default_date()
 
     return render_template(
         "sunday_pools.html",
         shown_date=shown_date,
         pools=pools,
         court_labels=court_labels,
+        slot_label=sunday_pools_service.slot_label(shown),
+        default_slot_label=sunday_pools_service.slot_label(default_date),
         generated_dates=sunday_pools_service.list_generated_dates(),
-        default_date=_default_date().isoformat(),
+        default_date=default_date.isoformat(),
     )
 
 

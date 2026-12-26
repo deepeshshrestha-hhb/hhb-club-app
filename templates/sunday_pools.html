@@ -6,12 +6,12 @@
 
         <div class="text-center mb-2">
             <h1 class="page-title mb-1">🎱 Sunday Pool Play</h1>
-            <h2 class="h5 text-muted fw-normal">10&ndash;11am &mdash; Courts split by Club Ranking</h2>
+            <h2 class="h5 text-muted fw-normal">{{ slot_label }} &mdash; Courts split by Club Ranking</h2>
             <hr class="my-2">
         </div>
 
         <p class="text-muted small text-center mb-4">
-            Pool A and Pool B split the 10&ndash;11am half of the session across all 4 courts &mdash;
+            Pool A and Pool B split the {{ slot_label }} half of the session across all 4 courts &mdash;
             which pool plays Courts 1 &amp; 2 vs. Courts 3 &amp; 4 alternates week to week (see below
             for this week's split) &mdash; see the full
             <a href="{{ url_for('rules.club_rules') }}?open=pool_play">Sunday Pool Play rule</a> for how this works.
@@ -35,7 +35,7 @@
                     </div>
                 </form>
                 <p class="text-muted small mt-2 mb-0">
-                    Pulls that date's confirmed 10&ndash;11am sign-ups from Spond, splits them by the current
+                    Pulls that date's confirmed {{ default_slot_label }} sign-ups from Spond, splits them by the current
                     <a href="{{ url_for('players.club_rankings_page') }}">Club Rankings</a> (top half &rarr; Pool A,
                     bottom half &rarr; Pool B), and publishes the result below. Re-generating the same date
                     overwrites its pools. A player not yet in Club Rankings defaults into Pool B.
