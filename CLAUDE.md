@@ -2341,6 +2341,17 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     so far are hand-entered in `DEPOSITS_PAID`; the page shows Paid so far and
     Balance (accommodation + deposit - paid). The admin pays the £450 deposit
     and collects the shares, so his family counts as paid in full.
+  - **2026-12-28 — final room plan, 23 people from 7 families.** Ram Aryal's
+    family (2) is back in. The cottage table now lists people by room
+    (hardcoded in `ACCOMMODATION["cottages"]`); it's separate from who pays, so
+    shares still come from the live responses. `ACCOMMODATION["extras"]` adds
+    £15 (Red Squirrel sofa bed) to the admin's £2,269 quote = £2,284, so don't
+    type £2,284 into the admin box. **Balance is now the accommodation share
+    only.** The deposit is shown separately, frozen to the original split
+    (`DEPOSIT_SPLIT`, without Ram). Courtyard photo and cottage plan open in one
+    shared pop-up (`#imageModal`), and `/static/img/holiday/*` is noindexed too.
+    The page says **2 January**; Real Farms actually agreed 6 January, and the
+    gap is a deliberate buffer, so don't put the 6th on the page.
 
 - **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
   28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),
