@@ -2352,6 +2352,8 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     shared pop-up (`#imageModal`), and `/static/img/holiday/*` is noindexed too.
     The page says **2 January**; Real Farms actually agreed 6 January, and the
     gap is a deliberate buffer, so don't put the 6th on the page.
+    The Total row sums `DEPOSITS_PAID` and shows any shortfall from £450 as
+    "covered by Deepesh" (`DEPOSIT_COVERED_BY`; hidden once it's zero).
 
 - **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
   28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),

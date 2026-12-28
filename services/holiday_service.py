@@ -153,6 +153,9 @@ DEPOSITS_PAID = {
 }
 
 
+# Who covered whatever part of the deposit the families haven't paid.
+DEPOSIT_COVERED_BY = "Deepesh"
+
 # The deposit was split over these people, before Ram's family joined. Frozen,
 # so a later change in who's coming doesn't re-split money already paid.
 DEPOSIT_SPLIT = {
@@ -395,6 +398,8 @@ def get_state() -> dict:
     responses = data["responses"]
     costs = _costs(data)
     booking = data["booking"]
+    deposits_paid = sum((Decimal(v) for v in DEPOSITS_PAID.values()), Decimal(0))
+    deposit_gap = (costs["deposit"] or Decimal(0)) - deposits_paid
 
     rows = []
     for family in FAMILIES:
@@ -455,6 +460,10 @@ def get_state() -> dict:
             "quote": _gbp(costs["quote"]),
             "shares_total": _gbp(sum(f["total"] for f in costs["families"].values()))
                 if costs["total"] is not None else None,
+            "deposits_paid": _gbp(deposits_paid),
+            # None hides the "covered by" line (nothing left to cover).
+            "deposit_gap": _gbp(deposit_gap) if deposit_gap > 0 else None,
+            "deposit_covered_by": DEPOSIT_COVERED_BY,
             "total_raw": booking.get("total") or "",
             "deposit_raw": booking.get("deposit") or "",
             "heads": costs["heads"],
