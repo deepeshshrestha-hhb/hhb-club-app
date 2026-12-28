@@ -74,6 +74,9 @@ NOTE_MAX = 200
 # enters the quote on the page (set_booking), which also opens the
 # per-family "commit to pay" ticks.
 ACCOMMODATION = {
+    # Browser tab and link preview (Messenger/WhatsApp) once the place is booked.
+    "link_title": "Feb 2027 – Real Farms Holiday",
+    "link_description": "Sat 13 – Tue 16 February 2027: who's staying where, costs and payments",
     "name": "Kirkwood – Real Farms",
     "area": "Dalton, near Lockerbie, Dumfriesshire DG11 1DH",
     "url": "https://realfarms.co.uk/stay/cottage-options",
