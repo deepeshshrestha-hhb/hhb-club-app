@@ -34,6 +34,15 @@ def _noindex(response):
     return response
 
 
+@holiday_bp.after_app_request
+def _noindex_images(response):
+    """The cottage plan image shows children's names, so keep it out of
+    search results too (static files aren't served by this blueprint)."""
+    if request.path.startswith("/static/img/holiday/"):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
 @holiday_bp.route(f"/holiday/{hs.HOLIDAY_ID}-<slug>")
 def page(slug):
     _check_slug(slug)

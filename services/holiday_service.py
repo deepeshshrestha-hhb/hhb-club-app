@@ -70,8 +70,7 @@ MAX_PER_FAMILY = 15    # upper bound on "number of people" per family/option
 NOTE_MAX = 200
 
 # Accommodation (None hides the section): Real Farms' 5 cottages around the
-# Stables Courtyard. (South Lodge was briefly added for Ram Aryal's family,
-# who then dropped out.) Costs aren't set here: an admin
+# Stables Courtyard. Costs aren't set here: an admin
 # enters the quote on the page (set_booking), which also opens the
 # per-family "commit to pay" ticks.
 ACCOMMODATION = {
@@ -79,29 +78,28 @@ ACCOMMODATION = {
     "area": "Dalton, near Lockerbie, Dumfriesshire DG11 1DH",
     "url": "https://realfarms.co.uk/stay/cottage-options",
     "map_url": "https://www.google.com/maps/search/?api=1&query=Kirkwood%2C+Dalton%2C+Lockerbie+DG11+1DH",
-    # Optional courtyard photo: save it at static/<photo> and it appears on
-    # the page; without the file the page just leaves it out.
+    # Images under static/ (shown as thumbnails that open in a pop-up).
     "photo": "img/holiday/realfarms_courtyard.jpg",
+    "plan_image": "img/holiday/feb-2027-final-cottage-plan.png",
+    # The final room plan. "who" is (people, bed). Cottage is NOT the same as
+    # paying family: e.g. Hazel and Ojal pay with Barun, Unnabh with Deepesh.
+    # Shares come from the families' responses, never from this table.
     "cottages": [
-        # "families": who's staying there (FAMILIES names); head counts come
-        # live from their responses, so they stay right if a count changes.
-        {"name": "Otter Cottage", "sleeps": 6,
-         "rooms": "1 double with en-suite, 2 twins, 1 bathroom",
-         "extra": "Large upstairs living & dining room: our gathering spot",
-         "families": ["Keshav Dahal and family", "Pujan Rai and family"]},
-        {"name": "Hare Cottage", "sleeps": 5,
-         "rooms": "1 double, 1 twin with en-suite, 1 single, 1 bathroom",
-         "families": ["Barun Lal and family"]},
-        {"name": "Fox Cottage", "sleeps": 4,
-         "rooms": "1 double, 1 twin with en-suite, 1 main bathroom",
-         "families": ["Deepesh Shrestha and family"]},
-        {"name": "Roe Deer Cottage", "sleeps": 4,
-         "rooms": "1 double, 1 twin, 1 main bathroom",
-         "families": ["Kalyan Bhandari and family"]},
-        {"name": "Red Squirrel Cottage", "sleeps": 3,
-         "rooms": "1 double, 1 single, 2 bathrooms",
-         "families": ["Deepak Subedi and family"]},
+        {"name": "Otter", "sleeps": 6, "people": 5,
+         "who": [("Ankita and Khima", "double"), ("Keshav D and Anjana", "twin"), ("Pujan", "twin")],
+         "extra": "Large upstairs living & dining room: our gathering spot"},
+        {"name": "Hare", "sleeps": 5, "people": 5,
+         "who": [("Barun and Archana", "double"), ("Ram and Saroja", "twin"), ("Aama", "single")]},
+        {"name": "Fox", "sleeps": 4, "people": 4,
+         "who": [("Deepesh and Utsheela", "double"), ("Deelisha and Hazel", "twin")]},
+        {"name": "Roe Deer", "sleeps": 4, "people": 4,
+         "who": [("Kalyan and Taptika", "double"), ("Nishad and Aarabh", "twin")]},
+        {"name": "Red Squirrel", "sleeps": 3, "sleeps_extra": "+ sofa bed + floor mattress", "people": 5,
+         "who": [("Deepak and Pratima", "double"), ("Ojal", "single"), ("Ava", "sofa bed"),
+                 ("Unnabh", "IKEA mattress we bring")]},
     ],
+    "plan_note": "Real Farms confirmed the Red Squirrel sofa bed is suitable for 1 person. "
+                 "The £15 charge includes linen and towels.",
     "highlights": [
         "All 5 cottages sit together around the Stables Courtyard.",
         "Shared games room in the courtyard, plus WiFi, laundry and a small children's play area.",
@@ -111,13 +109,20 @@ ACCOMMODATION = {
     # Shown as a green banner at the top of the Costs card.
     "status": {
         "headline": "Booking secured: the £450 deposit has been paid.",
-        "next": "Next: the accommodation payment is due by Sat 2 January 2027. "
-                "Reminders will go out just before Christmas.",
+        "next": "Next: the accommodation payment is due by Sat 2 January 2027.",
     },
+    # The group's own deadline. Real Farms agreed 6 Jan; the gap is a buffer, so
+    # keep the later date off the page.
+    "due_long": "Sat 2 January 2027",
+    "due_short": "2 Jan",
+    # Charged on top of the quote the admin enters, and split with it.
+    "extras": [{"label": "sofa bed, linen and towels", "amount": "15.00"}],
     "terms": [
         "The £450 security deposit has been paid to secure the booking. It's on top of the "
         "accommodation cost (not taken off it) and is refunded after the stay.",
-        "The accommodation cost is due by Sat 2 January 2027 (6 weeks before arrival).",
+        "The accommodation cost is due by Sat 2 January 2027. It's split equally per person, "
+        "across everyone who's coming.",
+        "The deposit was split before Ram's family joined, so those figures stay as they were.",
     ],
 }
 
@@ -136,7 +141,8 @@ _lock = threading.Lock()
 RENAMED_FAMILIES = {"Pankaj Shah and family": "Pujan Rai and family"}
 
 # Deposit money each family has already sent (entered by hand from the
-# admin's records). "Balance" on the page = accommodation + deposit - this.
+# admin's records). Shown for reference only: "Balance" on the page is the
+# accommodation share alone.
 DEPOSITS_PAID = {
     "Deepak Subedi and family": "64.29",
     "Pujan Rai and family": "21.43",
@@ -144,6 +150,18 @@ DEPOSITS_PAID = {
     "Keshav Dahal and family": "85.71",
     "Barun Lal and family": "83.33",
     "Deepesh Shrestha and family": "85.71",
+}
+
+
+# The deposit was split over these people, before Ram's family joined. Frozen,
+# so a later change in who's coming doesn't re-split money already paid.
+DEPOSIT_SPLIT = {
+    "Barun Lal and family": 5,
+    "Deepak Subedi and family": 3,
+    "Deepesh Shrestha and family": 4,
+    "Kalyan Bhandari and family": 4,
+    "Keshav Dahal and family": 4,
+    "Pujan Rai and family": 1,
 }
 
 
@@ -310,42 +328,30 @@ def _gbp(d):
 
 
 def _costs(data: dict) -> dict:
-    """Split the booking per head over everyone who has said Yes (the first
-    option; this is a single-option trip)."""
+    """Split the accommodation (quote + extras) per head over everyone who has
+    said Yes (the first option; this is a single-option trip). The refundable
+    deposit is separate: split over DEPOSIT_SPLIT, never added to a balance."""
     key = WEEKENDS[0]["key"]
     booking = data["booking"]
-    total = Decimal(booking["total"]) if booking.get("total") else None
+    quote = Decimal(booking["total"]) if booking.get("total") else None
+    extras = sum((Decimal(x["amount"]) for x in (ACCOMMODATION or {}).get("extras", [])), Decimal(0))
+    total = quote + extras if quote is not None else None
     deposit = Decimal(booking["deposit"]) if booking.get("deposit") else None
     going = {f: r[f"{key}_people"] for f, r in data["responses"].items()
              if r.get(f"{key}_available") == "yes"}
     heads = sum(going.values())
+    deposit_heads = sum(DEPOSIT_SPLIT.values())
     families = {}
     for f, people in going.items():
         t = _share(total, people, heads)
-        d = _share(deposit, people, heads)
-        # The deposit is a refundable security deposit paid on top of the
-        # accommodation, so "to_pay" is the two added together.
+        # None for a family that wasn't part of the deposit split.
+        d = _share(deposit, DEPOSIT_SPLIT[f], deposit_heads) if f in DEPOSIT_SPLIT else None
         families[f] = {"people": people, "total": t, "deposit": d,
-                       "to_pay": (t + d) if t is not None and d is not None else None}
-        paid = Decimal(DEPOSITS_PAID.get(f, "0"))
-        families[f]["paid"] = paid
-        families[f]["balance"] = (families[f]["to_pay"] - paid) if families[f]["to_pay"] is not None else None
-    return {"total": total, "deposit": deposit, "heads": heads,
+                       "paid": Decimal(DEPOSITS_PAID.get(f, "0")), "balance": t}
+    return {"quote": quote, "total": total, "deposit": deposit, "heads": heads,
             "per_person": _share(total, 1, heads),
-            "per_person_deposit": _share(deposit, 1, heads),
+            "per_person_deposit": _share(deposit, 1, deposit_heads),
             "families": families}
-
-
-def _allocation(costs: dict) -> dict:
-    """Cottage name -> who's staying there, with each family's live head
-    count (0 if they haven't said Yes) and the cottage's total."""
-    out = {}
-    for c in (ACCOMMODATION or {}).get("cottages", []):
-        fams = [{"name": f.replace(" and family", ""),
-                 "people": costs["families"].get(f, {}).get("people", 0)}
-                for f in c.get("families", [])]
-        out[c["name"]] = {"families": fams, "people": sum(x["people"] for x in fams)}
-    return out
 
 
 def set_commitment(family: str, committed: bool):
@@ -411,7 +417,7 @@ def get_state() -> dict:
             "response": r,
             "going": fam is not None,
             "people": fam["people"] if fam else 0,
-            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "to_pay", "paid", "balance")} if fam else None,
+            "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "paid", "balance")} if fam else None,
             "commitment": commit,
         })
 
@@ -443,12 +449,12 @@ def get_state() -> dict:
         "family_count": len(FAMILIES),
         "min_people": MIN_PEOPLE,
         "min_families": MIN_FAMILIES,
-        "allocation": _allocation(costs),
         "booking": {
             "total": _gbp(costs["total"]),
             "deposit": _gbp(costs["deposit"]),
-            "to_pay": _gbp(costs["total"] + costs["deposit"])
-                if costs["total"] is not None and costs["deposit"] is not None else None,
+            "quote": _gbp(costs["quote"]),
+            "shares_total": _gbp(sum(f["total"] for f in costs["families"].values()))
+                if costs["total"] is not None else None,
             "total_raw": booking.get("total") or "",
             "deposit_raw": booking.get("deposit") or "",
             "heads": costs["heads"],

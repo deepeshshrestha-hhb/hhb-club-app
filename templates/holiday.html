@@ -40,7 +40,19 @@
     .awaiting { color: #9aa0a6; font-style: italic; }
     .strategy-img { max-width: 100%; border-radius: .5rem; cursor: zoom-in; }
     .holiday-toast { z-index: 1090; }
-    .stay-photo { width: 100%; max-height: 360px; object-fit: cover; border-radius: .5rem; }
+    .zoom-thumb { display: block; cursor: zoom-in; text-decoration: none; }
+    .zoom-thumb img { display: block; width: 100%; border-radius: .5rem; border: 1px solid #dee2e6; }
+    .zoom-thumb:focus-visible { outline: 3px solid var(--hhb-primary); outline-offset: 3px; border-radius: .5rem; }
+    .courtyard-thumb { width: 130px; flex: none; }
+    .courtyard-thumb img { height: 90px; object-fit: cover; }
+    /* The site's phone styles stop table cells wrapping, which hid "Who". */
+    #cottageTable { min-width: 0; }
+    #cottageTable th, #cottageTable td { white-space: normal; padding: .4rem .3rem; }
+    #cottageTable td:nth-child(2) { max-width: 85px; }
+    .plan-thumb { max-width: 260px; margin: 0 auto; }
+    #imageModal .modal-body { overflow: auto; -webkit-overflow-scrolling: touch; }
+    #imageModal img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+    #imageModal.zoomed img { width: 220%; max-width: none; cursor: zoom-out; }
     .cost-figure { font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
     .cost-tile { background: var(--hhb-light); border-radius: .75rem; padding: .7rem .8rem; height: 100%; }
     #commitTable td, #commitTable th { vertical-align: middle; font-size: .9rem; }
@@ -74,47 +86,60 @@
     <!-- 1a. Proposed accommodation -->
     <div class="card shadow-sm mb-3" id="accommodation">
         <div class="card-body">
-            <h2 class="h5 fw-bold mb-1">🏡 Where we'd stay: {{ accommodation.name }}</h2>
-            <p class="text-muted small mb-2">{{ accommodation.area }} ·
-                <a href="{{ accommodation.map_url }}" target="_blank" rel="noopener">Map</a> ·
-                <a href="{{ accommodation.url }}" target="_blank" rel="noopener">Cottages website</a></p>
-
-            {% if accommodation_photo %}
-            <a href="{{ url_for('static', filename=accommodation_photo) }}" target="_blank" rel="noopener">
-                <img src="{{ url_for('static', filename=accommodation_photo) }}?v={{ asset_version(accommodation_photo) }}"
-                     class="stay-photo mb-3" alt="The cottages around the Stables Courtyard" loading="lazy">
-            </a>
-            {% endif %}
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-1">🏡 Where we'd stay: {{ accommodation.name }}</h2>
+                    <p class="text-muted small mb-0">{{ accommodation.area }} ·
+                        <a href="{{ accommodation.map_url }}" target="_blank" rel="noopener">Map</a> ·
+                        <a href="{{ accommodation.url }}" target="_blank" rel="noopener">Cottages website</a></p>
+                </div>
+                {% if accommodation_photo %}
+                {% set photo_src = url_for('static', filename=accommodation_photo) ~ '?v=' ~ asset_version(accommodation_photo) %}
+                <a href="{{ photo_src }}" class="zoom-thumb courtyard-thumb" data-bs-toggle="modal" data-bs-target="#imageModal"
+                   data-title="The cottages around the courtyard">
+                    <img src="{{ photo_src }}" alt="Aerial view of the white cottages around the courtyard">
+                    <span class="d-block small text-center mt-1">Tap to enlarge</span>
+                </a>
+                {% endif %}
+            </div>
 
             {% set beds = accommodation.cottages|sum(attribute='sleeps') %}
             <h3 class="h6 fw-bold">The plan</h3>
             <p>We're booking <strong>{{ accommodation.cottages|length }} cottages</strong>, all together around the
-                Stables Courtyard. Together they sleep <strong>{{ beds }}</strong>, enough for
+                Stables Courtyard. Together they sleep <strong>{{ beds }}</strong>, plus a sofa bed and a floor mattress in Red Squirrel, enough for
                 <span class="js-heads">everyone who's said yes</span>.</p>
 
-            <div class="table-responsive mb-3">
-                <table class="table table-sm align-middle mb-0">
-                    <thead class="table-light"><tr><th>Cottage</th><th class="text-center">Sleeps</th><th>Staying</th><th>Rooms</th></tr></thead>
-                    <tbody>
-                        {% set ns = namespace(staying=0) %}
-                        {% for c in accommodation.cottages %}
-                        {% set alloc = state.allocation.get(c.name) %}
-                        <tr>
-                            <td class="fw-semibold text-nowrap">{{ c.name }}</td>
-                            <td class="text-center">{{ c.sleeps }}</td>
-                            <td class="small text-nowrap">
-                                {% if alloc and alloc.families %}
-                                {% set ns.staying = ns.staying + alloc.people %}
-                                {% for f in alloc.families %}<div>{{ f.name }} ({{ f.people }})</div>{% endfor %}
-                                {% if alloc.families|length > 1 %}<div class="fw-semibold">= {{ alloc.people }} people</div>{% endif %}
-                                {% else %}<span class="text-muted">–</span>{% endif %}
-                            </td>
-                            <td class="small">{{ c.rooms }}{% if c.extra %}<div class="text-success">★ {{ c.extra }}</div>{% endif %}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                    <tfoot><tr class="fw-bold"><td>Total</td><td class="text-center">{{ beds }}</td><td>{{ ns.staying }} people</td><td></td></tr></tfoot>
-                </table>
+            <div class="row g-3 mb-3 align-items-start">
+                <div class="col-md-8">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-2" id="cottageTable">
+                            <thead class="table-light"><tr><th>Cottage</th><th class="text-center">Sleeps</th><th>Who</th><th class="text-center">Total</th></tr></thead>
+                            <tbody>
+                                {% for c in accommodation.cottages %}
+                                <tr>
+                                    <td class="fw-semibold">{{ c.name }}</td>
+                                    <td class="text-center">{{ c.sleeps }}{% if c.sleeps_extra %}<div class="small text-muted">{{ c.sleeps_extra }}</div>{% endif %}</td>
+                                    <td class="small">
+                                        {% for people, bed in c.who %}<div>{{ people }} <span class="text-muted">({{ bed }})</span></div>{% endfor %}
+                                        {% if c.extra %}<div class="text-success">★ {{ c.extra }}</div>{% endif %}
+                                    </td>
+                                    <td class="text-center">{{ c.people }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot><tr class="fw-bold"><td>Total</td><td class="text-center">{{ beds }}</td><td></td><td class="text-center">{{ accommodation.cottages|sum(attribute='people') }}</td></tr></tfoot>
+                        </table>
+                    </div>
+                    <p class="small text-muted mb-0">{{ accommodation.plan_note }}</p>
+                </div>
+                <div class="col-md-4">
+                    {% set plan_src = url_for('static', filename=accommodation.plan_image) ~ '?v=' ~ asset_version(accommodation.plan_image) %}
+                    <a href="{{ plan_src }}" class="zoom-thumb plan-thumb" data-bs-toggle="modal" data-bs-target="#imageModal"
+                       data-title="Final cottage plan">
+                        <img src="{{ plan_src }}" alt="Final cottage plan showing which room each of the 23 people is in">
+                        <span class="d-block small text-center mt-1">Final cottage plan (tap to enlarge)</span>
+                    </a>
+                </div>
             </div>
 
             <ul class="mb-0 small">
@@ -138,7 +163,7 @@
                 <div class="fw-semibold small mb-2">🔒 Admin: enter the booking costs here (only you can see this)</div>
                 <div class="row g-2 align-items-end">
                     <div class="col-6 col-md-3">
-                        <label for="bookingTotal" class="form-label small mb-1">Total cost (£)</label>
+                        <label for="bookingTotal" class="form-label small mb-1">Quote (£, before extras)</label>
                         <input type="text" inputmode="decimal" class="form-control form-control-sm" id="bookingTotal" placeholder="e.g. 2450">
                     </div>
                     <div class="col-6 col-md-3">
@@ -160,15 +185,15 @@
             <div id="costSummary"></div>
             <ul class="small mb-3">
                 {% for t in accommodation.terms %}<li>{{ t }}</li>{% endfor %}
-                <li>Both the accommodation and the deposit are split equally per person, across everyone who's said yes.</li>
             </ul>
             <div class="d-flex justify-content-end mb-1"><span class="small text-muted" id="commitCount"></span></div>
             <div class="table-responsive">
                 <table class="table table-sm mb-0" id="commitTable">
                     <thead class="table-light">
-                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-end">Paid so far</th><th class="text-end">Balance<div class="small fw-normal text-muted">due by 2 Jan</div></th><th class="text-center">We commit</th></tr>
+                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-end">Deposit paid</th><th class="text-end">Balance<div class="small fw-normal text-muted">due by {{ accommodation.due_short }}</div></th><th class="text-center">We commit</th></tr>
                     </thead>
                     <tbody id="commitRows"></tbody>
+                    <tfoot><tr class="fw-bold" id="commitTotal"></tr></tfoot>
                 </table>
             </div>
 
@@ -310,6 +335,22 @@
     {% endif %}
 </div>
 
+{% if accommodation %}
+<!-- Pop-up for the courtyard photo and cottage plan (filled in by holiday.js) -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-md-down">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h2 class="modal-title h6" id="imageModalTitle"></h2>
+                <button type="button" class="btn btn-sm btn-outline-secondary ms-auto me-2" id="imageZoom">Zoom in</button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-2"><img id="imageModalImg" alt=""></div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
 <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 holiday-toast">
     <div id="holidayToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite">
         <div class="d-flex">
@@ -327,6 +368,7 @@
         weekends: {{ weekends|tojson }},
         maxPeople: {{ max_people }},
         isAdmin: {{ is_admin|tojson }},
+        costs: {{ {'due': accommodation.due_long, 'extras': accommodation.extras}|tojson if accommodation else 'null' }},
         hasAccommodation: {{ (accommodation is not none)|tojson }},
         state: {{ state|tojson }}
     };

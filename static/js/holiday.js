@@ -113,10 +113,13 @@
                     '</div><div class="cost-figure">' + esc(value || 'TBC') + '</div>' +
                     (sub ? '<div class="small text-muted">' + sub + '</div>' : '') + '</div></div>';
             };
+            var parts = [esc(b.quote) + ' accommodation'].concat(cfg.costs.extras.map(function (x) {
+                return '£' + x.amount + ' ' + esc(x.label);
+            }));
             summary = '<div class="row g-2 mb-3">' +
-                tile('Accommodation (3 nights)', b.total, 'due ~2 Jan 2027') +
+                tile('Total to pay now', b.total, parts.join(' + ') + '<br><strong>due ' + esc(cfg.costs.due) + '</strong>') +
                 tile('Security deposit', b.deposit, 'refundable · paid now, on top') +
-                tile('Per person', b.per_person, 'accommodation · ' + heads) +
+                tile('Per person (about)', b.per_person, 'accommodation · ' + heads) +
                 tile('Deposit per person', b.per_person_deposit, 'refunded after the stay') +
                 '</div>';
         }
@@ -127,13 +130,14 @@
             var c = row.commitment;
             var share = row.cost && row.cost.total
                 ? '<div class="fw-semibold">' + esc(row.cost.total) + '</div>' +
-                  (row.cost.deposit ? '<div class="small text-muted">' + '+ ' + esc(row.cost.deposit) + ' refundable deposit</div>' : '')
+                  (row.cost.deposit ? '<div class="small text-muted">' + '+ ' + esc(row.cost.deposit) + ' refundable deposit</div>'
+                      : '<div class="small text-muted">not in the deposit split</div>')
                 : '<span class="text-muted">TBC</span>';
             var note = '';
             if (c) {
                 note = '<div class="small text-success">Confirmed ' + esc(c.at_display) + '</div>';
             } else if (!b.confirm_open) {
-                note = '<div class="small text-muted">Opens once costs are in</div>';
+                note = '<div class="small text-muted">' + (b.total ? 'Not confirmed yet' : 'Opens once costs are in') + '</div>';
             }
             return '<tr class="' + (c ? 'committed' : '') + '">' +
                 '<td class="fw-semibold">' + esc(shortName(row.family)) + '</td>' +
@@ -148,6 +152,9 @@
         }).join('');
         if (!going.length) rows = '<tr><td colspan="6" class="text-muted">No families have said yes yet.</td></tr>';
         document.getElementById('commitRows').innerHTML = rows;
+        document.getElementById('commitTotal').innerHTML = !b.total ? '' :
+            '<td>Total</td><td class="text-center">' + b.heads + '</td><td class="text-end">' + esc(b.shares_total) +
+            '</td><td></td><td class="text-end">' + esc(b.shares_total) + '</td><td></td>';
         document.getElementById('commitCount').textContent =
             b.committed + ' of ' + b.going_families + ' families confirmed';
 
@@ -181,8 +188,8 @@
             var amount = row && row.cost && row.cost.total ? ' (' + row.cost.total + ')' : '';
             var msg = box.checked
                 ? 'Confirm that ' + shortName(family) + '\'s family is happy to proceed and commits to paying its share' + amount +
-                  '?\n\nThe refundable security deposit is paid on top' +
-                  (row && row.cost && row.cost.deposit ? ' (' + row.cost.deposit + ')' : '') + '.'
+                  '?' + (row && row.cost && row.cost.deposit
+                      ? '\n\nThe refundable security deposit is separate (' + row.cost.deposit + ').' : '')
                 : 'Remove the confirmation for ' + shortName(family) + '\'s family?';
             if (!confirm(msg)) { box.checked = !box.checked; return; }
             committing = true;
@@ -217,6 +224,27 @@
                     .finally(function () { btn.disabled = false; });
             });
         }
+    }
+
+    // ---- Image pop-up (courtyard photo, cottage plan) ---------------------
+    var imageModal = document.getElementById('imageModal');
+    if (imageModal) {
+        var zoomBtn = document.getElementById('imageZoom');
+        var modalImg = document.getElementById('imageModalImg');
+        var setZoom = function (on) {
+            imageModal.classList.toggle('zoomed', on);
+            zoomBtn.textContent = on ? 'Zoom out' : 'Zoom in';
+        };
+        var toggleZoom = function () { setZoom(!imageModal.classList.contains('zoomed')); };
+        imageModal.addEventListener('show.bs.modal', function (e) {
+            var link = e.relatedTarget;
+            setZoom(false);
+            modalImg.src = link.href;
+            modalImg.alt = link.querySelector('img').alt;
+            document.getElementById('imageModalTitle').textContent = link.getAttribute('data-title');
+        });
+        zoomBtn.addEventListener('click', toggleZoom);
+        modalImg.addEventListener('click', toggleZoom);
     }
 
     function renderAll() { renderCards(); renderTable(); renderCosts(); }
