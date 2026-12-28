@@ -58,6 +58,8 @@
     #commitTable td, #commitTable th { vertical-align: middle; font-size: .9rem; }
     #commitTable .form-check-input { width: 1.4em; height: 1.4em; cursor: pointer; }
     #commitTable .form-check-input:disabled { cursor: not-allowed; }
+    /* Wraps, so this note doesn't widen the whole column. */
+    #commitTable .deposit-gap { white-space: normal; width: 125px; margin-left: auto; }
     #commitTable tr.committed td { background: #eaf7f1; }
 </style>
 {% endblock %}

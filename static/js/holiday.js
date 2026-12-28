@@ -154,7 +154,10 @@
         document.getElementById('commitRows').innerHTML = rows;
         document.getElementById('commitTotal').innerHTML = !b.total ? '' :
             '<td>Total</td><td class="text-center">' + b.heads + '</td><td class="text-end">' + esc(b.shares_total) +
-            '</td><td></td><td class="text-end">' + esc(b.shares_total) + '</td><td></td>';
+            '</td><td class="text-end">' + esc(b.deposits_paid) +
+            (b.deposit_gap ? '<div class="small fw-normal text-muted deposit-gap">of ' + esc(b.deposit) + ' · ' +
+                esc(b.deposit_gap) + ' covered by ' + esc(b.deposit_covered_by) + '</div>' : '') +
+            '</td><td class="text-end">' + esc(b.shares_total) + '</td><td></td>';
         document.getElementById('commitCount').textContent =
             b.committed + ' of ' + b.going_families + ' families confirmed';
 
