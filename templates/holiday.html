@@ -1,15 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}{{ title }}{% endblock %}
+{% block title %}{{ accommodation.link_title if accommodation else title }}{% endblock %}
 
 {% block head_extra %}
 {% set page_url = site_url ~ request.path %}
-{% set og_image = site_url ~ url_for('static', filename='img/holiday/Holiday_Strategy.jpg') %}
+{% set link_title = accommodation.link_title if accommodation else title ~ ' – ' ~ ('Can you make it?' if weekends|length == 1 else 'Pick your dates') %}
+{% set link_description = accommodation.link_description if accommodation else 'Tell us which dates your family can make and how many are coming' %}
+{% set og_image = site_url ~ url_for('static', filename=accommodation_photo or 'img/holiday/Holiday_Strategy.jpg') %}
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Tell us which dates your family can make and how many are coming">
+<meta name="description" content="{{ link_description }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ title }} – {{ 'Can you make it?' if weekends|length == 1 else 'Pick your dates' }}">
-<meta property="og:description" content="Tell us which dates your family can make and how many are coming">
+<meta property="og:title" content="{{ link_title }}">
+<meta property="og:description" content="{{ link_description }}">
 <meta property="og:url" content="{{ page_url }}">
 <meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:type" content="image/jpeg">
