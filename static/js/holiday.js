@@ -89,8 +89,8 @@
             }).join('') + '<td></td><td></td>' + (cfg.isAdmin ? '<td></td>' : '');
     }
 
-    // ---- Costs + per-family commitment ----------------------------------
-    var committing = false;
+    // ---- Costs + per-family payments -------------------------------------
+    var savingPaid = false;
 
     function shortName(f) { return f.replace(/ and family$/, ''); }
 
@@ -127,28 +127,27 @@
 
         var going = state.rows.filter(function (row) { return row.going; });
         var rows = going.map(function (row) {
-            var c = row.commitment;
+            var p = row.payment;
             var share = row.cost && row.cost.total
                 ? '<div class="fw-semibold">' + esc(row.cost.total) + '</div>' +
                   (row.cost.deposit ? '<div class="small text-muted">' + '+ ' + esc(row.cost.deposit) + ' refundable deposit</div>'
                       : '<div class="small text-muted">not in the deposit split</div>')
                 : '<span class="text-muted">TBC</span>';
             var note = '';
-            if (c) {
-                note = '<div class="small text-success">Confirmed ' + esc(c.at_display) + '</div>';
-            } else if (!b.confirm_open) {
-                note = '<div class="small text-muted">' + (b.total ? 'Not confirmed yet' : 'Opens once costs are in') + '</div>';
+            if (p) {
+                note = '<div class="small text-success">' + esc(p.at_display) + '</div>' +
+                    (p.changed ? '<div class="small text-danger">Paid ' + esc(p.amount) + '</div>' : '');
             }
-            return '<tr class="' + (c ? 'committed' : '') + '">' +
+            return '<tr class="' + (p ? 'paid' : '') + '">' +
                 '<td class="fw-semibold">' + esc(shortName(row.family)) + '</td>' +
                 '<td class="text-center">' + row.people + '</td>' +
                 '<td class="text-end text-nowrap">' + share + '</td>' +
                 '<td class="text-end text-nowrap">' + (row.cost && row.cost.paid !== '£0.00' && row.cost.paid
                     ? esc(row.cost.paid) : '<span class="text-muted">–</span>') + '</td>' +
                 '<td class="text-end text-nowrap fw-semibold">' + (row.cost && row.cost.balance ? esc(row.cost.balance) : '<span class="text-muted">TBC</span>') + '</td>' +
-                '<td class="text-center"><input type="checkbox" class="form-check-input commit-box" data-family="' +
-                    esc(row.family) + '"' + (c ? ' checked' : '') + (b.confirm_open && !committing ? '' : ' disabled') +
-                    ' aria-label="' + esc(shortName(row.family)) + ' commits to paying">' + note + '</td></tr>';
+                '<td class="text-center"><input type="checkbox" class="form-check-input paid-box" data-family="' +
+                    esc(row.family) + '"' + (p ? ' checked' : '') + (cfg.isAdmin && b.total && !savingPaid ? '' : ' disabled') +
+                    ' aria-label="' + esc(shortName(row.family)) + ' has paid">' + note + '</td></tr>';
         }).join('');
         if (!going.length) rows = '<tr><td colspan="6" class="text-muted">No families have said yes yet.</td></tr>';
         document.getElementById('commitRows').innerHTML = rows;
@@ -157,15 +156,14 @@
             '</td><td class="text-end">' + esc(b.deposits_paid) +
             (b.deposit_gap ? '<div class="small fw-normal text-muted deposit-gap">of ' + esc(b.deposit) + ' · ' +
                 esc(b.deposit_gap) + ' covered by ' + esc(b.deposit_covered_by) + '</div>' : '') +
-            '</td><td class="text-end">' + esc(b.shares_total) + '</td><td></td>';
+            '</td><td class="text-end">' + esc(b.shares_total) + '</td><td class="text-center">' + esc(b.received) + '</td>';
         document.getElementById('commitCount').textContent =
-            b.committed + ' of ' + b.going_families + ' families confirmed';
+            !b.total ? '' : b.paid_families + ' of ' + b.going_families + ' families have paid';
 
         var bf = document.getElementById('bookingForm');
         if (bf && !bf.contains(document.activeElement)) {
             document.getElementById('bookingTotal').value = b.total_raw;
             document.getElementById('bookingDeposit').value = b.deposit_raw;
-            document.getElementById('bookingOpen').checked = b.confirm_open;
         }
     }
 
@@ -184,26 +182,24 @@
 
     if (cfg.hasAccommodation) {
         document.getElementById('commitRows').addEventListener('change', function (e) {
-            var box = e.target.closest('.commit-box');
+            var box = e.target.closest('.paid-box');
             if (!box) return;
             var family = box.getAttribute('data-family');
-            var row = state.rows.filter(function (r) { return r.family === family; })[0];
-            var amount = row && row.cost && row.cost.total ? ' (' + row.cost.total + ')' : '';
-            var msg = box.checked
-                ? 'Confirm that ' + shortName(family) + '\'s family is happy to proceed and commits to paying its share' + amount +
-                  '?' + (row && row.cost && row.cost.deposit
-                      ? '\n\nThe refundable security deposit is separate (' + row.cost.deposit + ').' : '')
-                : 'Remove the confirmation for ' + shortName(family) + '\'s family?';
-            if (!confirm(msg)) { box.checked = !box.checked; return; }
-            committing = true;
+            var paid = box.checked;
+            // Ticking is easily undone; unticking loses the date, so check first.
+            if (!paid && !confirm('Remove the paid tick (and its date) for ' + shortName(family) + '\'s family?')) {
+                box.checked = true;
+                return;
+            }
+            savingPaid = true;
             renderCosts();
-            postJson('/api/commit', { family: family, committed: box.checked })
+            postJson('/api/paid', { family: family, paid: paid })
                 .then(function (body) {
                     state = body.state;
-                    toast(box.checked ? 'Thank you – ' + shortName(family) + '\'s family is confirmed.' : 'Confirmation removed.');
+                    toast(shortName(family) + '\'s family ' + (paid ? 'marked as paid.' : 'is no longer marked as paid.'));
                 })
                 .catch(function (err) { alert(err.message); })
-                .finally(function () { committing = false; renderAll(); });
+                .finally(function () { savingPaid = false; renderAll(); });
         });
 
         var bookingForm = document.getElementById('bookingForm');
@@ -214,8 +210,7 @@
                 btn.disabled = true;
                 postJson('/api/booking', {
                     total: document.getElementById('bookingTotal').value,
-                    deposit: document.getElementById('bookingDeposit').value,
-                    confirm_open: document.getElementById('bookingOpen').checked
+                    deposit: document.getElementById('bookingDeposit').value
                 })
                     .then(function (body) {
                         state = body.state;
@@ -397,7 +392,7 @@
 
     // Pick up other families' answers while the page stays open.
     setInterval(function () {
-        if (saving || committing || document.hidden) return;
+        if (saving || savingPaid || document.hidden) return;
         fetch(cfg.apiBase + '/api/state')
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (s) { if (s) { state = s; renderAll(); } })

@@ -81,18 +81,6 @@ def api_respond(slug):
     return jsonify({"ok": True, "record": record, "state": hs.get_state()})
 
 
-@holiday_bp.route(f"/holiday/{hs.HOLIDAY_ID}-<slug>/api/commit", methods=["POST"])
-def api_commit(slug):
-    """A family ticks/unticks "happy to proceed and commit to paying".
-    Open to anyone with the link (same trust model as the responses)."""
-    _check_slug(slug)
-    body = request.get_json(silent=True) or {}
-    error = hs.set_commitment(body.get("family"), bool(body.get("committed")))
-    if error:
-        return jsonify({"ok": False, "error": error}), 400
-    return jsonify({"ok": True, "state": hs.get_state()})
-
-
 # ---- Admin: delete responses (e.g. to start clean after testing) ----------
 # Log in via /admin/login?next=/holiday/<HOLIDAY_ID>-<slug> - the page has no
 # navbar. Returns JSON 403 rather than admin_required's login redirect, since
@@ -123,10 +111,22 @@ def api_clear(slug):
 
 @holiday_bp.route(f"/holiday/{hs.HOLIDAY_ID}-<slug>/api/booking", methods=["POST"])
 def api_booking(slug):
-    """Admin: set the quoted total + deposit, and open/close confirmations."""
+    """Admin: set the quoted total + deposit."""
     _check_slug(slug)
     _require_admin()
     error = hs.set_booking(request.get_json(silent=True) or {})
+    if error:
+        return jsonify({"ok": False, "error": error}), 400
+    return jsonify({"ok": True, "state": hs.get_state()})
+
+
+@holiday_bp.route(f"/holiday/{hs.HOLIDAY_ID}-<slug>/api/paid", methods=["POST"])
+def api_paid(slug):
+    """Admin: mark a family's balance as paid, or undo it."""
+    _check_slug(slug)
+    _require_admin()
+    body = request.get_json(silent=True) or {}
+    error = hs.set_payment(body.get("family"), bool(body.get("paid")))
     if error:
         return jsonify({"ok": False, "error": error}), 400
     return jsonify({"ok": True, "state": hs.get_state()})

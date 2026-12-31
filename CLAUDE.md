@@ -2356,6 +2356,12 @@ also reachable at `hhb-club.onrender.com`. Hosted on **Render free tier**
     "covered by Deepesh" (`DEPOSIT_COVERED_BY`; hidden once it's zero).
     Link previews and the tab title come from `ACCOMMODATION["link_title"]` /
     `["link_description"]`, with the courtyard photo as the picture.
+  - **2026-12-31 — "Paid" column replaces "We commit".** Only the admin can tick
+    it (`POST …/api/paid`), since it records money received. Each tick saves the
+    date and the balance at that moment under a `payments` key, and the Total row
+    adds up what's come in. The old commit endpoint and "Open confirmations"
+    switch are gone, but the saved `commitments` stay in the JSON. Deleting a
+    family's response doesn't delete its payment record.
 
 - **2026-11-30 — Championships 2027 live pair draw for the Annual Dinner.**
   28 confirmed on Spond ("Championship 2027 Group Matches", 24 Jan 2027),
