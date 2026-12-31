@@ -59,10 +59,15 @@
     .cost-tile { background: var(--hhb-light); border-radius: .75rem; padding: .7rem .8rem; height: 100%; }
     #commitTable td, #commitTable th { vertical-align: middle; font-size: .9rem; }
     #commitTable .form-check-input { width: 1.4em; height: 1.4em; cursor: pointer; }
-    #commitTable .form-check-input:disabled { cursor: not-allowed; }
+    /* Read-only for families, but a tick still has to be easy to see. */
+    #commitTable .form-check-input:disabled { cursor: default; opacity: .75; }
     /* Wraps, so this note doesn't widen the whole column. */
     #commitTable .deposit-gap { white-space: normal; width: 125px; margin-left: auto; }
-    #commitTable tr.committed td { background: #eaf7f1; }
+    #commitTable tr.paid td { background: #eaf7f1; }
+    /* Names stay put on phones, so the Paid tick is always next to its family. */
+    #commitTable th:first-child, #commitTable td:first-child {
+        position: sticky; left: 0; z-index: 1; white-space: normal; max-width: 105px; box-shadow: 1px 0 0 #dee2e6;
+    }
 </style>
 {% endblock %}
 
@@ -152,10 +157,10 @@
         </div>
     </div>
 
-    <!-- 1b. Costs + per-family commitment (rendered by holiday.js) -->
+    <!-- 1b. Costs + per-family payments (rendered by holiday.js) -->
     <div class="card shadow-sm mb-4 holiday-rule" id="costCard">
         <div class="card-body">
-            <h2 class="h5 fw-bold mb-2">💷 Costs &amp; confirmation</h2>
+            <h2 class="h5 fw-bold mb-2">💷 Costs &amp; payments</h2>
             {% if accommodation.status %}
             <div class="alert alert-success mb-3">
                 <div class="fw-semibold">✅ {{ accommodation.status.headline }}</div>
@@ -174,16 +179,11 @@
                         <label for="bookingDeposit" class="form-label small mb-1">Deposit (£)</label>
                         <input type="text" inputmode="decimal" class="form-control form-control-sm" id="bookingDeposit" placeholder="e.g. 450">
                     </div>
-                    <div class="col-12 col-md-4">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="bookingOpen">
-                            <label class="form-check-label small" for="bookingOpen">Open confirmations (families can tick)</label>
-                        </div>
-                    </div>
                     <div class="col-12 col-md-2">
                         <button type="submit" class="btn btn-sm btn-dark w-100" id="bookingSave">Save</button>
                     </div>
                 </div>
+                <div class="small mt-2">Tick <strong>Paid</strong> in the table when a family's balance arrives. Only you can change the ticks.</div>
             </form>
             {% endif %}
             <div id="costSummary"></div>
@@ -194,7 +194,7 @@
             <div class="table-responsive">
                 <table class="table table-sm mb-0" id="commitTable">
                     <thead class="table-light">
-                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-end">Deposit paid</th><th class="text-end">Balance<div class="small fw-normal text-muted">due by {{ accommodation.due_short }}</div></th><th class="text-center">We commit</th></tr>
+                        <tr><th>Family</th><th class="text-center">People</th><th class="text-end">Share</th><th class="text-end">Deposit paid</th><th class="text-end">Balance<div class="small fw-normal text-muted">due by {{ accommodation.due_short }}</div></th><th class="text-center">Paid</th></tr>
                     </thead>
                     <tbody id="commitRows"></tbody>
                     <tfoot><tr class="fw-bold" id="commitTotal"></tr></tfoot>

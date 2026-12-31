@@ -71,8 +71,8 @@ NOTE_MAX = 200
 
 # Accommodation (None hides the section): Real Farms' 5 cottages around the
 # Stables Courtyard. Costs aren't set here: an admin
-# enters the quote on the page (set_booking), which also opens the
-# per-family "commit to pay" ticks.
+# enters the quote on the page (set_booking), then ticks each family as paid
+# when its balance arrives (set_payment).
 ACCOMMODATION = {
     # Browser tab and link preview (Messenger/WhatsApp) once the place is booked.
     "link_title": "Feb 2027 – Real Farms Holiday",
@@ -181,10 +181,13 @@ def _load() -> dict:
             data = {}
     data.setdefault("responses", {})
     data.setdefault("booking", {})
+    # The "We commit" ticks from before the booking. No longer shown (the Paid
+    # column replaced them), but kept as a record.
     data.setdefault("commitments", {})
+    data.setdefault("payments", {})
     # Family renames: move any saved reply/tick across to the new name.
     for old, new in RENAMED_FAMILIES.items():
-        for section in ("responses", "commitments"):
+        for section in ("responses", "commitments", "payments"):
             if old in data[section] and new not in data[section]:
                 rec = data[section].pop(old)
                 if isinstance(rec, dict) and rec.get("family") == old:
@@ -279,7 +282,7 @@ def clear_all() -> int:
     return n
 
 
-# ---- Booking costs + per-family commitment --------------------------------
+# ---- Booking costs + per-family payments --------------------------------
 
 PENNY = Decimal("0.01")
 
@@ -300,22 +303,18 @@ def _money(value):
 
 
 def set_booking(payload: dict):
-    """Admin-only (gated in the route): save the quoted total and deposit,
-    and whether families can now tick to commit. Returns an error or None."""
+    """Admin-only (gated in the route): save the quoted total and deposit.
+    Returns an error or None."""
     try:
         total = _money(payload.get("total"))
         deposit = _money(payload.get("deposit"))
     except ValueError:
         return "Enter amounts as plain numbers, e.g. 2450 or 2450.00."
-    confirm_open = bool(payload.get("confirm_open"))
-    if confirm_open and total is None:
-        return "Enter the total cost before opening confirmations."
     with _lock:
         data = _load()
         data["booking"] = {
             "total": str(total) if total is not None else None,
             "deposit": str(deposit) if deposit is not None else None,
-            "confirm_open": confirm_open,
             "updated_at": datetime.now(LOCAL_TZ).strftime("%Y-%m-%d %H:%M"),
         }
         _save(data)
@@ -360,26 +359,25 @@ def _costs(data: dict) -> dict:
             "families": families}
 
 
-def set_commitment(family: str, committed: bool):
-    """A family ticks (or unticks) "happy to proceed and commit to paying".
-    Only a family that has said Yes, and only once an admin has opened
-    confirmations. Returns an error message or None."""
+def set_payment(family: str, paid: bool):
+    """Admin-only (gated in the route): record that a family has paid its
+    balance (the accommodation share), or undo it. Returns an error or None."""
     family = (family or "").strip()
     with _lock:
         data = _load()
-        if not data["booking"].get("confirm_open"):
-            return "Confirmations aren't open yet: we'll share the costs first."
         fam = _costs(data)["families"].get(family)
         if family not in FAMILIES or fam is None:
-            return "Only families who've said they're coming can confirm."
-        if committed:
-            data["commitments"][family] = {
+            return "Only families who've said they're coming can be marked as paid."
+        if paid:
+            if fam["balance"] is None:
+                return "Enter the total cost before marking anyone as paid."
+            data["payments"][family] = {
                 "at": datetime.now(LOCAL_TZ).strftime("%Y-%m-%d %H:%M"),
-                # Snapshot, so the page can flag it if their amount changes later.
-                "amount": str(fam["total"]) if fam["total"] is not None else None,
+                # Snapshot, so the page can flag it if their balance changes later.
+                "amount": str(fam["balance"]),
             }
         else:
-            data["commitments"].pop(family, None)
+            data["payments"].pop(family, None)
         _save(data)
     return None
 
@@ -404,21 +402,23 @@ def get_state() -> dict:
     deposits_paid = sum((Decimal(v) for v in DEPOSITS_PAID.values()), Decimal(0))
     deposit_gap = (costs["deposit"] or Decimal(0)) - deposits_paid
 
+    received = Decimal(0)
     rows = []
     for family in FAMILIES:
         r = responses.get(family)
         if r:
             r = {**r, "updated_display": _display_time(r.get("updated_at"))}
         fam = costs["families"].get(family)
-        c = data["commitments"].get(family) if fam else None
-        commit = None
-        if c:
-            snap = Decimal(c["amount"]) if c.get("amount") else None
-            commit = {
-                "at_display": _display_time(c.get("at")),
-                "amount": _gbp(snap),
-                # Their share has moved since they ticked (cost or headcount changed).
-                "changed": fam["total"] is not None and snap != fam["total"],
+        p = data["payments"].get(family) if fam else None
+        payment = None
+        if p:
+            amount = Decimal(p["amount"])
+            received += amount
+            payment = {
+                "at_display": _display_time(p.get("at")),
+                "amount": _gbp(amount),
+                # Their balance has moved since they paid (cost or headcount changed).
+                "changed": amount != fam["balance"],
             }
         rows.append({
             "family": family,
@@ -426,7 +426,7 @@ def get_state() -> dict:
             "going": fam is not None,
             "people": fam["people"] if fam else 0,
             "cost": {k: _gbp(fam[k]) for k in ("total", "deposit", "paid", "balance")} if fam else None,
-            "commitment": commit,
+            "payment": payment,
         })
 
     totals = []
@@ -472,8 +472,8 @@ def get_state() -> dict:
             "heads": costs["heads"],
             "per_person": _gbp(costs["per_person"]),
             "per_person_deposit": _gbp(costs["per_person_deposit"]),
-            "confirm_open": bool(booking.get("confirm_open")),
             "going_families": len(costs["families"]),
-            "committed": sum(1 for f in costs["families"] if f in data["commitments"]),
+            "paid_families": sum(1 for r in rows if r["payment"]),
+            "received": _gbp(received),
         },
     }
